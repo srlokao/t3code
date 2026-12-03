@@ -80,7 +80,8 @@ export const AgentSessionListInput = Schema.Struct({
 export type AgentSessionListInput = typeof AgentSessionListInput.Type;
 
 export const AgentSessionSummary = Schema.Struct({
-  provider: AgentSessionSource,
+  // Gemini CLI conversations import as history only: there is no Gemini provider to resume them.
+  provider: Schema.Literals(["claudeAgent", "codex", "pi", "gemini"]),
   providerSessionId: TrimmedNonEmptyString,
   title: Schema.String,
   updatedAt: IsoDateTime,

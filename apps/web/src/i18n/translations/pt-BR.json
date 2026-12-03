@@ -16870,7 +16870,7 @@
   "40a2709515e6f09e": [["count"], " mensagens"],
   "79092894c4cfa1bc": ["Importar ", ["count"], " selecionadas"],
   "b99dc41dd7b736f7": "Importar conversas",
-  "7635356ddc548f12": "Escolha conversas recentes do Claude Code, Codex ou Pi desta pasta para continuar no T3 Code.",
+  "11bd6fbf8279b62a": "Escolha conversas recentes do Claude Code, Codex, Pi ou Gemini CLI desta pasta para continuar no T3 Code. Conversas do Gemini trazem o histórico e continuam com o seu agente padrão.",
   "093fe72c69a998cc": "Procurando conversas…",
   "990dfd4b8cc5936b": "Não foi possível ler as conversas desta pasta.",
   "27ab7381c998dcc9": "Não há mais conversas para importar desta pasta.",

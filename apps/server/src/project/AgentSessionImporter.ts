@@ -15,6 +15,7 @@ import {
   TurnItemId,
   type AgentSessionImportInput,
   type AgentSessionImportResult,
+  defaultInstanceIdForDriver,
   type AgentSessionListInput,
   type AgentSessionListResult,
   type AgentSessionSummary,
@@ -27,6 +28,8 @@ import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
@@ -34,6 +37,8 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import * as EventSink from "../orchestration-v2/EventSink.ts";
+import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as GeminiSessions from "./GeminiSessions.ts";
 import * as ImportedHistory from "../orchestration-v2/importedHistory.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
@@ -200,10 +205,105 @@ const make = Effect.gen(function* () {
     return { project, outcomes: scanner.recentThreads(project.workspaceRoot, completedSources) };
   });
 
+  const homeDir = yield* HostProcess.HomeDirectory;
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const geminiThreadId = (sessionId: string) => ThreadId.make(`import:gemini:${sessionId}`);
+  /** The project's Gemini CLI conversations that have no thread yet. */
+  const unimportedGeminiSessions = (workspaceRoot: string) =>
+    GeminiSessions.readGeminiSessions(workspaceRoot, homeDir).pipe(
+      Effect.provideService(FileSystem.FileSystem, fileSystem),
+      Effect.provideService(Path.Path, path),
+      Effect.flatMap((sessions) =>
+        Effect.filter(sessions, (session) =>
+          Effect.map(
+            Effect.option(
+              orchestrator.getThreadRecords(geminiThreadId(session.providerSessionId), []),
+            ),
+            Option.isNone,
+          ),
+        ),
+      ),
+      Effect.orElseSucceed((): ReadonlyArray<GeminiSessions.GeminiSession> => []),
+    );
+
+  /** Gemini has no provider here, so its history lands in a thread that another agent continues. */
+  const importGeminiSession = Effect.fn("AgentSessionImporter.importGeminiSession")(function* (
+    session: GeminiSessions.GeminiSession,
+    project: { readonly defaultModelSelection: OrchestrationV2AppThread["modelSelection"] | null },
+    projectId: ProjectId,
+    runtimeMode: OrchestrationV2AppThread["runtimeMode"],
+  ) {
+    const threadId = geminiThreadId(session.providerSessionId);
+    const modelSelection = project.defaultModelSelection ?? {
+      instanceId: defaultInstanceIdForDriver(ProviderDriverKind.make("claudeAgent")),
+      model: DEFAULT_MODEL_BY_PROVIDER[ProviderDriverKind.make("claudeAgent")] ?? DEFAULT_MODEL,
+    };
+    const createdAt = dateTime(session.createdAt);
+    const updatedAt = dateTime(session.updatedAt);
+    const appThread: OrchestrationV2AppThread = {
+      createdBy: "system",
+      creationSource: "server",
+      id: threadId,
+      projectId,
+      title: session.title,
+      providerInstanceId: modelSelection.instanceId,
+      modelSelection,
+      runtimeMode,
+      interactionMode: DEFAULT_PROVIDER_INTERACTION_MODE,
+      branch: null,
+      worktreePath: null,
+      linkedPullRequest: null,
+      branchPullRequest: null,
+      activeProviderThreadId: null,
+      historyOrigin: "v1_import",
+      lineage: { parentThreadId: null, relationshipToParent: null, rootThreadId: threadId },
+      forkedFrom: null,
+      createdAt,
+      updatedAt,
+      archivedAt: null,
+      settledOverride: null,
+      settledAt: null,
+      unsettledAt: null,
+      snoozedUntil: null,
+      snoozedAt: null,
+      pinnedAt: null,
+      pinOrderKey: null,
+      activeOrderKey: null,
+      lastVisitedAt: null,
+      deletedAt: null,
+    };
+    yield* eventSink.write({
+      events: [
+        {
+          id: EventId.make(`${IMPORT_EVENT_PREFIX}:thread:${threadId}:created`),
+          type: "thread.created",
+          threadId,
+          providerInstanceId: modelSelection.instanceId,
+          occurredAt: createdAt,
+          payload: appThread,
+        },
+        ...(session.omittedMessageCount > 0
+          ? [
+              historyTruncatedEvent({
+                threadId,
+                at: createdAt,
+                omittedMessageCount: session.omittedMessageCount,
+              }),
+            ]
+          : []),
+        ...session.messages.flatMap((message, index) =>
+          messageEvents({ threadId, index, message }),
+        ),
+      ],
+    });
+  });
+
   const listRecentSessions = Effect.fn("AgentSessionImporter.listRecentSessions")(function* (
     input: AgentSessionListInput,
   ) {
-    const { outcomes } = yield* recentOutcomes(input.projectId);
+    const { project, outcomes } = yield* recentOutcomes(input.projectId);
+    const gemini = yield* unimportedGeminiSessions(project.workspaceRoot);
     const sessions = yield* Stream.runCollect(
       outcomes.pipe(
         Stream.filterMap((outcome) =>
@@ -219,8 +319,17 @@ const make = Effect.gen(function* () {
         ),
       ),
     );
+    const geminiSummaries = gemini.map((session): AgentSessionSummary => ({
+      provider: "gemini",
+      providerSessionId: session.providerSessionId,
+      title: session.title,
+      updatedAt: session.updatedAt,
+      messageCount: session.messages.length + session.omittedMessageCount,
+    }));
     return {
-      sessions: [...sessions].sort((left, right) => right.updatedAt.localeCompare(left.updatedAt)),
+      sessions: [...sessions, ...geminiSummaries].sort((left, right) =>
+        right.updatedAt.localeCompare(left.updatedAt),
+      ),
     } satisfies AgentSessionListResult;
   });
 
@@ -405,8 +514,9 @@ const make = Effect.gen(function* () {
             createdAt,
             updatedAt,
             archivedAt: null,
-            settledOverride: "settled",
-            settledAt: updatedAt,
+            // A bulk import files history away; a conversation the user picked stays in view.
+            settledOverride: wanted === null ? "settled" : null,
+            settledAt: wanted === null ? updatedAt : null,
             unsettledAt: null,
             snoozedUntil: null,
             snoozedAt: null,
@@ -522,6 +632,29 @@ const make = Effect.gen(function* () {
         }
       }),
     );
+
+    // Gemini conversations only import when the user picks them.
+    if (wanted !== null) {
+      for (const session of yield* unimportedGeminiSessions(project.workspaceRoot)) {
+        if (!wanted.has(session.providerSessionId)) continue;
+        const imported = yield* importGeminiSession(
+          session,
+          project,
+          input.projectId,
+          runtimeMode,
+        ).pipe(
+          Effect.as(true),
+          Effect.catch((cause) =>
+            Effect.logWarning("Could not import a Gemini conversation", {
+              sessionId: session.providerSessionId,
+              cause,
+            }).pipe(Effect.as(false)),
+          ),
+        );
+        if (imported) importedCount += 1;
+        else skippedCount += 1;
+      }
+    }
 
     return { importedCount, skippedCount } satisfies AgentSessionImportResult;
   });

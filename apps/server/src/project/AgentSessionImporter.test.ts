@@ -1,3 +1,4 @@
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import {
@@ -236,6 +237,8 @@ const makeImporter = Effect.fn(function* (
         Layer.mergeAll(
           sinkLayer,
           settings,
+          NodeServices.layer,
+          Layer.succeed(HostProcess.HomeDirectory, "/nonexistent-home-for-tests"),
           Layer.succeed(IdAllocator.IdAllocatorV2, yield* IdAllocator.IdAllocatorV2),
           Layer.succeed(
             ProjectionMaintenance.ProjectionMaintenanceV2,

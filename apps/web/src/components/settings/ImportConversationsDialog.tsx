@@ -22,6 +22,7 @@ const SOURCE_LABELS: Record<AgentSessionSummary["provider"], string> = {
   claudeAgent: "Claude Code",
   codex: "Codex",
   pi: "Pi",
+  gemini: "Gemini CLI",
 };
 
 type ListState =
@@ -127,8 +128,9 @@ function ImportConversationsDialog(props: {
           </DialogTitle>
           <DialogDescription>
             <T>
-              Choose recent Claude Code, Codex, or Pi conversations from this folder to continue in
-              T3 Code.
+              Choose recent Claude Code, Codex, Pi, or Gemini CLI conversations from this folder to
+              continue in T3 Code. Gemini conversations bring their history and continue with your
+              default agent.
             </T>
           </DialogDescription>
         </DialogHeader>

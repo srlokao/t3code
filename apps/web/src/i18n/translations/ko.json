@@ -15941,7 +15941,7 @@
   "40a2709515e6f09e": [["count"], " messages"],
   "79092894c4cfa1bc": ["Import ", ["count"], " selected"],
   "b99dc41dd7b736f7": "Import conversations",
-  "7635356ddc548f12": "Choose recent Claude Code, Codex, or Pi conversations from this folder to continue in T3 Code.",
+  "11bd6fbf8279b62a": "Choose recent Claude Code, Codex, Pi, or Gemini CLI conversations from this folder to continue in T3 Code. Gemini conversations bring their history and continue with your default agent.",
   "093fe72c69a998cc": "Looking for conversations…",
   "990dfd4b8cc5936b": "Could not read conversations from this folder.",
   "27ab7381c998dcc9": "No conversations left to import from this folder.",
