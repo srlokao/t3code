@@ -277,7 +277,6 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
     snoozeEnvironmentIds,
     snoozePresetsByEnvironmentId,
     pinningEnvironmentIds,
-    autoSettleOptOutEnvironmentIds,
     pinReorderEnvironmentIds,
     activeReorderEnvironmentIds,
     titleRegenerationEnvironmentIds,
@@ -494,12 +493,16 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
             triageOnly={rowPermissions.triageOnly}
             canShareWithGuest={rowPermissions.canShareWithGuest}
             canMoveThreads={rowPermissions.canMoveThreads}
-            settlementSupported={settlementEnvironmentIds.has(thread.environmentId)}
+            settlementSupported={
+              // Settling is retired: only threads settled earlier offer Un-settle.
+              settlementEnvironmentIds.has(thread.environmentId) &&
+              thread.settledOverride === "settled"
+            }
             onSettleThread={settleThread}
             snoozeSupported={snoozeEnvironmentIds.has(thread.environmentId)}
             snoozePresets={snoozePresetsByEnvironmentId.get(thread.environmentId)}
             pinningSupported={pinningEnvironmentIds.has(thread.environmentId)}
-            autoSettleOptOutSupported={autoSettleOptOutEnvironmentIds.has(thread.environmentId)}
+            autoSettleOptOutSupported={false}
             reorderSupported={
               item.item.pinned
                 ? pinReorderEnvironmentIds.has(thread.environmentId)

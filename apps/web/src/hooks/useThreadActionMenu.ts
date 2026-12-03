@@ -37,12 +37,7 @@ import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHand
 import { threadEnvironment } from "../state/threads";
 import { threadTriagePermitted, useOrchestrationCommand } from "../state/use-orchestration-command";
 import { readEnvironmentScope } from "../state/session";
-import {
-  readEnvironmentServerConfigLoaded,
-  readEnvironmentSupportsAutoSettleOptOut,
-  readThreadShell,
-  useProjects,
-} from "../state/entities";
+import { readEnvironmentServerConfigLoaded, readThreadShell, useProjects } from "../state/entities";
 import { usePrimaryEnvironmentId } from "../state/environments";
 import { readLocalApi } from "../localApi";
 import { configuredHostedAppUrl } from "../hostedPairing";
@@ -137,8 +132,9 @@ export function useThreadActionMenu(input: {
     const now = new Date();
     const configLoaded = readEnvironmentServerConfigLoaded(threadRef.environmentId);
     const supports = {
-      settlement: configLoaded,
-      autoSettleOptOut: readEnvironmentSupportsAutoSettleOptOut(threadRef.environmentId),
+      // Settling is retired: only threads settled earlier offer Un-settle.
+      settlement: configLoaded && thread.settledOverride === "settled",
+      autoSettleOptOut: false,
       snooze: configLoaded,
       pinning: configLoaded,
       titleRegeneration: configLoaded,
