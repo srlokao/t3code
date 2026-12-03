@@ -121,7 +121,9 @@ fn pair_with_running_server() -> Option<Url> {
     if !output.status.success() {
         return None;
     }
-    String::from_utf8_lossy(&output.stdout).lines().find_map(pairing_url)
+    String::from_utf8_lossy(&output.stdout)
+        .lines()
+        .find_map(pairing_url)
 }
 
 fn start_server(
@@ -159,10 +161,17 @@ fn start_server(
         }
     }
     if opened {
-        show_status(window, "The T3 Code server stopped", "Restart the app to start it again.");
+        show_status(
+            window,
+            "The T3 Code server stopped",
+            "Restart the app to start it again.",
+        );
         Ok(())
     } else {
-        Err("The server exited before it was ready. Run `t3 start` in a terminal to see why.".to_owned())
+        Err(
+            "The server exited before it was ready. Run `t3 start` in a terminal to see why."
+                .to_owned(),
+        )
     }
 }
 
@@ -207,23 +216,24 @@ fn main() {
             let origin: Arc<Mutex<Option<String>>> = Arc::default();
             let navigation_origin = origin.clone();
             let handle = app.handle().clone();
-            let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                .title("T3 Code")
-                .inner_size(1280.0, 820.0)
-                .min_inner_size(640.0, 480.0)
-                .on_navigation(move |url| {
-                    let allowed = navigation_origin.lock().unwrap().clone();
-                    let same_app = match &allowed {
-                        Some(allowed) => url.origin().ascii_serialization() == *allowed,
-                        None => true,
-                    };
-                    if same_app || !matches!(url.scheme(), "http" | "https") {
-                        return true;
-                    }
-                    let _ = handle.opener().open_url(url.as_str(), None::<&str>);
-                    false
-                })
-                .build()?;
+            let window =
+                WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
+                    .title("T3 Code")
+                    .inner_size(1280.0, 820.0)
+                    .min_inner_size(640.0, 480.0)
+                    .on_navigation(move |url| {
+                        let allowed = navigation_origin.lock().unwrap().clone();
+                        let same_app = match &allowed {
+                            Some(allowed) => url.origin().ascii_serialization() == *allowed,
+                            None => true,
+                        };
+                        if same_app || !matches!(url.scheme(), "http" | "https") {
+                            return true;
+                        }
+                        let _ = handle.opener().open_url(url.as_str(), None::<&str>);
+                        false
+                    })
+                    .build()?;
             let handle = app.handle().clone();
             std::thread::spawn(move || connect(handle, window, origin));
             Ok(())
@@ -246,7 +256,8 @@ mod tests {
     fn reads_pairing_urls_from_server_output() {
         let url = pairing_url("  pairingUrl: http://localhost:3773/pair#token=abc").unwrap();
         assert_eq!(url.as_str(), "http://localhost:3773/pair#token=abc");
-        let url = pairing_url("\u{1b}[1mPairing URL:\u{1b}[0m http://127.0.0.1:4000/pair#t=1").unwrap();
+        let url =
+            pairing_url("\u{1b}[1mPairing URL:\u{1b}[0m http://127.0.0.1:4000/pair#t=1").unwrap();
         assert_eq!(url.port(), Some(4000));
         assert!(pairing_url("App link: t3code://pair?x=1").is_none());
         assert!(pairing_url("listening on 3773").is_none());
