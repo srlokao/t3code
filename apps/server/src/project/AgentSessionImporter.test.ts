@@ -287,6 +287,9 @@ const makeImporter = Effect.fn(function* (
   const importer = Context.get(context, AgentSessionImporter.AgentSessionImporter);
   return {
     run: importer.importRecentAgentThreads({ projectId }),
+    importSessions: (providerSessionIds: ReadonlyArray<string>) =>
+      importer.importRecentAgentThreads({ projectId, providerSessionIds }),
+    list: importer.listRecentSessions({ projectId }),
     importNativeHistory: importer.importNativeHistory,
     published,
   };
@@ -506,6 +509,34 @@ it.effect(
         runtimePayload: { importedTranscripts: [source.source] },
       });
     }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
+it.effect("lists sessions not imported yet and imports only the chosen ones", () =>
+  Effect.gen(function* () {
+    const first = candidate(CODEX_MODEL_SELECTION, "first");
+    const second = candidate(CODEX_MODEL_SELECTION, "second");
+    const imported = candidate(CODEX_MODEL_SELECTION, "imported");
+    const importer = yield* makeImporter([
+      first,
+      { _tag: "AlreadyImported", source: imported.source },
+      second,
+      { _tag: "Skipped" },
+    ]);
+
+    expect((yield* importer.list).sessions.map((session) => session.providerSessionId)).toEqual(
+      expect.arrayContaining(["first", "second"]),
+    );
+    expect((yield* importer.list).sessions).toHaveLength(2);
+    expect(yield* importer.importSessions(["second"])).toEqual({
+      importedCount: 1,
+      skippedCount: 1,
+    });
+    expect(
+      new Set(
+        importer.published.flatMap((stored) => ("event" in stored ? [stored.event.threadId] : [])),
+      ),
+    ).toEqual(new Set([importId(second)]));
+  }).pipe(Effect.scoped, Effect.provide(persistence)),
 );
 
 it.effect("counts only new threads when re-importing cached and recovered transcripts", () =>

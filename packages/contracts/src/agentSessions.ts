@@ -51,6 +51,8 @@ export type AgentSessionScanResult = typeof AgentSessionScanResult.Type;
 export const AgentSessionImportInput = Schema.Struct({
   projectId: ProjectId,
   expectedWorkspaceRoot: Schema.optional(TrimmedNonEmptyString),
+  /** Imports only these sessions (by provider session id); omitted imports every recent one. */
+  providerSessionIds: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
 });
 export type AgentSessionImportInput = typeof AgentSessionImportInput.Type;
 
@@ -71,6 +73,26 @@ export class AgentSessionImportProjectChangedError extends Schema.TaggedError<Ag
     return `Project '${this.projectId}' changed directories. Scan for projects again before importing history.`;
   }
 }
+
+export const AgentSessionListInput = Schema.Struct({
+  projectId: ProjectId,
+});
+export type AgentSessionListInput = typeof AgentSessionListInput.Type;
+
+export const AgentSessionSummary = Schema.Struct({
+  provider: AgentSessionSource,
+  providerSessionId: TrimmedNonEmptyString,
+  title: Schema.String,
+  updatedAt: IsoDateTime,
+  messageCount: NonNegativeInt,
+});
+export type AgentSessionSummary = typeof AgentSessionSummary.Type;
+
+export const AgentSessionListResult = Schema.Struct({
+  /** Sessions not imported yet, most recent first. */
+  sessions: Schema.Array(AgentSessionSummary),
+});
+export type AgentSessionListResult = typeof AgentSessionListResult.Type;
 
 export const AgentSessionImportResult = Schema.Struct({
   importedCount: NonNegativeInt,

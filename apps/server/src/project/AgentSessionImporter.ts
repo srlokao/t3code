@@ -15,6 +15,9 @@ import {
   TurnItemId,
   type AgentSessionImportInput,
   type AgentSessionImportResult,
+  type AgentSessionListInput,
+  type AgentSessionListResult,
+  type AgentSessionSummary,
   type OrchestrationV2AppThread,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ProviderThread,
@@ -26,6 +29,7 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -154,19 +158,76 @@ const make = Effect.gen(function* () {
   const maintenance = yield* ProjectionMaintenance.ProjectionMaintenanceV2;
   const settingsService = yield* ServerSettings.ServerSettingsService;
   const ceiling = settingsService.managedPolicy?.limits?.maxRuntimeMode;
-  const importRecentAgentThreads = Effect.fn("importRecentAgentThreadsV2")(function* (
-    input: AgentSessionImportInput,
+  /** The project's recent agent sessions, with those it already imported marked. */
+  const recentOutcomes = Effect.fn("AgentSessionImporter.recentOutcomes")(function* (
+    projectId: ProjectId,
   ) {
-    const project = yield* projects.getById(input.projectId).pipe(
+    const project = yield* projects.getById(projectId).pipe(
       Effect.mapError((cause) => new AgentSessionScanError({ operation: "read-projects", cause })),
       Effect.flatMap(
         Option.match({
           onNone: () =>
-            Effect.fail(new AgentSessionImportProjectNotFoundError({ projectId: input.projectId })),
+            Effect.fail(new AgentSessionImportProjectNotFoundError({ projectId: projectId })),
           onSome: Effect.succeed,
         }),
       ),
     );
+    const runtimeRows = yield* runtimes
+      .list()
+      .pipe(
+        Effect.mapError(
+          (cause) => new AgentSessionScanError({ operation: "read-projects", cause }),
+        ),
+      );
+    // The thread's project owns its transcripts: a linked worktree import records the worktree as cwd.
+    // A deleted thread's transcripts are not imported any more, so the scan reads them again.
+    const completedSources = (yield* Effect.forEach(runtimeRows, (runtime) => {
+      const imported = AgentSessionScanner.decodeImportedTranscriptPayload(
+        runtime.runtimePayload,
+      ).pipe(Option.flatMapNullishOr((payload) => payload.importedTranscripts));
+      if (Option.isNone(imported) || imported.value.length === 0) return Effect.succeed([]);
+      return orchestrator.getThreadRecords(runtime.threadId, []).pipe(
+        Effect.map(({ thread }) =>
+          thread.projectId === projectId && thread.deletedAt === null ? imported.value : [],
+        ),
+        Effect.catch((cause) =>
+          isProjectionStoreThreadNotFoundError(cause.cause)
+            ? Effect.succeed([])
+            : Effect.fail(new AgentSessionScanError({ operation: "read-projects", cause })),
+        ),
+      );
+    })).flat();
+    return { project, outcomes: scanner.recentThreads(project.workspaceRoot, completedSources) };
+  });
+
+  const listRecentSessions = Effect.fn("AgentSessionImporter.listRecentSessions")(function* (
+    input: AgentSessionListInput,
+  ) {
+    const { outcomes } = yield* recentOutcomes(input.projectId);
+    const sessions = yield* Stream.runCollect(
+      outcomes.pipe(
+        Stream.filterMap((outcome) =>
+          outcome._tag === "Importable"
+            ? Result.succeed<AgentSessionSummary>({
+                provider: outcome.thread.source,
+                providerSessionId: outcome.thread.providerSessionId,
+                title: outcome.thread.title,
+                updatedAt: outcome.thread.updatedAt,
+                messageCount: outcome.thread.messages.length + outcome.thread.omittedMessageCount,
+              })
+            : Result.failVoid,
+        ),
+      ),
+    );
+    return {
+      sessions: [...sessions].sort((left, right) => right.updatedAt.localeCompare(left.updatedAt)),
+    } satisfies AgentSessionListResult;
+  });
+
+  const importRecentAgentThreads = Effect.fn("importRecentAgentThreadsV2")(function* (
+    input: AgentSessionImportInput,
+  ) {
+    const { project, outcomes } = yield* recentOutcomes(input.projectId);
     if (
       input.expectedWorkspaceRoot !== undefined &&
       normalizeProjectPathForComparison(project.workspaceRoot) !==
@@ -189,32 +250,8 @@ const make = Effect.gen(function* () {
               return isRuntimeModeAbove(mode, ceiling) ? ceiling : mode;
             }),
           );
-    const runtimeRows = yield* runtimes
-      .list()
-      .pipe(
-        Effect.mapError(
-          (cause) => new AgentSessionScanError({ operation: "read-projects", cause }),
-        ),
-      );
-    // The thread's project owns its transcripts: a linked worktree import records the worktree as cwd.
-    // A deleted thread's transcripts are not imported any more, so the scan reads them again.
-    const completedSources = (yield* Effect.forEach(runtimeRows, (runtime) => {
-      const imported = AgentSessionScanner.decodeImportedTranscriptPayload(
-        runtime.runtimePayload,
-      ).pipe(Option.flatMapNullishOr((payload) => payload.importedTranscripts));
-      if (Option.isNone(imported) || imported.value.length === 0) return Effect.succeed([]);
-      return orchestrator.getThreadRecords(runtime.threadId, []).pipe(
-        Effect.map(({ thread }) =>
-          thread.projectId === input.projectId && thread.deletedAt === null ? imported.value : [],
-        ),
-        Effect.catch((cause) =>
-          isProjectionStoreThreadNotFoundError(cause.cause)
-            ? Effect.succeed([])
-            : Effect.fail(new AgentSessionScanError({ operation: "read-projects", cause })),
-        ),
-      );
-    })).flat();
-    const outcomes = scanner.recentThreads(project.workspaceRoot, completedSources);
+    const wanted =
+      input.providerSessionIds === undefined ? null : new Set(input.providerSessionIds);
     const importedThreadIds = new Set<ThreadId>();
     let importedCount = 0;
     let skippedCount = 0;
@@ -225,6 +262,7 @@ const make = Effect.gen(function* () {
           skippedCount += 1;
           return;
         }
+        if (wanted !== null && !wanted.has(outcome.source.providerSessionId)) return;
         const source = outcome.source;
         const threadId = ThreadId.make(
           `import:${source.providerInstanceId}:${source.providerSessionId}`,
@@ -586,7 +624,7 @@ const make = Effect.gen(function* () {
     return yield* commit(messages);
   });
 
-  return { importRecentAgentThreads, importNativeHistory };
+  return { importRecentAgentThreads, listRecentSessions, importNativeHistory };
 });
 
 type AgentSessionImporterShape = Effect.Success<typeof make>;

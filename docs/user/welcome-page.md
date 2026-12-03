@@ -4,6 +4,7 @@ The Welcome page runs on a fresh local installation to help you verify an agent,
 
 - Reopen it anytime from **Settings → About → Welcome page → Open**.
 - To import more projects later, open **Settings → Projects → Import projects and their threads**. It scans the environment shown there and opens the full project list; pick another environment in Settings to import from it.
+- To pick individual conversations, open a project in **Settings → Projects** and choose **Import conversations** next to its checkout. It lists recent Claude Code, Codex, and Pi conversations from that folder that are not imported yet; check the ones you want.
 - Hosted `app.t3.codes` skips this page and prompts you to sign in to T3 Connect and run `t3 connect` on your computer instead.
 
 ## Agents

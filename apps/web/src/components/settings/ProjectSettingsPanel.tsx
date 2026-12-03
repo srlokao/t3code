@@ -35,6 +35,7 @@ import { useThreadShells, waitForProjectRemoval } from "../../state/entities";
 import { refreshProjectFaviconUrl } from "../../state/assets";
 import { projectEnvironment } from "../../state/projects";
 import { ProjectFavicon } from "../ProjectFavicon";
+import { ImportConversationsButton } from "./ImportConversationsDialog";
 import { Alert, AlertDescription } from "../ui/alert";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -445,6 +446,12 @@ function ProjectDetail({
       <div className="min-w-0 flex-1 @min-[32rem]/settings-row:w-72 @min-[32rem]/settings-row:flex-none">
         <CheckoutGroupingSelect member={member} />
       </div>
+      <ImportConversationsButton
+        environmentId={member.environmentId}
+        projectId={member.id}
+        workspaceRoot={member.workspaceRoot}
+        disabled={!editableIds.has(member.environmentId)}
+      />
       {hasMultipleCheckouts ? (
         <Button
           size="sm"
