@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "T3 Code",
+  "productName": "CajuCode",
   "version": "0.1.0",
   "identifier": "codes.t3.desktop.tauri",
   "build": {

@@ -106,7 +106,7 @@ fn js_string(value: &str) -> String {
 fn open_app(window: &WebviewWindow, origin: &Arc<Mutex<Option<String>>>, url: Url) {
     *origin.lock().unwrap() = Some(url.origin().ascii_serialization());
     if let Err(error) = window.navigate(url) {
-        show_status(window, "Could not open T3 Code", &error.to_string());
+        show_status(window, "Could not open CajuCode", &error.to_string());
     }
 }
 
@@ -138,7 +138,7 @@ fn start_server(
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|error| {
-            format!("Could not run the t3 command ({error}). Install T3 Code's CLI or set T3CODE_SERVER_BIN.")
+            format!("Could not run the t3 command ({error}). Install CajuCode's CLI or set T3CODE_SERVER_BIN.")
         })?;
     let stdout = child.stdout.take().ok_or("The server has no output.")?;
     if let Some(stderr) = child.stderr.take() {
@@ -163,7 +163,7 @@ fn start_server(
     if opened {
         show_status(
             window,
-            "The T3 Code server stopped",
+            "The CajuCode server stopped",
             "Restart the app to start it again.",
         );
         Ok(())
@@ -180,9 +180,9 @@ fn connect(app: AppHandle, window: WebviewWindow, origin: Arc<Mutex<Option<Strin
         open_app(&window, &origin, url);
         return;
     }
-    show_status(&window, "Starting T3 Code…", "");
+    show_status(&window, "Starting CajuCode…", "");
     if let Err(detail) = start_server(&app, &window, &origin) {
-        show_status(&window, "Could not start T3 Code", &detail);
+        show_status(&window, "Could not start CajuCode", &detail);
     }
 }
 
@@ -218,7 +218,7 @@ fn main() {
             let handle = app.handle().clone();
             let window =
                 WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                    .title("T3 Code")
+                    .title("CajuCode")
                     .inner_size(1280.0, 820.0)
                     .min_inner_size(640.0, 480.0)
                     .on_navigation(move |url| {
@@ -239,7 +239,7 @@ fn main() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("failed to build the T3 Code window");
+        .expect("failed to build the CajuCode window");
 
     app.run(|app, event| {
         if let RunEvent::Exit = event {
