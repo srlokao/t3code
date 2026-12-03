@@ -292,10 +292,10 @@ describe("DesktopLinuxUrlHandler", () => {
 
     return Effect.gen(function* () {
       yield* runRegister(recorded, {
-        environment: { desktopLauncherPath: Option.some("/opt/CajuCode/t3code") },
+        environment: { desktopLauncherPath: Option.some("/opt/Caju Code/t3code") },
       });
 
-      assert.include(recorded.files[0]?.content, 'Exec="/opt/CajuCode/t3code" %U');
+      assert.include(recorded.files[0]?.content, 'Exec="/opt/Caju Code/t3code" %U');
     });
   });
 
