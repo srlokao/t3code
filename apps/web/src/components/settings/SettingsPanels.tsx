@@ -566,6 +566,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.autoResumeLimitedThreads !== DEFAULT_UNIFIED_SETTINGS.autoResumeLimitedThreads
       ? [gt`Resume after usage limits`]
       : []),
+    ...(settings.switchLimitedAccounts !== DEFAULT_UNIFIED_SETTINGS.switchLimitedAccounts
+      ? [gt`Switch accounts at usage limits`]
+      : []),
     ...(settings.snoozeLimitedThreads !== DEFAULT_UNIFIED_SETTINGS.snoozeLimitedThreads
       ? [gt`Snooze until limits reset`]
       : []),
@@ -754,6 +757,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       sidebarAutoSettleKeepPullRequests: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleKeepPullRequests,
       sidebarAutoSettleOnMerge: DEFAULT_UNIFIED_SETTINGS.sidebarAutoSettleOnMerge,
       autoResumeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.autoResumeLimitedThreads,
+      switchLimitedAccounts: DEFAULT_UNIFIED_SETTINGS.switchLimitedAccounts,
       snoozeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.snoozeLimitedThreads,
       snoozePresets: DEFAULT_UNIFIED_SETTINGS.snoozePresets,
       responseStreamingMode: DEFAULT_UNIFIED_SETTINGS.responseStreamingMode,
@@ -2050,6 +2054,22 @@ export function ThreadsSettingsPanel() {
                 updateSettings({ autoResumeLimitedThreads: Boolean(checked) })
               }
               aria-label={gt`Resume after usage limits`}
+            />
+          }
+        />
+        <SettingsRow
+          serverScoped
+          {...setting("switch-limited-accounts")}
+          description={gt`When a thread hits a usage limit, continue it on another signed-in account of the same provider that still has room. Add accounts in Providers.`}
+          settingKeys={["switchLimitedAccounts"]}
+          control={
+            <ScopedSwitch
+              settingKeys={["switchLimitedAccounts"]}
+              checked={settings.switchLimitedAccounts}
+              onCheckedChange={(checked) =>
+                updateSettings({ switchLimitedAccounts: Boolean(checked) })
+              }
+              aria-label={gt`Switch accounts at usage limits`}
             />
           }
         />

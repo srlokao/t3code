@@ -514,6 +514,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("usage quota rate limit reset recover continue")],
   },
   {
+    id: "switch-limited-accounts",
+    title: msg("Switch accounts at usage limits"),
+    to: "/settings/threads",
+    searchTerms: [msg("usage quota rate limit multiple accounts failover rotate another account")],
+  },
+  {
     id: "working-shelf",
     title: msg("Working section"),
     to: "/settings/general",

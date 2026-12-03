@@ -106,6 +106,7 @@ export function AutoSettleSettingsRows(props: {
   const writeToAll = (
     patch: Partial<AutoSettleSettings> & {
       autoResumeLimitedThreads?: boolean;
+      switchLimitedAccounts?: boolean;
       snoozeLimitedThreads?: boolean;
     },
   ) => props.write(patch);
@@ -140,6 +141,14 @@ export function AutoSettleSettingsRows(props: {
             value={uniformMobileSetting(displayTargets, "autoResumeLimitedThreads")}
             disabled={disabledFor("autoResumeLimitedThreads")}
             onValueChange={(value) => writeToAll({ autoResumeLimitedThreads: value })}
+          />
+          <SettingsSwitchRow
+            icon="person.crop.circle"
+            label={gt`Switch accounts at usage limits`}
+            subtitle={gt`When a thread hits a usage limit, continue it on another signed-in account of the same provider that still has room. Add accounts in Providers.`}
+            value={uniformMobileSetting(displayTargets, "switchLimitedAccounts")}
+            disabled={disabledFor("switchLimitedAccounts")}
+            onValueChange={(value) => writeToAll({ switchLimitedAccounts: value })}
           />
           <SettingsSwitchRow
             icon="clock"
