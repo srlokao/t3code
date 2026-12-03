@@ -4,6 +4,7 @@ import {
   CircleCheckIcon,
   ClockIcon,
   CopyIcon,
+  CopyPlusIcon,
   FolderIcon,
   FolderPlusIcon,
   GitBranchIcon,
@@ -16,6 +17,7 @@ import {
   PinIcon,
   PinOffIcon,
   RefreshCwIcon,
+  TagIcon,
   TimerIcon,
   Trash2Icon,
 } from "lucide-react";
@@ -34,6 +36,7 @@ const ICONS: Record<string, LucideIcon> = {
   "circle-check": CircleCheckIcon,
   clock: ClockIcon,
   copy: CopyIcon,
+  "copy-plus": CopyPlusIcon,
   folder: FolderIcon,
   "folder-plus": FolderPlusIcon,
   "git-branch": GitBranchIcon,
@@ -45,6 +48,7 @@ const ICONS: Record<string, LucideIcon> = {
   pin: PinIcon,
   "pin-off": PinOffIcon,
   "refresh-cw": RefreshCwIcon,
+  tag: TagIcon,
   timer: TimerIcon,
   trash: Trash2Icon,
 };

@@ -56,7 +56,13 @@ import { threadRuntimeCanArchive } from "@t3tools/client-runtime/state/models";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";
-import { canTurnThreadIntoProject, useThreadActions } from "./useThreadActions";
+import {
+  canTurnThreadIntoProject,
+  readThreadCategories,
+  useThreadActions,
+} from "./useThreadActions";
+import { requestThreadCategoryName } from "../components/ThreadCategoryDialog";
+import { threadCategory } from "@t3tools/client-runtime/state/thread-categories";
 
 function failureToast(title: string, error: unknown) {
   toastManager.add(
@@ -98,6 +104,8 @@ export function useThreadActionMenu(input: {
     deleteThread,
     markThreadUnread,
     turnThreadIntoProject,
+    duplicateThread,
+    setThreadCategory,
   } = useThreadActions();
   const regenerateThreadTitle = useOrchestrationCommand(threadEnvironment.regenerateTitle, {
     reportFailure: false,
@@ -162,6 +170,7 @@ export function useThreadActionMenu(input: {
       canContinueElsewhere:
         threadCanStartHandoff(thread.handoff) && readCanMoveThreads(threadRef.environmentId),
       canTurnIntoProject: canTurnThreadIntoProject(threadRef),
+      category: { current: threadCategory(thread.source.tags), available: readThreadCategories() },
     });
     const run = async (action: ThreadActionMenuId) => {
       const api = readLocalApi();
@@ -204,9 +213,33 @@ export function useThreadActionMenu(input: {
           failureToast(title, squashAtomCommandFailure(result));
         }
       };
+      if (action.startsWith("category-set:")) {
+        await reportFailure(m(msg("Failed to update category")), () =>
+          setThreadCategory(threadRef, action.slice("category-set:".length)),
+        );
+        return;
+      }
       switch (action) {
         case "find":
           onFind?.(threadRef);
+          return;
+        case "duplicate":
+          await reportFailure(m(msg("Failed to duplicate thread")), () =>
+            duplicateThread(threadRef),
+          );
+          return;
+        case "category-new": {
+          const name = await requestThreadCategoryName();
+          if (name === null) return;
+          await reportFailure(m(msg("Failed to update category")), () =>
+            setThreadCategory(threadRef, name),
+          );
+          return;
+        }
+        case "category-clear":
+          await reportFailure(m(msg("Failed to update category")), () =>
+            setThreadCategory(threadRef, null),
+          );
           return;
         case "project-settings": {
           const project = projects.find(

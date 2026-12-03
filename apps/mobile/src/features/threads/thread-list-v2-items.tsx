@@ -25,11 +25,17 @@ import {
   formatWorkingDurationLabel,
   resolveThreadWorkingStartedAt,
 } from "@t3tools/client-runtime/state/models";
-import { type EnvironmentId, type EnvironmentMachineKind } from "@t3tools/contracts";
+import { type EnvironmentId, type EnvironmentMachineKind, ThreadId } from "@t3tools/contracts";
 import { toServerClock } from "@t3tools/client-runtime/clock";
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
 import { canSnooze, type SnoozePreset } from "@t3tools/client-runtime/state/thread-settled";
 import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
+import {
+  normalizeThreadCategory,
+  threadCategory,
+  threadCategoryTagChanges,
+} from "@t3tools/client-runtime/state/thread-categories";
+import { uuidv4 } from "../../lib/uuid";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react-native";
@@ -1057,6 +1063,8 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
 
   const visitThread = useAtomCommand(threadEnvironment.visit, { reportFailure: false });
   const markThreadUnread = useAtomCommand(threadEnvironment.markUnread, { reportFailure: false });
+  const duplicateThread = useAtomCommand(threadEnvironment.duplicate);
+  const setThreadTag = useAtomCommand(threadEnvironment.setTag);
   const handleAcknowledgeWoke = useCallback(() => {
     if (props.wokeAt === null) return;
     void visitThread({
@@ -1231,6 +1239,10 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
       ...(thread.latestRun?.completedAt != null && threadCanArchive(thread.runtime)
         ? [{ id: "mark-unread", title: gt`Mark unread`, image: "envelope.badge" }]
         : []),
+      ...(thread.latestRun?.completedAt != null
+        ? [{ id: "duplicate", title: gt`Duplicate thread`, image: "plus.square.on.square" }]
+        : []),
+      { id: "category", title: gt`Category…`, image: "tag" },
       ...(canTurnIntoProject
         ? [
             {
@@ -1412,6 +1424,41 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
           input: { threadId: thread.id },
         });
       }
+      if (nativeEvent.event === "duplicate") {
+        void duplicateThread({
+          environmentId: thread.environmentId,
+          input: {
+            sourceThreadId: thread.id,
+            targetThreadId: ThreadId.make(uuidv4()),
+            title: gt`${{ title: thread.title }} (copy)`,
+            creationSource: "mobile",
+          },
+        });
+      }
+      if (nativeEvent.event === "category") {
+        Dialog.prompt({
+          title: gt`Category`,
+          message: gt`Threads in a category are grouped together. Leave empty to remove.`,
+          initialValue: threadCategory(thread.source.tags) ?? "",
+          confirmText: gt`Save`,
+          onConfirm: (value) => {
+            const category = value.trim() === "" ? null : normalizeThreadCategory(value);
+            if (value.trim() !== "" && category === null) {
+              Dialog.alert(gt`Could not update category`, gt`Enter a name of up to 55 characters.`);
+              return;
+            }
+            void (async () => {
+              for (const change of threadCategoryTagChanges(thread.source.tags, category)) {
+                const result = await setThreadTag({
+                  environmentId: thread.environmentId,
+                  input: { threadId: thread.id, ...change },
+                });
+                if (result._tag === "Failure") return;
+              }
+            })();
+          },
+        });
+      }
       if (nativeEvent.event === "copy-thread") {
         const target = threadChipCopyTarget(
           { environmentId: thread.environmentId, threadId: thread.id },
@@ -1485,6 +1532,8 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
       handleUnsettle,
       handleUnsnooze,
       markThreadUnread,
+      duplicateThread,
+      setThreadTag,
       setCustomSnoozeOpen,
       snoozePresets,
       props.snoozePresets,

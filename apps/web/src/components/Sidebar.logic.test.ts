@@ -37,6 +37,7 @@ import {
   type SidebarListMarker,
   type SidebarSection,
   resolveSidebarDropVerb,
+  groupSidebarThreadsByCategory,
   groupSidebarThreadsByProject,
   resolveSidebarFolderDot,
   sidebarFolderExpansionKeys,
@@ -1950,5 +1951,27 @@ describe("filterSidebarV2VisibleThreads", () => {
     expect(
       filterSidebarV2VisibleThreads([left, archived], null, new Set()).map((entry) => entry.id),
     ).toEqual(["thread-left"]);
+  });
+});
+
+describe("groupSidebarThreadsByCategory", () => {
+  const categoryOf = (thread: { readonly category: string | null }) => thread.category;
+
+  it("leaves the list alone when no thread has a category", () => {
+    expect(groupSidebarThreadsByCategory([{ category: null }], categoryOf)).toBeNull();
+  });
+
+  it("lists uncategorized threads first and folders by name, keeping thread order", () => {
+    const a = { id: "a", category: "work" };
+    const b = { id: "b", category: null };
+    const c = { id: "c", category: "Personal" };
+    const d = { id: "d", category: "work" };
+    expect(groupSidebarThreadsByCategory([a, b, c, d], categoryOf)).toEqual({
+      uncategorized: [b],
+      folders: [
+        { name: "Personal", threads: [c] },
+        { name: "work", threads: [a, d] },
+      ],
+    });
   });
 });

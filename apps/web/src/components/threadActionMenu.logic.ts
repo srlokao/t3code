@@ -21,6 +21,11 @@ export type ThreadActionMenuId =
   | `snooze:${string}`
   | "unsnooze"
   | "rename"
+  | "duplicate"
+  | "category"
+  | "category-new"
+  | "category-clear"
+  | `category-set:${string}`
   | "regenerate-title"
   | "mark-unread"
   | "share-guest"
@@ -132,6 +137,11 @@ export interface ThreadActionMenuState {
   readonly canMoveWorkspace?: boolean;
   /** A No project thread with its own folder, on a server that can promote it. */
   readonly canTurnIntoProject?: boolean;
+  /** Omitted where categories are not offered; `available` lists categories in use. */
+  readonly category?: {
+    readonly current: string | null;
+    readonly available: ReadonlyArray<string>;
+  };
 }
 
 /** Local navigation, read markers, and copying remain available to read-only clients. */
@@ -248,6 +258,39 @@ export function buildThreadActionMenuItems(
           },
         ]
       : []),
+    ...(state.category
+      ? [
+          {
+            id: "category" as const,
+            label: resolve(
+              msg({ context: "submenu to file the thread under a category" })`Category`,
+            ),
+            icon: "tag",
+            children: [
+              ...state.category.available.map((name) => ({
+                id: `category-set:${name}` as const,
+                label: name,
+                checked: state.category?.current === name,
+              })),
+              {
+                id: "category-new" as const,
+                label: resolve(msg("New category…")),
+                separatorBefore: state.category.available.length > 0,
+              },
+              ...(state.category.current === null
+                ? []
+                : [{ id: "category-clear" as const, label: resolve(msg("Remove from category")) }]),
+            ],
+          },
+        ]
+      : []),
+    {
+      id: "duplicate",
+      label: resolve(msg("Duplicate thread")),
+      icon: "copy-plus",
+      // A duplicate starts from the latest completed turn.
+      disabled: !state.hasCompletedRun,
+    },
     ...(state.hasCompletedRun && !state.isRunning
       ? [{ id: "mark-unread" as const, label: resolve(msg("Mark unread")), icon: "mail-open" }]
       : []),

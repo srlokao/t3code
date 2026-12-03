@@ -48,7 +48,13 @@ import {
   readProject,
   readThreadShell,
   readThreadShells,
+  waitForThreadShell,
 } from "../state/entities";
+import { newThreadId } from "../lib/utils";
+import {
+  listThreadCategories,
+  threadCategoryTagChanges,
+} from "@t3tools/client-runtime/state/thread-categories";
 import { useUiStateStore } from "../uiStateStore";
 import { useDiffPanelStore } from "../diffPanelStore";
 import { usePreviewMiniPlayerStore } from "../previewMiniPlayerStore";
@@ -300,6 +306,11 @@ function threadOperationFailure(target: ScopedThreadRef) {
       );
 }
 
+/** Categories in use across loaded threads, for the thread menu. */
+export function readThreadCategories(): string[] {
+  return listThreadCategories(readThreadShells().map((thread) => thread.source.tags));
+}
+
 export function useThreadActions() {
   const archiveThreadMutation = useOrchestrationCommand(threadEnvironment.archive, {
     reportFailure: false,
@@ -346,6 +357,12 @@ export function useThreadActions() {
     threadTriagePermitted,
   );
   const markThreadUnread = useMarkThreadUnread();
+  const duplicateThreadMutation = useOrchestrationCommand(threadEnvironment.duplicate, {
+    reportFailure: false,
+  });
+  const setThreadTagMutation = useOrchestrationCommand(threadEnvironment.setTag, {
+    reportFailure: false,
+  });
   const createProjectFromThread = useAtomCommand(projectEnvironment.createFromThread, {
     reportFailure: false,
   });
@@ -1060,7 +1077,42 @@ export function useThreadActions() {
     return deleteThread(target);
   };
 
+  /** Copies the thread up to its latest completed turn and opens the copy. */
+  const duplicateThread = async (target: ScopedThreadRef) => {
+    const source = readThreadShell(target);
+    const targetThreadId = newThreadId();
+    const result = await duplicateThreadMutation({
+      environmentId: target.environmentId,
+      input: {
+        sourceThreadId: target.threadId,
+        targetThreadId,
+        ...(source ? { title: m(msg`${{ title: source.title }} (copy)`) } : {}),
+      },
+    });
+    if (result._tag === "Failure") return result;
+    const copy = { environmentId: target.environmentId, threadId: targetThreadId };
+    if (!(await waitForThreadShell(copy))) return result;
+    return settlePromise(() =>
+      router.navigate({ to: "/$environmentId/$threadId", params: buildThreadRouteParams(copy) }),
+    );
+  };
+
+  /** Files the thread under `category`, or under none when null. */
+  const setThreadCategory = async (target: ScopedThreadRef, category: string | null) => {
+    const changes = threadCategoryTagChanges(readThreadShell(target)?.source.tags, category);
+    for (const change of changes) {
+      const result = await setThreadTagMutation({
+        environmentId: target.environmentId,
+        input: { threadId: target.threadId, ...change },
+      });
+      if (result._tag === "Failure") return result;
+    }
+    return AsyncResult.success(undefined);
+  };
+
   return {
+    duplicateThread,
+    setThreadCategory,
     archiveThread,
     unarchiveThread,
     deleteThread,

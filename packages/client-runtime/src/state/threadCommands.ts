@@ -39,8 +39,10 @@ import {
   deleteThread,
   editQueuedRun,
   interruptThreadTurn,
+  duplicateThread,
   forkSideChat,
   forkThreadFromRun,
+  setThreadTag,
   markThreadUnread,
   mergeThreadBack,
   promoteQueuedRun,
@@ -481,6 +483,21 @@ export function createThreadEnvironmentAtoms<R, E>(
         mode: "serial",
         key: ({ environmentId, input }) => JSON.stringify([environmentId, input.sourceThreadId]),
       },
+    }),
+    duplicate: createEnvironmentCommand(runtime, {
+      label: "environment-data:commands:thread:duplicate",
+      execute: duplicateThread,
+      scheduler,
+      concurrency: {
+        mode: "serial",
+        key: ({ environmentId, input }) => JSON.stringify([environmentId, input.sourceThreadId]),
+      },
+    }),
+    setTag: createEnvironmentCommand(runtime, {
+      label: "environment-data:commands:thread:set-tag",
+      execute: withShellReceipt(setThreadTag),
+      scheduler,
+      concurrency,
     }),
     forkSideChat: createEnvironmentCommand(runtime, {
       label: "environment-data:commands:thread:fork-side-chat",

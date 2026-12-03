@@ -1127,6 +1127,36 @@ export function groupSidebarThreadsByProject<
   return folders.filter((folder) => folder.threads.length > 0 || keepEmpty(folder.group));
 }
 
+/**
+ * Splits active threads into uncategorized ones, kept in their order and listed first, and one
+ * folder per category in name order. Null when no thread has a category, so the list is unchanged.
+ */
+export function groupSidebarThreadsByCategory<TThread>(
+  threads: readonly TThread[],
+  categoryOf: (thread: TThread) => string | null,
+): {
+  uncategorized: TThread[];
+  folders: Array<{ name: string; threads: TThread[] }>;
+} | null {
+  const uncategorized: TThread[] = [];
+  const byName = new Map<string, TThread[]>();
+  for (const thread of threads) {
+    const name = categoryOf(thread);
+    if (name === null) {
+      uncategorized.push(thread);
+      continue;
+    }
+    const folder = byName.get(name);
+    if (folder) folder.push(thread);
+    else byName.set(name, [thread]);
+  }
+  if (byName.size === 0) return null;
+  const folders = [...byName]
+    .sort(([left], [right]) => left.localeCompare(right, undefined, { sensitivity: "base" }))
+    .map(([name, folderThreads]) => ({ name, threads: folderThreads }));
+  return { uncategorized, folders };
+}
+
 export type SidebarV2TopStatusKind =
   | "approval"
   | "done"

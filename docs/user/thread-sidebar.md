@@ -36,6 +36,7 @@ If a turn fails because its workspace folder is missing, T3 pauses sending and s
 - **Drop files onto a thread** (web/desktop): Drag files from your computer onto any thread row to open it and attach them to its composer.
 - **Pin and reorder**: Pin a thread from its menu or drag threads between **Pinned**, **Active**, and **Settled** (or drag out of **Snoozed** to wake). On mobile, use **Arrange threads** or **Move up / Move down** in the thread menu. Custom order syncs across devices (requires an up-to-date server).
 - **Undo** (web/desktop): Unpinning, settling, snoozing, archiving, or discarding a draft shows a 5-second **Undo** toast (`mod+z`).
+- **Duplicate**: Choose **Duplicate thread** from a thread's menu to start an independent copy from its latest completed turn.
 - **Titles**: Choose **Regenerate title** from a thread's menu, or customize title style in **Settings → Threads → Text generation → Thread title instructions** (global or per-project).
 
 ### Working section (beta)
@@ -43,6 +44,10 @@ If a turn fails because its workspace folder is missing, T3 pauses sending and s
 Enabled by default (**Settings → General → Working section**, per device). Unpinned threads that are actively running—or waiting on subagents, watched PRs, or monitors—collapse into a **Working** section below Active, and return to the top of Active when they finish, fail, or need input.
 
 While enabled, Active is sorted by most recent return (manual reordering is paused until you turn it off).
+
+### Categories
+
+Choose **Category** from a thread's menu to file it under a name (on mobile, enter a name or leave it empty to remove it). On web/desktop, categorized active threads are grouped into collapsible folders at the end of Active; manual reordering of Active pauses while any categories are shown. Categories are thread tags (`category:<name>`), so agents can set them too.
 
 ### Group threads by project (beta)
 

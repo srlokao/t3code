@@ -265,6 +265,17 @@ export interface ForkSideChatInput extends CommandMetadata {
   readonly title?: string;
 }
 
+export interface DuplicateThreadInput extends CommandMetadata {
+  readonly sourceThreadId: ThreadId;
+  readonly targetThreadId: ThreadId;
+  readonly title?: string;
+}
+
+export interface SetThreadTagInput extends ThreadCommandInput {
+  readonly tag: string;
+  readonly tagged: boolean;
+}
+
 export interface MergeThreadBackInput extends CommandMetadata {
   readonly sourceThreadId: ThreadId;
   readonly targetThreadId: ThreadId;
@@ -1193,6 +1204,36 @@ export const forkSideChat = Effect.fn("EnvironmentCommands.forkSideChat")(functi
       ...(input.title === undefined ? {} : { title: input.title }),
     }),
   );
+});
+
+/** Copies the thread up to its latest completed turn into a new, independent thread. */
+export const duplicateThread = Effect.fn("EnvironmentCommands.duplicateThread")(function* (
+  input: DuplicateThreadInput,
+) {
+  return yield* resendAfterSocketLoss(
+    dispatch({
+      type: "thread.fork",
+      commandId: yield* allocateCommandId(input),
+      createdBy: "user",
+      creationSource: input.creationSource ?? "web",
+      sourceThreadId: input.sourceThreadId,
+      targetThreadId: input.targetThreadId,
+      sourcePoint: { type: "latest_stable" },
+      ...(input.title === undefined ? {} : { title: input.title }),
+    }),
+  );
+});
+
+export const setThreadTag = Effect.fn("EnvironmentCommands.setThreadTag")(function* (
+  input: SetThreadTagInput,
+) {
+  return yield* dispatch({
+    type: "thread.tag.set",
+    commandId: yield* allocateCommandId(input),
+    threadId: input.threadId,
+    tag: input.tag,
+    tagged: input.tagged,
+  });
 });
 
 export const mergeThreadBack = Effect.fn("EnvironmentCommands.mergeThreadBack")(function* (

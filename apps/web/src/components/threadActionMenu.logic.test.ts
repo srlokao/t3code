@@ -44,6 +44,7 @@ describe("buildThreadActionMenuItems", () => {
             "unsnooze",
             "rename",
             "regenerate-title",
+            "duplicate",
             "auto-settle",
             "archive",
             "delete",
@@ -54,6 +55,7 @@ describe("buildThreadActionMenuItems", () => {
             "snooze",
             "rename",
             "regenerate-title",
+            "duplicate",
             "auto-settle",
             "archive",
             "delete",
@@ -89,5 +91,35 @@ describe("buildThreadActionMenuItems", () => {
   it("disables only rename where no inline title editor exists", () => {
     const items = buildThreadActionMenuItems({ ...baseState, canRename: false });
     expect(items.filter((item) => item.disabled).map((item) => item.id)).toEqual(["rename"]);
+  });
+
+  it("offers categories in use, a new one, and removal only when filed", () => {
+    const items = buildThreadActionMenuItems({
+      ...baseState,
+      category: { current: "Work", available: ["Personal", "Work"] },
+    });
+    const children = items.find((item) => item.id === "category")?.children ?? [];
+    expect(children.map((child) => [child.id, child.checked ?? false])).toEqual([
+      ["category-set:Personal", false],
+      ["category-set:Work", true],
+      ["category-new", false],
+      ["category-clear", false],
+    ]);
+    const unfiled = buildThreadActionMenuItems({
+      ...baseState,
+      category: { current: null, available: [] },
+    });
+    expect(
+      unfiled.find((item) => item.id === "category")?.children?.map((child) => child.id),
+    ).toEqual(["category-new"]);
+  });
+
+  it("duplicates only a thread with a completed turn", () => {
+    const duplicate = (hasCompletedRun: boolean) =>
+      buildThreadActionMenuItems({ ...baseState, hasCompletedRun }).find(
+        (item) => item.id === "duplicate",
+      );
+    expect(duplicate(false)?.disabled).toBe(true);
+    expect(duplicate(true)?.disabled).toBe(false);
   });
 });

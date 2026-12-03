@@ -128,9 +128,13 @@ import {
 } from "../threadSelectionStore";
 import {
   canTurnThreadIntoProject,
+  readThreadCategories,
   useAcknowledgeThreadWoke,
   useThreadActions,
 } from "../hooks/useThreadActions";
+import { requestThreadCategoryName } from "./ThreadCategoryDialog";
+import { SidebarCategoryHeader } from "./sidebar/SidebarCategoryHeader";
+import { threadCategory } from "@t3tools/client-runtime/state/thread-categories";
 import { useHandleNewThread } from "../hooks/useHandleNewThread";
 import { useOrderWhileOpen } from "../hooks/useOrderWhileOpen";
 import { useProjectPin } from "../hooks/useProjectGroupUpdate";
@@ -190,6 +194,7 @@ import {
 import {
   applySidebarThreadDrop,
   filterSidebarV2VisibleThreads,
+  groupSidebarThreadsByCategory,
   groupSidebarThreadsByProject,
   sidebarFolderExpansionKeys,
   buildBulkTitleRegenerationContextMenuItem,
@@ -358,6 +363,9 @@ const REVEAL_ROW_CLASS_NAME =
 const SETTLED_SHELF_EXPANDED_KEY = "t3code:sidebar:settled-expanded";
 const SNOOZED_SHELF_EXPANDED_KEY = "t3code:sidebar:snoozed-expanded";
 const WORKING_SHELF_EXPANDED_KEY = "t3code:sidebar:working-expanded";
+const COLLAPSED_CATEGORIES_KEY = "t3code:sidebar:collapsed-categories";
+const NO_COLLAPSED_CATEGORIES: ReadonlyArray<string> = [];
+const CollapsedCategories = Schema.Array(Schema.String);
 
 const inboxReturns = createInboxReturnTracker();
 
@@ -493,6 +501,11 @@ function useSidebarThreads(input: {
     false,
     Schema.Boolean,
   );
+  const [collapsedCategories, setCollapsedCategories] = useLocalStorage(
+    COLLAPSED_CATEGORIES_KEY,
+    NO_COLLAPSED_CATEGORIES,
+    CollapsedCategories,
+  );
   // Shared with the old per-project sidebar, so folders keep their open state.
   const projectExpandedById = useUiStateStore((store) => store.projectExpandedById);
   const setProjectExpanded = useUiStateStore((store) => store.setProjectExpanded);
@@ -580,10 +593,30 @@ function useSidebarThreads(input: {
             canShowLess: showAll && hidden.length > 0,
           };
         });
+  // Project folders already group the work, so categories only fold the plain Active list.
+  const categoryGroups =
+    folderGroups === null
+      ? groupSidebarThreadsByCategory(activeThreads, (thread) => threadCategory(thread.source.tags))
+      : null;
+  const categoryFolders =
+    categoryGroups?.folders.map((folder) => {
+      const collapsed = collapsedCategories.includes(folder.name);
+      return {
+        name: folder.name,
+        count: folder.threads.length,
+        collapsed,
+        threads: collapsed ? routeThreadOnly(folder.threads, routeRowThreadKey) : folder.threads,
+      };
+    }) ?? null;
+  // Categories come first, so rows are listed in the order they are drawn.
+  const listedActiveThreads =
+    categoryGroups === null || categoryFolders === null
+      ? activeThreads
+      : [...categoryFolders.flatMap((folder) => folder.threads), ...categoryGroups.uncategorized];
   const orderedThreads = [
     ...pinnedThreads,
     ...(projectFolders === null
-      ? activeThreads
+      ? listedActiveThreads
       : projectFolders.flatMap((folder) => folder.threads)),
     ...visibleWorkingThreads,
     ...visibleSnoozedThreads,
@@ -625,6 +658,14 @@ function useSidebarThreads(input: {
     toggleSnoozedShelf: () => setSnoozedShelfExpanded((value) => !value),
     workingShelfExpanded,
     toggleWorkingShelf: () => setWorkingShelfExpanded((value) => !value),
+    categoryFolders,
+    listedActiveThreads,
+    // Grouped rows cannot be reordered by hand, like the time-ordered list with the Working shelf.
+    activeTimeOrdered: workingShelfEnabled || categoryFolders !== null,
+    toggleCategory: (name: string) =>
+      setCollapsedCategories((current) =>
+        current.includes(name) ? current.filter((entry) => entry !== name) : [...current, name],
+      ),
     projectFolders,
     toggleProjectFolder: (group: SidebarProjectSnapshot) => {
       const keys = sidebarFolderExpansionKeys(group);
@@ -987,6 +1028,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     markThreadUnread,
     archiveThread,
     deleteThread,
+    duplicateThread,
+    setThreadCategory,
   } = useThreadActions();
   const updateThreadMetadata = useOrchestrationCommand(threadEnvironment.updateMetadata, {
     reportFailure: false,
@@ -1386,6 +1429,10 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     projectFolders,
     toggleProjectFolder,
     toggleProjectFolderShowAll,
+    categoryFolders,
+    listedActiveThreads,
+    activeTimeOrdered,
+    toggleCategory,
     renderedSettledThreads,
     visibleSnoozedThreads,
     visibleWorkingThreads,
@@ -2049,7 +2096,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     const pinnedRows = rowsOf(pinnedThreads, "pinned");
     items.push(...pinnedRows);
     items.push({ kind: "marker", marker: "pinned-divider" });
-    const activeRows = rowsOf(activeThreads, "active");
+    const activeRows = rowsOf(listedActiveThreads, "active");
     items.push({ kind: "marker", marker: "active-placeholder" });
     items.push(...activeRows);
     if (workingThreads.length > 0) {
@@ -2097,6 +2144,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           `${folder.group.projectKey}:${folder.canShowLess}:${folder.threads.map(threadShellKey).join(",")}`,
       )
       .join("\n") ?? "",
+    categoryFolders?.map((folder) => `${folder.name}:${folder.collapsed}`).join("\n") ?? "",
     visibleDraftSessionCount,
     routeDraftIdForRows ?? "",
   ].join("\0");
@@ -2175,7 +2223,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             activeOrder: activeKeys,
             activeKeysById,
             activeReorderableKeys: activeReorderableThreadKeys,
-            activeTimeOrdered: workingShelfEnabled,
+            activeTimeOrdered,
           }).kind !== "none"
         );
       },
@@ -2209,7 +2257,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       activeOrder: activeKeys,
       activeKeysById,
       activeReorderableKeys: activeReorderableThreadKeys,
-      activeTimeOrdered: workingShelfEnabled,
+      activeTimeOrdered,
     });
     if (plan.kind === "none") return;
     if (plan.kind === "settle" && settlingThreadKeysRef.current.has(activeKey)) return;
@@ -2807,6 +2855,10 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 threadCanStartHandoff(thread.handoff) &&
                 readCanMoveThreads(threadRef.environmentId),
               canTurnIntoProject: canTurnThreadIntoProject(threadRef),
+              category: {
+                current: threadCategory(thread.source.tags),
+                available: readThreadCategories(),
+              },
               canRename: !fromSearch,
               supports: {
                 settlement: configLoaded,
@@ -2840,7 +2892,42 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           if (preset) attemptSnooze(threadRef, preset);
           return;
         }
+        const reportFailure = (title: string, result: AtomCommandResult<unknown, unknown>) => {
+          if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
+            toastManager.add(
+              stackedThreadToast({
+                type: "error",
+                title,
+                description:
+                  thrownErrorMessage(squashAtomCommandFailure(result), m) ?? gt`An error occurred.`,
+              }),
+            );
+          }
+        };
+        if (clicked.value.startsWith("category-set:")) {
+          reportFailure(
+            gt`Failed to update category`,
+            await setThreadCategory(threadRef, clicked.value.slice("category-set:".length)),
+          );
+          return;
+        }
         switch (clicked.value) {
+          case "duplicate":
+            reportFailure(gt`Failed to duplicate thread`, await duplicateThread(threadRef));
+            return;
+          case "category-new": {
+            const name = await requestThreadCategoryName();
+            if (name !== null) {
+              reportFailure(
+                gt`Failed to update category`,
+                await setThreadCategory(threadRef, name),
+              );
+            }
+            return;
+          }
+          case "category-clear":
+            reportFailure(gt`Failed to update category`, await setThreadCategory(threadRef, null));
+            return;
           case "filter-by-project":
             if (threadProjectGroup) {
               setProjectScopeKeys(
@@ -3700,6 +3787,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       );
                     };
                     const from = isContextDrag ? null : (dragState?.activeSection ?? null);
+                    const categorizedThreadKeys = new Set(
+                      (categoryFolders ?? []).flatMap((folder) =>
+                        folder.threads.map(threadShellKey),
+                      ),
+                    );
                     const items: ReactNode[] = [
                       <SidebarDraftBlock
                         key="draft-sessions"
@@ -3719,6 +3811,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       if (item.kind === "thread") {
                         // Folders draw active rows in their own place below.
                         if (projectFolders !== null && item.section === "active") continue;
+                        if (item.section === "active" && categorizedThreadKeys.has(item.key)) {
+                          continue;
+                        }
                         items.push(renderThreadRow(threadByKey.get(item.key)!, item.section));
                         continue;
                       }
@@ -3815,6 +3910,20 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               isDropTarget={dragTargetSection === "active"}
                             />,
                           );
+                          for (const folder of categoryFolders ?? []) {
+                            items.push(
+                              <SidebarCategoryHeader
+                                key={`category:${folder.name}`}
+                                name={folder.name}
+                                count={folder.count}
+                                collapsed={folder.collapsed}
+                                onToggle={toggleCategory}
+                              />,
+                            );
+                            for (const thread of folder.threads) {
+                              items.push(renderThreadRow(thread, "active"));
+                            }
+                          }
                           break;
                         case "working-header":
                           items.push(

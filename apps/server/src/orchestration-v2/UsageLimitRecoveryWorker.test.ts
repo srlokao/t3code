@@ -192,7 +192,7 @@ describe("pickSwitchAccount", () => {
   });
 
   it("counts a full window again once it has reset", () => {
-    const resetAt = new Date(nowMs - 1).toISOString();
+    const resetAt = DateTime.formatIso(DateTime.makeUnsafe(nowMs - 1));
     assert.equal(
       pick([claudeAccount("claude"), claudeAccount("next", { usageLimits: usage(100, resetAt) })]),
       "next",
