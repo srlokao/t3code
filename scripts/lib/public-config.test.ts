@@ -19,11 +19,11 @@ describe("loadRepoEnv", () => {
     const repoRoot = makeTemporaryDirectory();
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env"),
-      "CAJUCODE_CLERK_PUBLISHABLE_KEY=pk_root\nCAJUCODE_CLERK_JWT_TEMPLATE=template_root\nCAJUCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_root\nCAJUCODE_RELAY_URL=https://root.example.test\n",
+      "CAJUCODE_RELAY_URL=https://root.example.test\n",
     );
     NodeFS.writeFileSync(
       NodePath.join(repoRoot, ".env.local"),
-      "CAJUCODE_CLERK_PUBLISHABLE_KEY=pk_local\nCAJUCODE_CLERK_JWT_TEMPLATE=template_local\nCAJUCODE_CLERK_CLI_OAUTH_CLIENT_ID=oauth_local\nCAJUCODE_RELAY_URL=https://local.example.test\n",
+      "CAJUCODE_RELAY_URL=https://local.example.test\n",
     );
 
     expect(loadRepoEnv({ baseEnv: {}, repoRoot }).CAJUCODE_RELAY_URL).toBe(
@@ -32,21 +32,11 @@ describe("loadRepoEnv", () => {
     expect(
       loadRepoEnv({
         baseEnv: {
-          CAJUCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-          CAJUCODE_CLERK_JWT_TEMPLATE: "template_ci",
-          CAJUCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
           CAJUCODE_RELAY_URL: "https://ci.example.test",
         },
         repoRoot,
       }),
     ).toMatchObject({
-      CAJUCODE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      CAJUCODE_CLERK_CLI_OAUTH_CLIENT_ID: "oauth_ci",
-      VITE_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_ci",
-      CAJUCODE_CLERK_JWT_TEMPLATE: "template_ci",
-      VITE_CLERK_JWT_TEMPLATE: "template_ci",
-      EXPO_PUBLIC_CLERK_JWT_TEMPLATE: "template_ci",
       CAJUCODE_RELAY_URL: "https://ci.example.test",
       VITE_CAJUCODE_RELAY_URL: "https://ci.example.test",
     });
