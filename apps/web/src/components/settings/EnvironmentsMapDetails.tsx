@@ -1,11 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { connectionStatusTitle } from "@t3tools/client-runtime/connection";
 import type { PeerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
-import {
-  AuthMcpClientAccess,
-  type EnvironmentId,
-  resolveEnvironmentMachineKind,
-} from "@t3tools/contracts";
+import { AuthMcpClientAccess, resolveEnvironmentMachineKind } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages, plural, part, n } from "gt-react";
 import { ArrowRightIcon, ClockAlertIcon, PlusIcon, TriangleAlertIcon, XIcon } from "lucide-react";
@@ -133,7 +129,6 @@ export interface FleetDetailsProps {
   readonly onToggleStack: (stackId: string) => void;
   /** The list's own row for a saved environment, or null where the list has none. */
   readonly renderSavedEnvironment: (environment: EnvironmentPresentation) => ReactNode;
-  readonly renderConnectMachine: (environmentId: EnvironmentId) => ReactNode;
   readonly onAddEnvironment: (host?: string) => void;
 }
 
@@ -684,7 +679,6 @@ function NodeDetails({
   onSelect,
   onLinkFrom,
   renderSavedEnvironment,
-  renderConnectMachine,
   onAddEnvironment,
 }: Omit<FleetDetailsProps, "selection" | "found" | "stacks" | "onToggleStack" | "onSelect"> & {
   readonly node: FleetNode;
@@ -729,8 +723,7 @@ function NodeDetails({
   if (node.kind === "connect") {
     return (
       <>
-        {renderConnectMachine(node.environmentId)}
-        <div className={cn(SECTION, "space-y-3 border-t border-border/60")}>
+        <div className={cn(SECTION, "space-y-3")}>
           <p className="max-w-2xl text-muted-foreground">
             {gt`Add ${{ label: node.label }} to this app to connect to it.`}
           </p>
