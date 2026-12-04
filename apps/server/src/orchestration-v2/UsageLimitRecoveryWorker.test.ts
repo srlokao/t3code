@@ -208,7 +208,7 @@ describe("pickSwitchAccount", () => {
     const command = switchAccountCommand(thread, ProviderInstanceId.make("next"));
     assert.deepInclude(command, {
       type: "message.dispatch",
-      manualContinuationOfRunId: thread.latestRunId,
+      manualContinuationOfRunId: thread.latestRunId ?? undefined,
       modelSelection: { instanceId: ProviderInstanceId.make("next"), model: "claude-opus" },
     });
   });

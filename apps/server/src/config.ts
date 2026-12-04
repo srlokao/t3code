@@ -22,7 +22,6 @@ import { type ReleaseChannel, releaseResourceAttributes } from "@t3tools/shared/
 import packageJson from "../package.json" with { type: "json" };
 
 // Official release workflows set this telemetry channel; other builds report dev.
-// Unlike __CAJUCODE_BUILD_CHANNEL__, this is not the sign-in page's latest/nightly channel.
 declare const __CAJUCODE_TELEMETRY_CHANNEL__: ReleaseChannel | undefined;
 export const telemetryChannel: ReleaseChannel =
   typeof __CAJUCODE_TELEMETRY_CHANNEL__ === "undefined" ? "dev" : __CAJUCODE_TELEMETRY_CHANNEL__;
