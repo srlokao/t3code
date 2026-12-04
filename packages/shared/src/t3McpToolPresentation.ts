@@ -107,13 +107,17 @@ function tool(
   return { displayName, labels, icon, summaryAction };
 }
 
-// Codex registers "cajucode-direct" for CajuCode tools kept out of Code Mode.
+// Codex registers "cajucode-direct" for CajuCode tools kept out of Code Mode. The t3 names
+// keep tool calls in threads recorded before the rename readable.
 const CAJUCODE_MCP_SERVER_ALIASES = new Set([
   "cajucode",
-  "cajucode_code",
-  "t3code",
   "cajucode-direct",
   "cajucode_direct",
+  "t3-code",
+  "t3_code",
+  "t3code",
+  "t3-code-direct",
+  "t3_code_direct",
 ]);
 
 const PULL_REQUEST_SEARCH = tool(
@@ -519,10 +523,13 @@ const TOOL_NAME_CACHE_LIMIT = 10_000;
 const TOOL_NAME_CACHE_MAX_KEY_LENGTH = 256;
 
 function resolveT3McpToolName(value: string): string | null {
-  if (value.length > TOOL_NAME_CACHE_MAX_KEY_LENGTH) return parseT3McpToolName(value);
+  if (value.length > TOOL_NAME_CACHE_MAX_KEY_LENGTH) {
+    return parseT3McpToolName(value)?.replace(/^t3_/, "cajucode_") ?? null;
+  }
   const cached = toolNameCache.get(value);
   if (cached !== undefined) return cached;
-  const name = parseT3McpToolName(value);
+  // Threads recorded before the rename call the same tools t3_*.
+  const name = parseT3McpToolName(value)?.replace(/^t3_/, "cajucode_") ?? null;
   if (toolNameCache.size >= TOOL_NAME_CACHE_LIMIT) toolNameCache.clear();
   toolNameCache.set(value, name);
   return name;
@@ -542,18 +549,19 @@ function parseT3McpToolName(value: string): string | null {
   }
 
   const namespaceMatch =
-    /^(?<server>t3[-_]code[-_]direct|cajucode|cajucode_code|t3code)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(
-      label,
-    );
+    /^(?<server>(?:cajucode|t3[-_]?code)(?:[-_]direct)?)(?:[.:/]|\s*·\s*)(?<tool>.+)$/i.exec(label);
   if (namespaceMatch?.groups) {
     return namespaceMatch.groups.tool ?? null;
   }
 
-  const prefixed = /^(?:mcp[-_]{1,2})?t3[-_ ]?code(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
+  const prefixed = /^(?:mcp[-_]{1,2})?(?:cajucode|t3[-_ ]?code)(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(
+    label,
+  );
   const candidate = prefixed?.groups?.tool ?? label;
   if (Object.hasOwn(CAJUCODE_MCP_TOOLS, candidate)) return candidate;
+  if (Object.hasOwn(CAJUCODE_MCP_TOOLS, label)) return label;
   // OpenCode 2 thread prefixes can contain underscores; choose the longest known tool-name suffix.
-  if (!/^cajucode-/i.test(label)) return null;
+  if (!/^(?:cajucode|t3-code)-/i.test(label)) return null;
   let longest: string | null = null;
   for (const tool of Object.keys(CAJUCODE_MCP_TOOLS)) {
     if (label.endsWith(`_${tool}`) && tool.length > (longest?.length ?? 0)) longest = tool;

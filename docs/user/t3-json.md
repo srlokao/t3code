@@ -13,11 +13,11 @@ Settings that `cajucode.json` can declare resolve in this order (first non-inher
 
 ## Schema reference
 
-Add `"$schema": "https://t3.codes/schema/cajucode.json"` for editor autocomplete and validation:
+Add `"$schema": "https://raw.githubusercontent.com/srlokao/t3code/main/packages/contracts/schema/cajucode.json"` for editor autocomplete and validation:
 
 ```json
 {
-  "$schema": "https://t3.codes/schema/cajucode.json",
+  "$schema": "https://raw.githubusercontent.com/srlokao/t3code/main/packages/contracts/schema/cajucode.json",
   "iconPath": "assets/logo.svg",
   "defaultThreadEnvMode": "worktree",
   "worktreeSubmodules": "top-level",

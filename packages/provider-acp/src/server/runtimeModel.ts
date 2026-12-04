@@ -1131,10 +1131,10 @@ function acpMcpFallbackInput(value: string | undefined): Record<string, unknown>
 
 // Known T3 inventory gates matches, so server-name separators can stay loose. Kiro titles "@cajucode/<tool>".
 const CAJUCODE_MCP_TITLE_CALL =
-  /^(?:@|mcp[-_]{1,2})?t3[-_ ]?code[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
+  /^(?:@|mcp[-_]{1,2})?(?:cajucode|t3[-_ ]?code)[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
 
 const CAJUCODE_MCP_TITLE_SUFFIX_CALL =
-  /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \(t3[-_ ]?code MCP Server\)(?::|$)|[-_.]t3[-_ ]?code$)/i;
+  /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \((?:cajucode|t3[-_ ]?code) MCP Server\)(?::|$)|[-_.](?:cajucode|t3[-_ ]?code)$)/i;
 
 /**
  * glm and Kimi use bare names. Kimi appends streamed JSON arguments. Require a
@@ -1152,7 +1152,10 @@ function unwrapT3ToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
 ): AcpMcpToolCallIdentity {
-  if (!/^t3[-_ ]?code$/i.test(identity.server) || identity.tool !== CAJUCODE_MCP_TOOL_CALL_PROXY) {
+  if (
+    !/^(?:cajucode|t3[-_ ]?code)$/i.test(identity.server) ||
+    identity.tool !== CAJUCODE_MCP_TOOL_CALL_PROXY
+  ) {
     return identity;
   }
   // Native MCP wrappers pass `{ name, arguments }` directly; `is_mcp_tool_call` nests them under `arguments`.
@@ -1223,7 +1226,7 @@ export function extractMcpToolCallIdentity(
     : undefined;
   const metaServerId = typeof meta?.serverId === "string" ? meta.serverId.trim() : "";
   const metaToolName = typeof meta?.toolName === "string" ? meta.toolName.trim() : "";
-  if (/^t3[-_ ]?code$/i.test(metaServerId) && metaToolName.length > 0) {
+  if (/^(?:cajucode|t3[-_ ]?code)$/i.test(metaServerId) && metaToolName.length > 0) {
     if (
       metaToolName === CAJUCODE_MCP_TOOL_CALL_PROXY ||
       metaToolName.endsWith(`_${CAJUCODE_MCP_TOOL_CALL_PROXY}`) ||
@@ -1249,8 +1252,8 @@ export function extractMcpToolCallIdentity(
   const gooseExtension =
     typeof gooseToolCall?.extensionName === "string" ? gooseToolCall.extensionName.trim() : "";
   const assertsForeignOrigin =
-    (metaServerId.length > 0 && !/^t3[-_ ]?code$/i.test(metaServerId)) ||
-    (gooseExtension.length > 0 && !/^t3[-_ ]?code$/i.test(gooseExtension));
+    (metaServerId.length > 0 && !/^(?:cajucode|t3[-_ ]?code)$/i.test(metaServerId)) ||
+    (gooseExtension.length > 0 && !/^(?:cajucode|t3[-_ ]?code)$/i.test(gooseExtension));
   // goose metadata also tags built-ins; retain their command/file projections instead of classifying as MCP.
   if (assertsForeignOrigin) {
     if (metaServerId.length === 0 || metaToolName.length === 0) return undefined;
@@ -1283,12 +1286,12 @@ export function extractMcpToolCallIdentity(
     if (
       qualified?.[1] &&
       qualified[2] &&
-      /^editor_t3_?code_[0-9a-f]{8}$/.test(qualified[1]) &&
+      /^editor_(?:cajucode|t3_?code)_[0-9a-f]{8}$/.test(qualified[1]) &&
       CAJUCODE_MCP_TOOL_NAMES.has(qualified[2])
     ) {
       return { server: "cajucode", tool: qualified[2] };
     }
-    if (qualified?.[1] && qualified[2] && !/^t3[-_ ]?code$/i.test(qualified[1]))
+    if (qualified?.[1] && qualified[2] && !/^(?:cajucode|t3[-_ ]?code)$/i.test(qualified[1]))
       return { server: qualified[1], tool: qualified[2] };
     const name = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
     const qualifiedMatch =

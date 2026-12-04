@@ -12,12 +12,12 @@ Install the `cajucode` command to `~/.local/bin`:
 
 ```bash
 # macOS / Linux
-curl -fsSL https://t3.codes/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/srlokao/t3code/main/scripts/install.sh | sh
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://t3.codes/install.ps1 | iex
+irm https://raw.githubusercontent.com/srlokao/t3code/main/scripts/install.ps1 | iex
 ```
 
 Set `CAJUCODE_CHANNEL=nightly` for nightly builds or `CAJUCODE_VERSION=<ver>` to pin a version. To try once without installing, run `npx cajucode@latest` (requires Node.js; always runs the latest stable release).

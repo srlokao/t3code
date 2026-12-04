@@ -144,7 +144,7 @@ describe("resolveWorkEntryToolPresentation", () => {
     "mcp__t3code__preview_click",
     "T3-code.preview_click",
     "cajucode · preview_click completed",
-    "cajucode_code/preview_click",
+    "cajucode/preview_click",
     "preview_click",
   ])("recognizes browser tool names across providers: %s", (label) => {
     expect(resolveWorkEntryToolPresentation({ label })).toEqual({

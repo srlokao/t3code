@@ -124,7 +124,7 @@ describe("AcpClientTerminals", () => {
           command: process.execPath,
           args: [
             "-e",
-            "const env = process.env; process.stdout.write([env.CAJUCODE_ACP_MCP_AUTHORIZATION ?? '', env.t3_Acp_Mcp_Endpoint ?? '', env.CAJUCODE_THREAD_ID ?? '', env.CAJUCODE_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'CAJUCODE_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
+            "const env = process.env; process.stdout.write([env.CAJUCODE_ACP_MCP_AUTHORIZATION ?? '', env.cajucode_Acp_Mcp_Endpoint ?? '', env.CAJUCODE_THREAD_ID ?? '', env.CAJUCODE_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'CAJUCODE_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
           ],
           ...(sessionId === "unknown"
             ? {}
@@ -144,7 +144,7 @@ describe("AcpClientTerminals", () => {
       Effect.provideService(HostProcess.Environment, {
         ...process.env,
         CAJUCODE_ACP_MCP_AUTHORIZATION: "launching-thread-token",
-        t3_Acp_Mcp_Endpoint: "launching-thread-endpoint",
+        cajucode_Acp_Mcp_Endpoint: "launching-thread-endpoint",
         CAJUCODE_THREAD_ID: "launching-thread",
         CAJUCODE_TEST_INHERITED: "kept",
         CAJUCODE_TEST_OVERRIDE: "inherited",

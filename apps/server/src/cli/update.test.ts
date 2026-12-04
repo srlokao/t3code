@@ -269,8 +269,8 @@ it.layer(NodeServices.layer)("cajucode update launcher", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
-      const oldExe = path.join(root, "runtime/versions/1.0.0/t3");
-      const newExe = path.join(root, "runtime/versions/2.0.0/t3");
+      const oldExe = path.join(root, "runtime/versions/1.0.0/cajucode");
+      const newExe = path.join(root, "runtime/versions/2.0.0/cajucode");
       const launcher = path.join(root, "bin/cajucode");
       for (const file of [oldExe, newExe]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
@@ -338,7 +338,7 @@ it.layer(NodeServices.layer)("cajucode update launcher", (it) => {
           });
         }
         const launcher = path.join(root, "bin/cajucode");
-        const alias = path.join(root, "alias/t3");
+        const alias = path.join(root, "alias/cajucode");
         yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
         yield* fs.makeDirectory(path.dirname(alias), { recursive: true });
         yield* fs.writeFileString(launcher, posixLauncherScript(entry("1.0.0")), { mode: 0o755 });
@@ -416,13 +416,13 @@ it.layer(NodeServices.layer)("cajucode update launcher", (it) => {
       }
       // A launcher in the CajuCode home itself, which neither PATH nor the default bin dir reaches.
       const launcher = path.join(root, "cajucode");
-      yield* fs.symlink(path.join(root, "runtime/versions/1.0.0/t3"), launcher);
+      yield* fs.symlink(path.join(root, "runtime/versions/1.0.0/cajucode"), launcher);
 
       const launchersFile = path.join(root, "runtime/launchers");
       yield* repointLauncher({
         launchedAs: launcher,
         baseDir: root,
-        targetEntryPath: path.join(root, "runtime/versions/2.0.0/t3"),
+        targetEntryPath: path.join(root, "runtime/versions/2.0.0/cajucode"),
       }).pipe(
         Effect.provideService(FileSystem.FileSystem, {
           ...fs,
@@ -449,7 +449,7 @@ it.layer(NodeServices.layer)("cajucode update launcher", (it) => {
       assert.deepStrictEqual(removed, ["1.0.0"]);
       assert.equal(
         yield* readPosixLauncherTarget(launcher),
-        path.join(root, "runtime/versions/2.0.0/t3"),
+        path.join(root, "runtime/versions/2.0.0/cajucode"),
       );
     }).pipe(Effect.provideService(HostProcess.Platform, "linux")),
   );
@@ -458,8 +458,8 @@ it.layer(NodeServices.layer)("cajucode update launcher", (it) => {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
-    const oldExe = path.join(root, "runtime/versions/1.0.0/t3");
-    const newExe = path.join(root, "runtime/versions/2.0.0/t3");
+    const oldExe = path.join(root, "runtime/versions/1.0.0/cajucode");
+    const newExe = path.join(root, "runtime/versions/2.0.0/cajucode");
     const launcher = path.join(root, "cajucode");
     for (const file of [oldExe, newExe]) {
       yield* fs.makeDirectory(path.dirname(file), { recursive: true });
@@ -544,11 +544,11 @@ it.layer(NodeServices.layer)("cajucode update launcher", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
-      const newExe = path.join(root, "runtime/versions/2.0.0/t3");
+      const newExe = path.join(root, "runtime/versions/2.0.0/cajucode");
       const copy = path.join(root, "copy/t3");
       const foreign = path.join(root, "foreign/t3");
       const elsewhere = path.join(root, "elsewhere/t3");
-      const otherHome = path.join(root, "other/runtime/versions/1.0.0/t3");
+      const otherHome = path.join(root, "other/runtime/versions/1.0.0/cajucode");
       const otherLauncher = path.join(root, "other/bin/cajucode");
       for (const file of [newExe, copy, elsewhere, otherHome]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
@@ -798,7 +798,8 @@ it.layer(NodeServices.layer)("cajucode update checks the database before switchi
     stdoutInvalidUtf8: false,
     stderrInvalidUtf8: false,
   });
-  const blockedReason = "This database has migrations that t3@0.1.8 does not know: 79_example.";
+  const blockedReason =
+    "This database has migrations that cajucode@0.1.8 does not know: 79_example.";
 
   it.effect.each([
     {
@@ -825,7 +826,7 @@ it.layer(NodeServices.layer)("cajucode update checks the database before switchi
       launcherProtocol: 3,
       preflight: preflightOutput("", 1),
       failure:
-        "t3@0.1.8 could not confirm it supports this database (its check exited with code 1), so cajucode did not switch to it.",
+        "cajucode@0.1.8 could not confirm it supports this database (its check exited with code 1), so cajucode did not switch to it.",
     },
     {
       // Newer builds keep accepting the current launcher protocol, which may drop 3.
@@ -963,7 +964,7 @@ it.layer(NodeServices.layer)("cajucode update checks the database before switchi
 
       assert.equal(
         error.message,
-        "No release archive was found for t3@99.0.0. If it's behind auth, run `cajucode update 99.0.0 --yes --github-token $(gh auth token)`.",
+        "No release archive was found for cajucode@99.0.0. If it's behind auth, run `cajucode update 99.0.0 --yes --github-token $(gh auth token)`.",
       );
     }).pipe(
       Effect.provideService(HostProcess.Platform, "linux"),

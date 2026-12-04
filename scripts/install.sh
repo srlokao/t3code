@@ -17,7 +17,7 @@
 # instead of fetching the release again.
 set -eu
 
-repo="pingdotgg/t3code"
+repo="srlokao/t3code"
 base_url="${CAJUCODE_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
 cajucode_home="${CAJUCODE_HOME:-$HOME/.t3}"
 case "$cajucode_home" in
@@ -221,7 +221,7 @@ case "$version" in
     ;;
 esac
 
-stem="t3-${version}-${platform}-${arch}"
+stem="cajucode-${version}-${platform}-${arch}"
 archive="${stem}.tar.gz"
 versions_dir="${cajucode_home}/runtime/versions"
 target_dir="${versions_dir}/${version}"

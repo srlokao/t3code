@@ -56,13 +56,13 @@ It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kir
 This installs the `cajucode` command. Run `cajucode` to start the server and open the web app.
 
 ```bash
-curl -fsSL https://t3.codes/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/srlokao/t3code/main/scripts/install.sh | sh
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-irm https://t3.codes/install.ps1 | iex
+irm https://raw.githubusercontent.com/srlokao/t3code/main/scripts/install.ps1 | iex
 ```
 
 To try it once without an install, run `npx cajucode@latest`.

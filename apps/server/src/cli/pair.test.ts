@@ -517,7 +517,7 @@ describe("cajucode pair", () => {
           if (Exit.isFailure(exit)) {
             assert.include(
               String(Cause.squash(exit.cause)),
-              `t3@0.0.45 pair --base-dir ${baseDir}`,
+              `cajucode@0.0.45 pair --base-dir ${baseDir}`,
             );
           }
         }),

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://t3.codes/schema/cajucode.json",
+  "$schema": "https://raw.githubusercontent.com/srlokao/t3code/main/packages/contracts/schema/cajucode.json",
   "iconPath": "assets/dev/blueprint-web-apple-touch-180.png",
   "scripts": [
     {

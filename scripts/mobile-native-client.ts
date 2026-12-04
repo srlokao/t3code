@@ -879,7 +879,7 @@ const buildOnBlacksmith = Effect.fn("nativeClient.buildOnBlacksmith")(
     )
       return false;
     if (!(yield* isCommandAvailable("gh"))) return false;
-    const repository = environment.CAJUCODE_NATIVE_CLIENT_REPOSITORY ?? "pingdotgg/t3code";
+    const repository = environment.CAJUCODE_NATIVE_CLIENT_REPOSITORY ?? "srlokao/t3code";
     const { repo } = yield* roots;
     const sha = yield* command("git", ["rev-parse", "HEAD"], false, repo);
     const pushed = yield* command(

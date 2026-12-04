@@ -3,8 +3,8 @@ import type { V2TurnStartParams__AdditionalContextEntry } from "effect-codex-app
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
 
 import {
-  CAJUCODE_CODE_BROWSER_TOOL_INSTRUCTIONS,
-  CAJUCODE_CODE_DEVICE_TOOL_INSTRUCTIONS,
+  CAJUCODE_BROWSER_TOOL_INSTRUCTIONS,
+  CAJUCODE_DEVICE_TOOL_INSTRUCTIONS,
   t3CodeOrchestrationSections,
 } from "@t3tools/provider-core/server/orchestrationInstructions";
 
@@ -25,8 +25,8 @@ const normalizeAvailability = (
 /** Instructions for unavailable tools would steer the model away from its remaining automation. */
 const toolInstructions = (tools: T3CodeToolAvailability): string =>
   [
-    tools.browser ? CAJUCODE_CODE_BROWSER_TOOL_INSTRUCTIONS : "",
-    tools.device ? CAJUCODE_CODE_DEVICE_TOOL_INSTRUCTIONS : "",
+    tools.browser ? CAJUCODE_BROWSER_TOOL_INSTRUCTIONS : "",
+    tools.device ? CAJUCODE_DEVICE_TOOL_INSTRUCTIONS : "",
   ]
     .filter(Boolean)
     .join("\n\n");

@@ -74,7 +74,7 @@ describe("filesystem browse model", () => {
     expect(getFilesystemBrowsePath("~/projects/t3")).toEqual({
       isBrowsing: true,
       directoryPath: "~/projects/",
-      filterQuery: "cajucode",
+      filterQuery: "t3",
       parentPath: "~/",
       canBrowseUp: true,
     });
@@ -126,9 +126,7 @@ describe("filesystem browse model", () => {
     });
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
-    expect(
-      getFilesystemBrowseTabCompletion([entry("t3code"), entry("my-t3code")], "cajucode"),
-    ).toEqual({
+    expect(getFilesystemBrowseTabCompletion([entry("t3code"), entry("my-t3code")], "t3")).toEqual({
       name: "t3code",
       isComplete: true,
     });
@@ -206,12 +204,10 @@ describe("browse navigation", () => {
 });
 
 describe("browse entry filtering", () => {
-  const entries = ["my-t3code", "t3code", "cotton", "T3Code-old", ".cajucode", "docs"].map(
-    (name) => ({
-      name,
-      fullPath: `~/code/${name}`,
-    }),
-  );
+  const entries = ["my-t3code", "t3code", "cotton", "T3Code-old", ".t3", "docs"].map((name) => ({
+    name,
+    fullPath: `~/code/${name}`,
+  }));
   const names = (query: string) =>
     filterFilesystemBrowseEntries(entries, query).visibleEntries.map((entry) => entry.name);
 
@@ -238,8 +234,8 @@ describe("browse entry filtering", () => {
   });
 
   it("shows dot folders only when the query starts with a dot", () => {
-    expect(names("cajucode")).not.toContain(".cajucode");
-    expect(filterFilesystemBrowseEntries(entries, ".cajucode")).toEqual({
+    expect(names("t3")).not.toContain(".t3");
+    expect(filterFilesystemBrowseEntries(entries, ".t3")).toEqual({
       visibleEntries: [entries[4]],
       exactEntry: entries[4],
     });

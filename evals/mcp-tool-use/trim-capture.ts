@@ -128,7 +128,7 @@ const trimCodex = (native: Native) => {
     if (item.role === "assistant") return [];
     const text = textOf(item);
     // T3's own text comes from source, and the prompt from each case.
-    if (text.includes("<cajucode_code_")) return [];
+    if (text.includes("<cajucode_")) return [];
     if (item.role === "user") {
       const env = /<environment_context>[\s\S]*?<\/environment_context>/.exec(text)?.[0];
       return env ? [{ ...item, content: [{ type: "input_text", text: env }] }] : [];

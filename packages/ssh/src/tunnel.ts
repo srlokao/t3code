@@ -489,7 +489,7 @@ if [ -z "$CAJUCODE_ARCHIVE_VERSION" ]; then
   printf 'No cajucode release version was provided for the remote runtime.\\n' >&2
   exit 1
 fi
-CAJUCODE_SYSTEM_EXECUTABLE="$(command -v t3 2>/dev/null || true)"
+CAJUCODE_SYSTEM_EXECUTABLE="$(command -v cajucode 2>/dev/null || true)"
 if [ -n "$CAJUCODE_SYSTEM_EXECUTABLE" ] && CAJUCODE_SYSTEM_VERSION="$("$CAJUCODE_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$CAJUCODE_SYSTEM_VERSION" = "cajucode v$CAJUCODE_ARCHIVE_VERSION" ]; then
   # A matching host-provided runtime supports platforms such as musl Linux,
   # where the portable release archive cannot run.
@@ -500,7 +500,7 @@ fi
 CAJUCODE_RELEASE_BASE_URL=@@CAJUCODE_RELEASE_BASE_URL@@
 CAJUCODE_RUNTIME_DIR="$HOME/.cajucode/runtime/versions/$CAJUCODE_ARCHIVE_VERSION"
 cajucode_runtime_ready() {
-  [ -x "$CAJUCODE_RUNTIME_DIR/t3" ] && [ "$(cat "$CAJUCODE_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$CAJUCODE_ARCHIVE_VERSION" ]
+  [ -x "$CAJUCODE_RUNTIME_DIR/cajucode" ] && [ "$(cat "$CAJUCODE_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$CAJUCODE_ARCHIVE_VERSION" ]
 }
 if ! cajucode_runtime_ready; then
   mkdir -p "$HOME/.cajucode/runtime/versions"
@@ -541,7 +541,7 @@ if ! cajucode_runtime_ready; then
     "Linux x86_64" | "Linux amd64") CAJUCODE_PLATFORM_KEY="linux-x64" ;;
     *) printf 'Remote host %s has no cajucode release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
   esac
-  CAJUCODE_ARCHIVE="t3-$CAJUCODE_ARCHIVE_VERSION-$CAJUCODE_PLATFORM_KEY.tar.gz"
+  CAJUCODE_ARCHIVE="cajucode-$CAJUCODE_ARCHIVE_VERSION-$CAJUCODE_PLATFORM_KEY.tar.gz"
   if ! command -v tar >/dev/null 2>&1; then
     printf 'Remote host needs tar to unpack %s. Install tar on it and try again.\\n' "$CAJUCODE_ARCHIVE" >&2
     exit 1
@@ -553,7 +553,7 @@ if ! cajucode_runtime_ready; then
     elif command -v wget >/dev/null 2>&1; then wget -q --timeout=30 --tries=1 "$1" -O "$2"
     else printf 'Remote host needs curl or wget to download %s.\\n' "$CAJUCODE_ARCHIVE" >&2; exit 1
     fi || {
-      printf 'Could not download t3 %s from %s. If this host cannot reach it, install t3 %s on it with https://t3.codes/install.sh (CAJUCODE_VERSION=%s; CAJUCODE_RELEASE_BASE_URL selects a mirror).\\n' "$CAJUCODE_ARCHIVE_VERSION" "$1" "$CAJUCODE_ARCHIVE_VERSION" "$CAJUCODE_ARCHIVE_VERSION" >&2
+      printf 'Could not download cajucode %s from %s. If this host cannot reach it, install cajucode %s on it with https://raw.githubusercontent.com/srlokao/t3code/main/scripts/install.sh (CAJUCODE_VERSION=%s; CAJUCODE_RELEASE_BASE_URL selects a mirror).\\n' "$CAJUCODE_ARCHIVE_VERSION" "$1" "$CAJUCODE_ARCHIVE_VERSION" "$CAJUCODE_ARCHIVE_VERSION" >&2
       exit 1
     }
   }
@@ -578,7 +578,7 @@ if ! cajucode_runtime_ready; then
   rm -f "$CAJUCODE_STAGING/$CAJUCODE_ARCHIVE" "$CAJUCODE_STAGING/SHA256SUMS"
   # Prove the binary runs here (libc, arch) before marking it ready, or every
   # later launch would exec a broken install instead of retrying.
-  if ! "$CAJUCODE_STAGING/t3" --version >/dev/null 2>&1; then
+  if ! "$CAJUCODE_STAGING/cajucode" --version >/dev/null 2>&1; then
     printf 'The t3 %s executable does not run on this host.\\n' "$CAJUCODE_ARCHIVE_VERSION" >&2; exit 1
   fi
   printf '%s\\n' "$CAJUCODE_ARCHIVE_VERSION" > "$CAJUCODE_STAGING/.install-complete"
@@ -589,7 +589,7 @@ if [ -n "\${CAJUCODE_LOCK:-}" ]; then
   rm -rf "$CAJUCODE_LOCK"
   trap - EXIT
 fi
-exec "$CAJUCODE_RUNTIME_DIR/t3" "$@"
+exec "$CAJUCODE_RUNTIME_DIR/cajucode" "$@"
 `;
 
 // kill -0 also passes for a zombie, a reused PID and, on Linux, a thread ID,

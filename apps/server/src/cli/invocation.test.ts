@@ -155,8 +155,8 @@ it.layer(NodeServices.layer)("root CLI commands", (it) => {
       yield* fs.symlink(npmLauncher, path.join(prefix, "bin/cajucode"));
       expect(
         yield* rootCommand({
-          node: "/home/theo/.cajucode/runtime/versions/1.0.0/t3",
-          entry: "/home/theo/.cajucode/runtime/versions/1.0.0/t3",
+          node: "/home/theo/.cajucode/runtime/versions/1.0.0/cajucode",
+          entry: "/home/theo/.cajucode/runtime/versions/1.0.0/cajucode",
           executable: true,
           path: path.join(prefix, "bin"),
           env: { CAJUCODE_NPM_LAUNCHER_PATH: npmLauncher },
@@ -254,7 +254,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped();
-      const executable = path.join(root, ".cajucode/runtime/versions/1.0.0/t3");
+      const executable = path.join(root, ".cajucode/runtime/versions/1.0.0/cajucode");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.writeFileString(executable, "");
       for (const [relative, kind] of [
@@ -324,7 +324,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const prefix = path.join(root, "bunx-tools");
       const packageRoot = path.join(prefix, "lib/node_modules/cajucode");
       const launcher = path.join(packageRoot, "bin/cajucode.mjs");
-      const executable = path.join(root, ".cajucode/runtime/versions/1.0.0/t3");
+      const executable = path.join(root, ".cajucode/runtime/versions/1.0.0/cajucode");
       yield* fs.makeDirectory(path.dirname(launcher), { recursive: true });
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
       yield* fs.makeDirectory(path.join(prefix, "bin"));
@@ -357,7 +357,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.realPath(yield* fs.makeTempDirectoryScoped());
       // The install script's launcher names ~/.t3, which here links to a home elsewhere.
-      const executable = path.join(root, "data/t3/runtime/versions/1.0.0/t3");
+      const executable = path.join(root, "data/t3/runtime/versions/1.0.0/cajucode");
       const launcher = path.join(root, "bin/cajucode");
       const copy = path.join(root, "bin/cajucode-copy");
       yield* fs.makeDirectory(path.dirname(executable), { recursive: true });
@@ -365,7 +365,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.writeFileString(executable, "", { mode: 0o755 });
       yield* fs.writeFileString(copy, "", { mode: 0o755 });
       yield* fs.symlink(path.join(root, "data/t3"), path.join(root, ".cajucode"));
-      yield* fs.symlink(path.join(root, ".cajucode/runtime/versions/1.0.0/t3"), launcher);
+      yield* fs.symlink(path.join(root, ".cajucode/runtime/versions/1.0.0/cajucode"), launcher);
       // Earlier PATH entries hold a directory and a non-executable file named t3.
       yield* fs.makeDirectory(path.join(root, "shadow-dir/t3"), { recursive: true });
       yield* fs.makeDirectory(path.join(root, "shadow-file"));
@@ -391,7 +391,7 @@ it.layer(NodeServices.layer)("manual server installation ownership", (it) => {
       yield* fs.remove(launcher);
       yield* fs.writeFileString(
         launcher,
-        posixLauncherScript(path.join(root, ".cajucode/runtime/versions/1.0.0/t3")),
+        posixLauncherScript(path.join(root, ".cajucode/runtime/versions/1.0.0/cajucode")),
         { mode: 0o755 },
       );
       expect(yield* resolve(executable, path.join(root, "bin"))).toEqual({

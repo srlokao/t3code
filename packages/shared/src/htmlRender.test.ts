@@ -8,7 +8,7 @@ import {
   readHtmlRenderLinkRequest,
   htmlRenderTheme,
 } from "./htmlRender.ts";
-import { CAJUCODE_CODE_DARK_THEME_COLORS } from "./themePalettes.ts";
+import { CAJUCODE_DARK_THEME_COLORS } from "./themePalettes.ts";
 import { htmlRenderFromToolItem } from "./toolOutput.ts";
 
 const reference = { attachmentId: "thread-abc-123.html", title: "Chart", height: 420 };
@@ -272,7 +272,7 @@ function contrastRatio(a: string, b: string): number {
 describe("htmlRenderTheme", () => {
   it("keeps accent-based graphic colors visible on the canvas when the theme accent is dark", () => {
     const { variables } = htmlRenderTheme(
-      { ...CAJUCODE_CODE_DARK_THEME_COLORS, canvas: "#161515", accent: "#21180e" },
+      { ...CAJUCODE_DARK_THEME_COLORS, canvas: "#161515", accent: "#21180e" },
       "dark",
     );
     for (const name of ["--chart-1", "--accent"]) {

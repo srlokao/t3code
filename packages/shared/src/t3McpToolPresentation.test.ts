@@ -19,7 +19,7 @@ describe("resolveT3McpToolPresentation", () => {
         "t3code.",
         "cajucode-direct.",
         "mcp__t3_code_direct__",
-        "cajucode_code/",
+        "cajucode/",
         "cajucode:",
         "mcp_t3-code_",
         "T3 Code ",

@@ -16,7 +16,7 @@
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$repo = "pingdotgg/t3code"
+$repo = "srlokao/t3code"
 $baseUrl = if ($env:CAJUCODE_RELEASE_BASE_URL) { $env:CAJUCODE_RELEASE_BASE_URL.TrimEnd("/") } else { "https://github.com/$repo/releases/download" }
 $t3Home = if ($env:CAJUCODE_HOME) { $env:CAJUCODE_HOME } else { Join-Path $HOME ".cajucode" }
 $binDir = if ($env:CAJUCODE_INSTALL_BIN_DIR) { $env:CAJUCODE_INSTALL_BIN_DIR } else { Join-Path $HOME ".local\bin" }
@@ -176,7 +176,7 @@ if ($version -match '-preview\.') {
   }
 }
 
-$stem = "t3-$version-win32-$arch"
+$stem = "cajucode-$version-win32-$arch"
 $archive = "$stem.zip"
 $versionsDir = Join-Path $t3Home "runtime\versions"
 $targetDir = Join-Path $versionsDir $version

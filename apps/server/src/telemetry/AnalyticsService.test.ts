@@ -121,7 +121,11 @@ const recordTwentyEvents = Effect.gen(function* () {
 const analyticsLayerWith = (
   client: HttpClient.HttpClient,
   policy?: ManagedPolicyDocument,
-  telemetryEnv: { readonly CAJUCODE_TELEMETRY_ENABLED?: boolean } = {
+  telemetryEnv: {
+    readonly CAJUCODE_TELEMETRY_ENABLED?: boolean;
+    readonly CAJUCODE_TELEMETRY_KEY?: string;
+    readonly CAJUCODE_TELEMETRY_HOST?: string;
+  } = {
     CAJUCODE_TELEMETRY_ENABLED: true,
   },
 ) =>
@@ -132,9 +136,9 @@ const analyticsLayerWith = (
     Layer.provide(
       ConfigProvider.layer(
         ConfigProvider.fromUnknown({
-          ...telemetryEnv,
           CAJUCODE_TELEMETRY_KEY: "phc_test_key",
           CAJUCODE_TELEMETRY_HOST: "http://localhost",
+          ...telemetryEnv,
         }),
       ),
     ),
@@ -234,6 +238,27 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
         batches.flat().map((event) => event.event),
         ["test.allowed"],
       );
+    }),
+  );
+
+  it.effect("sends nothing without a configured destination, even when opted in", () =>
+    Effect.gen(function* () {
+      const batches = yield* sendFor(
+        0,
+        respondWithStatus(204),
+        Effect.gen(function* () {
+          const analytics = yield* AnalyticsService.AnalyticsService;
+          assert.isFalse(yield* analytics.record("test.no-destination"));
+          yield* analytics.flush;
+        }),
+        undefined,
+        {
+          CAJUCODE_TELEMETRY_ENABLED: true,
+          CAJUCODE_TELEMETRY_KEY: "",
+          CAJUCODE_TELEMETRY_HOST: "",
+        },
+      );
+      assert.deepEqual(batches, []);
     }),
   );
 

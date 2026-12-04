@@ -691,12 +691,12 @@ describe("OtlpHeadersFromString", () => {
     {
       name: "decodes percent-encoded values",
       input: "authorization=Basic%20abc%3D%3D,x-tenant=t3",
-      expected: { authorization: "Basic abc==", "x-tenant": "cajucode" },
+      expected: { authorization: "Basic abc==", "x-tenant": "t3" },
     },
     {
       name: "ignores whitespace around separators",
       input: "authorization=Basic%20abc%3D%3D, x-tenant = t3 ,",
-      expected: { authorization: "Basic abc==", "x-tenant": "cajucode" },
+      expected: { authorization: "Basic abc==", "x-tenant": "t3" },
     },
     {
       name: "keeps literal equals signs inside a value",

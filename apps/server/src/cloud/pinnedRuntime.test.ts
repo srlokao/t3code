@@ -33,7 +33,7 @@ import {
 import { SERVICE_LAUNCHER_PROTOCOL } from "./serviceProtocol.ts";
 
 const version = "1.2.3";
-const archiveName = `t3-${version}-linux-x64.tar.gz`;
+const archiveName = `cajucode-${version}-linux-x64.tar.gz`;
 const archiveBytes = new TextEncoder().encode("not really a tarball");
 const archiveHex = (bytes: Uint8Array) =>
   Effect.promise(() => crypto.subtle.digest("SHA-256", bytes)).pipe(
@@ -609,7 +609,7 @@ it.layer(NodeServices.layer)("ensurePinnedRuntimeInstalled", (it) => {
       const path = yield* Path.Path;
       const baseDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3-pinned-preview-" });
       const previewVersion = "1.2.4-preview.20261112.4603";
-      const previewArchive = `t3-${previewVersion}-linux-x64.tar.gz`;
+      const previewArchive = `cajucode-${previewVersion}-linux-x64.tar.gz`;
       const checksums = `${yield* archiveHex(archiveBytes)}  ${previewArchive}\n`;
       const requests: Array<{
         readonly url: string;

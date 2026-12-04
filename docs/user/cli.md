@@ -2,7 +2,7 @@
 
 The `cajucode` command runs and manages CajuCode servers, background services, remote access, threads, workflows, and diagnostics. Run `cajucode --help` or `cajucode <command> --help` for full flags.
 
-See [Install CajuCode](./install.md#command-line) for installation (`curl -fsSL https://t3.codes/install.sh | sh`, `irm https://t3.codes/install.ps1 | iex`, or `npx cajucode@latest`).
+See [Install CajuCode](./install.md#command-line) for installation (`curl -fsSL https://raw.githubusercontent.com/srlokao/t3code/main/scripts/install.sh | sh`, `irm https://raw.githubusercontent.com/srlokao/t3code/main/scripts/install.ps1 | iex`, or `npx cajucode@latest`).
 
 ## Running and connecting
 
