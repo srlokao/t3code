@@ -20,7 +20,7 @@ model.
 - **DPoP binding.** Browser cookies, bearer tokens, and DPoP tokens share the scoped session model.
   DPoP binds tokens to a client proof key; an invalid proof must fail rather than fall back to
   bearer auth. Plain paired DPoP sessions renew in place so live sockets and Sharing & access rows
-  stay stable; T3 Connect, CLI, and desktop sessions never self-renew so revoking/unlinking cuts
+  stay stable; relay, CLI, and desktop sessions never self-renew so revoking/unlinking cuts
   them off.
 - **WebSocket tickets and per-RPC authorization.** Bearer and DPoP clients mint short-lived tickets
   over authenticated HTTP so long-lived tokens never appear in socket URLs. DPoP RPC tickets stay
@@ -43,8 +43,8 @@ model.
 - **Guest links are not sessions.** [GuestShareService](../../apps/server/src/guest/GuestShareService.ts)
   issues HMAC tokens bound to one share in the thread projection—never `SessionStore` rows—so no
   RPC, WebSocket, or MCP route can accept one. Closing, replacing, or archiving the share revokes
-  every token. Guest routes also require T3 Connect to still serve the link's hostname (never rely
-  on the request `Host` header alone).
+  every token. Guest routes also require `GuestShareHost` to still name the link's hostname (never rely
+  on the request `Host` header alone); with no tunnel it is null, so guest links stay off.
 - **MCP clients (`mcp-client`) are a separate audience.** Outside agents authenticate on `/mcp` via
   PKCE OAuth ([McpOAuth](../../apps/server/src/auth/McpOAuth.ts)), with stateless client
   registration so unauthenticated callers cannot grow server state. Users grant read-only access or

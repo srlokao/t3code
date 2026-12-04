@@ -6,15 +6,14 @@ See [Install CajuCode](./install.md#command-line) for installation (`curl -fsSL 
 
 ## Running and connecting
 
-| Command                              | Description                                                                                                                      |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| `cajucode [path]` / `cajucode start` | Start a foreground server and open the web app (optionally in a project directory).                                              |
-| `cajucode serve`                     | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`).                     |
-| `cajucode app [path]`                | Open a directory as a project/thread in the running desktop app.                                                                 |
-| `cajucode up`                        | Interactive setup for remote access (T3 Connect and/or LAN) plus background service (`--connect`, `--lan`, `--no-lan`, `--yes`). |
-| `cajucode connect`                   | Manage T3 Connect (`cajucode connect`, `status`, `login`, `logout`, `link`, `unlink`).                                           |
-| `cajucode status`                    | Show how other devices can reach this host (`--json`).                                                                           |
-| `cajucode pair`                      | Generate a one-time pairing URL / QR code (`--tailscale`, `--scope <scope>`).                                                    |
+| Command                              | Description                                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `cajucode [path]` / `cajucode start` | Start a foreground server and open the web app (optionally in a project directory).                          |
+| `cajucode serve`                     | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`). |
+| `cajucode app [path]`                | Open a directory as a project/thread in the running desktop app.                                             |
+| `cajucode up`                        | Interactive setup for LAN access plus background service (`--lan`, `--no-lan`, `--yes`).                     |
+| `cajucode status`                    | Show how other devices can reach this host (`--json`).                                                       |
+| `cajucode pair`                      | Generate a one-time pairing URL / QR code (`--tailscale`, `--scope <scope>`).                                |
 
 ## Background service and updates
 
@@ -34,12 +33,12 @@ See [Install CajuCode](./install.md#command-line) for installation (`curl -fsSL 
 
 ## Environments, auth, themes, and policy
 
-| Command                | Description                                                                                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `cajucode environment` | Link or manage peer environments (`cajucode environment link <addr> --pairing-code <code> --access <mode>`, `--from <file>`).                          |
-| `cajucode auth`        | Manage pairing codes, sessions, and T3 Connect device approvals (`pairing create`, `session list/revoke/issue`, `connect-device list/approve/revoke`). |
-| `cajucode theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                    |
-| `cajucode policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).              |
+| Command                | Description                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cajucode environment` | Link or manage peer environments (`cajucode environment link <addr> --pairing-code <code> --access <mode>`, `--from <file>`).                     |
+| `cajucode auth`        | Manage pairing codes, sessions, and relay device approvals (`pairing create`, `session list/revoke/issue`, `connect-device list/approve/revoke`). |
+| `cajucode theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                               |
+| `cajucode policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).         |
 
 ## Diagnostics and maintenance
 

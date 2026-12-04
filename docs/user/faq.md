@@ -19,15 +19,11 @@ Yes.
 
 ## How much does CajuCode cost?
 
-Nothing. You pay your own model/agent providers. T3 Connect is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
+Nothing. You pay your own model/agent providers. Connect your devices over LAN, Tailscale, or SSH.
 
 ## Can I fork or redistribute CajuCode?
 
 Yes, for the source code. The [MIT License](https://github.com/pingdotgg/t3code/blob/main/LICENSE) covers source code only—not CajuCode's trademarks, name, wordmark, logos, or icons. Any public fork or build must use its own branding and clearly state that it is unofficial and not affiliated with T3 Tools, Inc. See [TRADEMARK.md](https://github.com/pingdotgg/t3code/blob/main/TRADEMARK.md).
-
-## Can I connect more than 3 machines with T3 Connect?
-
-Yes. Link a paid T3 Chat account from your account menu → **T3 Chat → Link T3 Chat**: T3 Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with T3 Chat](./remote-access.md#more-machines-with-t3-chat).
 
 ## Why is my Claude 5-hour limit draining so fast?
 
@@ -35,15 +31,15 @@ Since v0.1.7, Claude in CajuCode drains your 5-hour limit at the same rate as Cl
 
 ## How do I use CajuCode remotely?
 
-Your agents run wherever the CajuCode server runs (desktop, server, or VPS). Run `cajucode up` on that machine and connect via T3 Connect, LAN, Tailscale, or [app.t3.codes](https://app.t3.codes). See [Remote access](./remote-access.md).
+Your agents run wherever the CajuCode server runs (desktop, server, or VPS). Run `cajucode up` on that machine and connect via LAN, Tailscale, or [app.t3.codes](https://app.t3.codes). See [Remote access](./remote-access.md).
 
 ## How do I use CajuCode on my phone?
 
-Install the [iOS](https://apps.apple.com/us/app/cajucode-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=com.cajucode.app) app and connect it to your computer with T3 Connect or a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
+Install the [iOS](https://apps.apple.com/us/app/cajucode-remote-claude-more/id6787819824) or [Android](https://play.google.com/store/apps/details?id=com.cajucode.app) app and connect it to your computer with a pairing link. The phone is a remote control—your host computer runs the agents and must stay on. See [Mobile app](./install.md#mobile-app) and [Remote access](./remote-access.md).
 
-## Why does T3 Connect keep disconnecting?
+## Why does my connection keep dropping?
 
-Open **Settings → Environments**, select the machine, and choose **Details**—the first failed check identifies the cause. See [T3 Connect troubleshooting](./t3-connect-troubleshooting.md). Tailscale also works great as a direct fallback.
+Open **Settings → Environments**, select the machine, and choose **Details**—the first failed check identifies the cause. Tailscale also works great as a direct fallback.
 
 ## Will I get banned for using my subscription?
 
@@ -63,7 +59,7 @@ No. CajuCode focuses on frontier coding agents.
 
 ## Does my code go to T3 servers?
 
-No. Code and prompts go directly from your machine to your chosen provider. With T3 Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); T3's relay coordinates the link without proxying your HTTP/WebSocket sessions.
+No. Code and prompts go directly from your machine to your chosen provider.
 
 CajuCode sends no product usage events unless you configure your own endpoint (see below). Disable explicitly with `CAJUCODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1`. See [Product usage data](./telemetry.md).
 

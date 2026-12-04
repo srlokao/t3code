@@ -5,7 +5,6 @@ The Welcome page runs on a fresh local installation to help you verify an agent,
 - Reopen it anytime from **Settings → About → Welcome page → Open**.
 - To import more projects later, open **Settings → Projects → Import projects and their threads**. It scans the environment shown there and opens the full project list; pick another environment in Settings to import from it.
 - To pick individual conversations, open a project in **Settings → Projects** and choose **Import conversations** next to its checkout. It lists recent Claude Code, Codex, Pi, and Gemini CLI conversations from that folder that are not imported yet; check the ones you want. Conversations you pick appear in Active. Gemini CLI conversations bring their messages only and continue with the project's default agent (Claude by default), like a [portable handoff](./portable-handoffs.md).
-- Hosted `app.t3.codes` skips this page and prompts you to sign in to T3 Connect and run `cajucode connect` on your computer instead.
 
 ## Agents
 
@@ -21,7 +20,7 @@ Click **Start** once at least one agent is ready, or **Start without an agent** 
 
 ## Phone
 
-Select **Set up** to scan the QR code for iOS or Android, then sign in to T3 Connect on both devices. If T3 Connect is unavailable or disabled by policy, pair with a code from **Settings → Sharing & access**.
+Select **Set up** to scan the QR code for iOS or Android, then pair with a code from **Settings → Sharing & access**.
 
 ## Projects and conversation import
 

@@ -204,13 +204,6 @@ const CAJUCODE_CLI_COMMANDS: ReadonlyArray<string> = [
   "cajucode policy templates",
   "cajucode policy settings",
   "cajucode triage",
-  "cajucode connect",
-  "cajucode connect link",
-  "cajucode connect login",
-  "cajucode connect logout",
-  "cajucode connect publish",
-  "cajucode connect status",
-  "cajucode connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
