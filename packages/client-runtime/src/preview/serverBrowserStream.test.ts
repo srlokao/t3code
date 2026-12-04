@@ -246,7 +246,7 @@ describe("preview stream host setup", () => {
       onUnauthorized: vi.fn(),
     });
     const command =
-      "sudo /opt/t3code/bin/t3 browser setup --base-dir /srv/a-long-server-home/.cajucode";
+      "sudo /opt/t3code/bin/cajucode browser setup --base-dir /srv/a-long-server-home/.cajucode";
     FakeSocket.current.message(JSON.stringify({ type: "hostSetup", need: "libraries", command }));
     FakeSocket.current.dispatchEvent(
       Object.assign(new Event("close"), {

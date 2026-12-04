@@ -12,7 +12,7 @@ import {
 } from "./appLinking";
 
 describe("shouldHandleAppLink", () => {
-  it.each(["cajucode://", "cajucode:///", "cajucode-dev://", "t3code-preview://"])(
+  it.each(["cajucode://", "cajucode:///", "cajucode-dev://", "cajucode-preview://"])(
     "ignores scheme-only URL %s",
     (url) => {
       expect(shouldHandleAppLink(url, true)).toBe(false);

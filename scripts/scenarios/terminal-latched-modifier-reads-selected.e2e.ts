@@ -16,7 +16,7 @@ test(
     const environment = await runPromise(
       environmentId(`http://${MOBILE.host}:${MOBILE.serverPort}`),
     );
-    await device.openLink(`t3code-dev://threads/${environment}/${threadId}/terminal`, {
+    await device.openLink(`cajucode-dev://threads/${environment}/${threadId}/terminal`, {
       app: "com.cajucode.app.dev",
     });
     await device.alert("accept").catch(() => {});

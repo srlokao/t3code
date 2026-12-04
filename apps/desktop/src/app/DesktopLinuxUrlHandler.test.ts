@@ -191,7 +191,7 @@ describe("DesktopLinuxUrlHandler", () => {
     const entry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
       displayName: "CajuCode (Nightly)",
       execTarget: '/home/al ice/Apps/T3 "100%" $HOME\\x.AppImage',
-      scheme: "t3code",
+      scheme: "cajucode",
       iconPath: "/home/al ice/icons/T3\\x.png",
     });
 
@@ -224,7 +224,7 @@ describe("DesktopLinuxUrlHandler", () => {
       const previousEntry = DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
         displayName: "CajuCode (Beta)",
         execTarget: previous,
-        scheme: "t3code",
+        scheme: "cajucode",
       });
       assert.equal(
         DesktopLinuxUrlHandler.replacedVersionedAppImagePath({
@@ -280,7 +280,7 @@ describe("DesktopLinuxUrlHandler", () => {
         DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
           displayName: "CajuCode (Alpha)",
           execTarget: process.execPath,
-          scheme: "t3code",
+          scheme: "cajucode",
           iconPath: "/home/alice/.local/share/icons/com.cajucode.CajuCode.desktop.png",
         }),
       );
@@ -307,7 +307,7 @@ describe("DesktopLinuxUrlHandler", () => {
         existingEntry: DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
           displayName: "CajuCode (Alpha)",
           execTarget: "/home/alice/Applications/T3-Code.AppImage",
-          scheme: "t3code",
+          scheme: "cajucode",
           iconPath: "/home/alice/.local/share/icons/com.cajucode.CajuCode.desktop.png",
         }),
       });
@@ -336,7 +336,7 @@ describe("DesktopLinuxUrlHandler", () => {
         existingEntry: DesktopLinuxUrlHandler.renderUrlHandlerDesktopEntry({
           displayName: "CajuCode (Alpha)",
           execTarget: "/home/alice/Applications/T3-Code.AppImage",
-          scheme: "t3code",
+          scheme: "cajucode",
           iconPath,
         }),
       });
@@ -619,16 +619,16 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
       yield* registerWithRealFileSystem(run);
       assert.deepEqual([...(yield* fileSystem.readDirectory(fixture.appsDir))].sort(), [
         "com.cajucode.CajuCode.png",
-        "com.cajucode.app.png",
+        "com.cajucode.cajucode.png",
       ]);
-      for (const name of ["com.cajucode.app", "com.cajucode.CajuCode"]) {
+      for (const name of ["com.cajucode.cajucode", "com.cajucode.CajuCode"]) {
         const target = path.join(fixture.appsDir, `${name}.png`);
         assert.deepEqual([...(yield* fileSystem.readFile(target))], [...icon]);
         yield* fileSystem.utimes(target, fixture.pastSeconds, fixture.pastSeconds);
       }
 
       yield* registerWithRealFileSystem(run);
-      for (const name of ["com.cajucode.app", "com.cajucode.CajuCode"]) {
+      for (const name of ["com.cajucode.cajucode", "com.cajucode.CajuCode"]) {
         const info = yield* fileSystem.stat(path.join(fixture.appsDir, `${name}.png`));
         assert.equal(Option.getOrThrow(info.mtime).getTime(), fixture.pastSeconds * 1000);
       }
@@ -643,7 +643,7 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
       const path = yield* Path.Path;
       const fixture = yield* themeIconFixture(new Uint8Array([1, 2, 3]));
       yield* fixture.seedCache;
-      const lower = path.join(fixture.appsDir, "com.cajucode.app.png");
+      const lower = path.join(fixture.appsDir, "com.cajucode.cajucode.png");
       const upper = path.join(fixture.appsDir, "com.cajucode.CajuCode.png");
       yield* fileSystem.writeFile(lower, new Uint8Array([3, 2, 1]));
       yield* fileSystem.writeFile(upper, new Uint8Array([1, 2, 3]));

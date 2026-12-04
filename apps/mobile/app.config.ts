@@ -88,7 +88,7 @@ const VARIANT_CONFIG = {
   },
   preview: {
     appName: "CajuCode Preview",
-    scheme: "t3code-preview",
+    scheme: "cajucode-preview",
     iosBundleIdentifier: "com.cajucode.app.preview",
     androidPackage: "com.cajucode.app.preview",
     relyingParty: "clerk.t3.codes",

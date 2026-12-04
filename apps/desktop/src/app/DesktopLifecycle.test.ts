@@ -264,7 +264,7 @@ describe("DesktopLifecycle", () => {
         Effect.provideService(HostProcess.Arguments, [
           "/opt/CajuCode/t3code",
           "--no-sandbox",
-          "T3CODE://pair?token=spent",
+          "CAJUCODE://pair?token=spent",
           "cajucode://new?prompt=hello",
         ]),
       );

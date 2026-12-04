@@ -363,7 +363,7 @@ describe("AgentScope service", () => {
     withFakeSystemd(({ scope, units, cgroupRoot, stateDir }) =>
       Effect.gen(function* () {
         expect(yield* scope.controlGroups).toBeUndefined();
-        units.set("app-t3code-agents.slice", {
+        units.set("app-cajucode-agents.slice", {
           activeState: "active",
           result: "success",
           controlGroup: "/agents",
@@ -432,7 +432,7 @@ describe("AgentScope service", () => {
             "--user",
             "set-property",
             "--runtime",
-            "app-t3code-agents.slice",
+            "app-cajucode-agents.slice",
             expect.stringMatching(/^MemoryHigh=\d+$/),
             expect.stringMatching(/^MemoryMax=\d+$/),
           ],
@@ -440,7 +440,7 @@ describe("AgentScope service", () => {
             "--user",
             "set-property",
             "--runtime",
-            "app-t3code.slice",
+            "app-cajucode.slice",
             "CPUWeight=10",
             "IOWeight=10",
             "TasksMax=25%",
@@ -459,7 +459,8 @@ describe("AgentScope service", () => {
         const memoryLimits = () =>
           calls
             .filter(
-              ([, verb, , slice]) => verb === "set-property" && slice === "app-t3code-agents.slice",
+              ([, verb, , slice]) =>
+                verb === "set-property" && slice === "app-cajucode-agents.slice",
             )
             .map((args) => args.slice(4));
         yield* launch;
@@ -505,7 +506,7 @@ describe("AgentScope service", () => {
             name: "terminal",
             survivesRestart: true,
           });
-          expect(sliceOf(terminal)).toBe("app-t3code-agents.slice");
+          expect(sliceOf(terminal)).toBe("app-cajucode-agents.slice");
           expect(stopsOf(calls)).toHaveLength(1);
         }),
       { leftovers: true },

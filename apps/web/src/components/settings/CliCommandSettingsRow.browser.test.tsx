@@ -12,11 +12,11 @@ it("blocks installation behind another cajucode without blocking removal of our 
     supported: true,
     installedPath: null,
     onPath: false,
-    launcherPath: "/home/test/.cajucode/bin/t3",
+    launcherPath: "/home/test/.cajucode/bin/cajucode",
   };
   const getState = vi.fn(async (): Promise<DesktopCliCommandState> => ({
     ...state,
-    shadowedBy: "/usr/local/bin/t3",
+    shadowedBy: "/usr/local/bin/cajucode",
   }));
   const uninstall = vi.fn(async () => state);
   using _bridge = stubGlobal("desktopBridge", {
@@ -40,8 +40,8 @@ it("blocks installation behind another cajucode without blocking removal of our 
 
   getState.mockResolvedValue({
     ...state,
-    installedPath: "/home/test/.local/bin/t3",
-    shadowedBy: "/usr/local/bin/t3",
+    installedPath: "/home/test/.local/bin/cajucode",
+    shadowedBy: "/usr/local/bin/cajucode",
   });
   await act(() => registry.refresh(desktopCliCommandStateAtom));
   const remove = screen.getByRole("button", { name: "Remove" });

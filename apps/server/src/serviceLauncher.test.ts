@@ -451,7 +451,7 @@ setInterval(() => {}, 1_000);
             "PATH=/bad",
             "Path=/bad",
             "CAJUCODE_HOME=/bad",
-            "t3code_home=/bad",
+            "cajucode_home=/bad",
             "CAJUCODE_BOOT_SERVICE_UNIT=bad",
             "cajucode_boot_service_unit=bad",
             "CAJUCODE_SERVICE_LAUNCHER_CONTEXT=bad",
@@ -473,7 +473,7 @@ setInterval(() => {}, 1_000);
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-service-launcher-task-" });
-      const unitPath = path.join(root, "t3code-task.xml");
+      const unitPath = path.join(root, "cajucode-task.xml");
       const unit = renderBootServiceTask(unitPlan(root, "1.1.0"), {
         userId: "PC\\theo",
         homeDir: "C:\\Users\\theo",
@@ -489,7 +489,7 @@ setInterval(() => {}, 1_000);
 
       yield* Effect.promise(() => registerServiceTask(unitPath, "t3code-PC-theo", schtasks));
       assert.equal(task, disabledServiceTask(unit));
-      assert.deepEqual(yield* fs.readDirectory(root), ["t3code-task.xml"]);
+      assert.deepEqual(yield* fs.readDirectory(root), ["cajucode-task.xml"]);
 
       task = unit.replace("1.1.0", "1.0.0");
       yield* Effect.promise(() => registerServiceTask(unitPath, "t3code-PC-theo", schtasks));

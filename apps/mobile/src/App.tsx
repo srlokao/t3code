@@ -143,7 +143,7 @@ const appLinking = {
     Linking.createURL("/"),
     "cajucode://",
     "cajucode-dev://",
-    "t3code-preview://",
+    "cajucode-preview://",
     DEFAULT_HOSTED_APP_URL,
   ],
   config: { initialRouteName: "Home" },

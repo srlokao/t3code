@@ -67,7 +67,7 @@ it.effect.each([3, SERVICE_LAUNCHER_PROTOCOL])(
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-trial-" });
       const baseDir = path.join(root, ".cajucode");
       const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "cajucode");
-      const installed = path.join(root, ".local/bin/t3");
+      const installed = path.join(root, ".local/bin/cajucode");
       for (const file of [exe("1.0.0"), exe("1.1.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -251,8 +251,8 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
         const baseDir = path.join(root, ".cajucode");
         const exe = (version: string) =>
           path.join(baseDir, "runtime/versions", version, "cajucode");
-        const installed = path.join(root, "custom/bin/t3");
-        const onPath = path.join(root, "bin/t3");
+        const installed = path.join(root, "custom/bin/cajucode");
+        const onPath = path.join(root, "bin/cajucode");
         for (const file of [exe("1.0.0"), exe("1.5.0"), exe("2.0.0")]) {
           yield* fs.makeDirectory(path.dirname(file), { recursive: true });
           yield* fs.writeFileString(file, "");
@@ -313,8 +313,8 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
       const baseDir = path.join(root, ".cajucode");
       const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "cajucode");
-      const installed = path.join(root, ".local/bin/t3");
-      const onPath = path.join(root, "bin/t3");
+      const installed = path.join(root, ".local/bin/cajucode");
+      const onPath = path.join(root, "bin/cajucode");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "");
@@ -366,8 +366,8 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const path = yield* Path.Path;
       const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-update-" });
       const baseDir = path.join(root, ".cajucode");
-      const installed = path.join(root, ".local/bin/t3");
-      const onPath = path.join(root, "bin/t3");
+      const installed = path.join(root, ".local/bin/cajucode");
+      const onPath = path.join(root, "bin/cajucode");
       const foreign = path.join(root, "other-home/runtime/versions/1.0.0/t3");
       const target = path.join(baseDir, "runtime/versions/2.0.0/t3");
       for (const file of [installed, foreign, target]) {
@@ -439,7 +439,7 @@ it.layer(NodeServices.layer)("self-update launchers", (it) => {
       const baseDir = path.join(root, ".cajucode");
       const exe = (version: string) => path.join(baseDir, "runtime/versions", version, "cajucode");
       const cwd = path.join(root, "work");
-      const onPath = path.join(root, "bin/t3");
+      const onPath = path.join(root, "bin/cajucode");
       for (const file of [exe("1.0.0"), exe("2.0.0")]) {
         yield* fs.makeDirectory(path.dirname(file), { recursive: true });
         yield* fs.writeFileString(file, "", { mode: 0o755 });

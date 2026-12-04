@@ -20,19 +20,21 @@ const notOnPath = (launcherPath: string | null): DesktopCliCommandState => ({
 
 describe("resolveTriageCommand", () => {
   it("prefers cajucode on PATH, then the desktop launcher", async () => {
-    const onPath = { ...notOnPath("/home/me/.cajucode/bin/t3"), onPath: true };
+    const onPath = { ...notOnPath("/home/me/.cajucode/bin/cajucode"), onPath: true };
     await expect(resolveTriageCommand(desktopWith(async () => onPath))).resolves.toBe(
       "cajucode triage",
     );
     await expect(
-      resolveTriageCommand(desktopWith(async () => notOnPath("/home/me/.cajucode/bin/t3"))),
-    ).resolves.toBe("/home/me/.cajucode/bin/t3 triage");
+      resolveTriageCommand(desktopWith(async () => notOnPath("/home/me/.cajucode/bin/cajucode"))),
+    ).resolves.toBe("/home/me/.cajucode/bin/cajucode triage");
   });
 
   it("quotes launcher paths for the shell that runs them", async () => {
     await expect(
-      resolveTriageCommand(desktopWith(async () => notOnPath("/Users/O'Neil/.cajucode/bin/t3"))),
-    ).resolves.toBe(`'/Users/O'"'"'Neil/.cajucode/bin/t3' triage`);
+      resolveTriageCommand(
+        desktopWith(async () => notOnPath("/Users/O'Neil/.cajucode/bin/cajucode")),
+      ),
+    ).resolves.toBe(`'/Users/O'"'"'Neil/.cajucode/bin/cajucode' triage`);
     await expect(
       resolveTriageCommand(
         desktopWith(async () => notOnPath("C:\\Users\\Me\\.cajucode\\bin\\cajucode.cmd")),
