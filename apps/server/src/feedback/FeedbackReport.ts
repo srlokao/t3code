@@ -221,7 +221,8 @@ export const FEEDBACK_SUBJECT_MESSAGE =
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
 // Codex also registers `cajucode-direct` for CajuCode tools it keeps out of Code Mode.
-const CAJUCODE_PREFIX = /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|t3[-_]?code(?:[-_]direct)?[.:/])/iu;
+const CAJUCODE_PREFIX =
+  /^(?:mcp__(?:cajucode|t3[-_]?code)(?:[-_]direct)?__|(?:cajucode|t3[-_]?code)(?:[-_]direct)?[.:/])/iu;
 
 /** The bare name of a registered CajuCode tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {

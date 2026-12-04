@@ -17,9 +17,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "known values only as whole words",
-      "cajucode_feedback failed for cajucode and Bob, not bobcat",
-      ["cajucode", "Bob", "x"],
-      "cajucode_feedback failed for cajucode and [redacted], not bobcat",
+      "t3_feedback failed for t3 and Bob, not bobcat",
+      ["t3", "Bob", "x"],
+      "t3_feedback failed for t3 and [redacted], not bobcat",
     ],
     [
       "URLs with credentials before emails inside them",
@@ -35,9 +35,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "long random runs, not long identifiers or paths",
-      "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW cajucode_environment_preferences_update apps/server/src/persistence/Migrations/088",
+      "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW t3_environment_preferences_update apps/server/src/persistence/Migrations/088",
       [],
-      "[redacted] cajucode_environment_preferences_update apps/server/src/persistence/Migrations/088",
+      "[redacted] t3_environment_preferences_update apps/server/src/persistence/Migrations/088",
     ],
     [
       "whole absolute paths",
@@ -59,9 +59,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "nothing that only looks like a path",
-      "See https://github.com/org/repo for cajucode thread send and cajucode_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
+      "See https://github.com/org/repo for t3 thread send and t3_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
       [],
-      "See https://github.com/org/repo for cajucode thread send and cajucode_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
+      "See https://github.com/org/repo for t3 thread send and t3_thread_read: 3/10 and/or a / b /mcp /compact /secret.env",
     ],
     [
       "quoted paths with spaces",
@@ -143,9 +143,9 @@ describe("scrubFeedback", () => {
     ],
     [
       "a two-letter username such as t3",
-      "cajucode thread send failed for t3",
-      ["cajucode"],
-      "cajucode thread send failed for t3",
+      "t3 thread send failed for t3",
+      ["t3"],
+      "t3 thread send failed for t3",
     ],
     ["a 1,200-character adversarial path", `/a/b${" x/".repeat(398)}`, [], "[redacted]"],
   ])("scrubs %s", (_, text, sensitive, expected) => {

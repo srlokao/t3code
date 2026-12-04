@@ -102,11 +102,23 @@ const turnItems = [
     ),
   ),
   item(6, { type: "dynamic_tool", toolName: "cajucode.cajucode_thread_read", status: "running" }),
-  item(5, { type: "dynamic_tool", toolName: "mcp__t3-code__t3_feedback", status: "running" }),
-  item(6, { type: "dynamic_tool", toolName: "mcp__t3-code__t3_feedback", status: "failed" }),
+  item(5, {
+    type: "dynamic_tool",
+    toolName: "mcp__cajucode__cajucode_feedback",
+    status: "running",
+  }),
+  item(6, { type: "dynamic_tool", toolName: "mcp__cajucode__cajucode_feedback", status: "failed" }),
   // The call making the card in the active run, as Claude names it and as OpenCode 2 does.
-  item(6, { type: "dynamic_tool", toolName: "mcp__t3-code__t3_feedback", status: "running" }),
-  item(6, { type: "dynamic_tool", toolName: "cajucode-thread_1_t3_feedback", status: "running" }),
+  item(6, {
+    type: "dynamic_tool",
+    toolName: "mcp__cajucode__cajucode_feedback",
+    status: "running",
+  }),
+  item(6, {
+    type: "dynamic_tool",
+    toolName: "cajucode-thread_1_cajucode_feedback",
+    status: "running",
+  }),
 ];
 
 it("says so when the report asks for more turns than a trace can hold", () => {
