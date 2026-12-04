@@ -2916,7 +2916,6 @@
   "95690dfe04bff138": ["El relay encontró un error interno (", ["reason"], ")."],
   "451052f59781a678": "Se agotó el tiempo de espera del relay antes de terminar la solicitud (HTTP 504). Vuelve a intentarlo en unos minutos. Si sigue fallando, copia el ID de traza cuando lo informes.",
   "cd1b7f7fe4209f60": ["El relay devolvió un HTTP ", ["status"], " inesperado."],
-  "2c6ed91913db1b1c": "Estuvo sin conexión un tiempo, así que se eliminó su túnel de T3 Connect. Inicia CajuCode en ese equipo y actualízalo a la última versión para volver a conectar.",
   "2047a3b7ca77f365": "No se pudo cargar la clave de prueba DPoP del relay.",
   "9516251633488486": "Se agotó el tiempo del intercambio del token de acceso DPoP del relay.",
   "1860144bdea16f13": "Se agotó el tiempo al listar los entornos del relay.",
@@ -3029,7 +3028,6 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' supera el límite de adjuntos de ", ["size"], "."],
-  "7a852a806bf97a90": "No se pudo llegar a ese entorno a través de T3 Connect con esta cuenta.",
   "2cab5cc58b8bf952": "No se han comprobado las versiones de las herramientas del dispositivo.",
   "faf9a54c3da0cfa0": "Device hub",
   "dd60f32ec278b01d": "Herramientas del agente",

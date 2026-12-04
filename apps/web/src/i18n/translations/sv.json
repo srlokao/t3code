@@ -2909,7 +2909,6 @@
   "95690dfe04bff138": ["Reläet råkade ut för ett internt fel (", ["reason"], ")."],
   "451052f59781a678": "Reläet fick timeout innan begäran var klar (HTTP 504). Försök igen om några minuter. Om det fortsätter att misslyckas, kopiera spårnings-ID:t när du rapporterar det.",
   "cd1b7f7fe4209f60": ["Reläet returnerade en oväntad HTTP ", ["status"], "."],
-  "2c6ed91913db1b1c": "Har varit offline ett tag, så dess T3 Connect-tunnel togs bort. Starta CajuCode på den datorn och uppdatera till den senaste versionen för att återansluta.",
   "2047a3b7ca77f365": "Kunde inte läsa in reläets DPoP-bevisnyckel.",
   "9516251633488486": "Tidsgränsen nåddes vid utbyte av reläets DPoP-åtkomsttoken.",
   "1860144bdea16f13": "Tidsgränsen nåddes vid listning av reläets miljöer.",
@@ -3012,7 +3011,6 @@
     ]
   ],
   "5906e2d9c2a37c35": ["”", ["name"], "” överskrider gränsen på ", ["size"], " för bilagor."],
-  "7a852a806bf97a90": "Kunde inte nå den miljön via T3 Connect med det här kontot.",
   "2cab5cc58b8bf952": "Versionerna av enhetsverktygen har inte kontrollerats.",
   "faf9a54c3da0cfa0": "Enhetshubb",
   "dd60f32ec278b01d": "Agentverktyg",
