@@ -1,7 +1,13 @@
+import * as NodeFS from "node:fs";
+
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 
-import { parseT3ProjectFile, T3ProjectFileFromJson } from "./t3ProjectFile.ts";
+import {
+  buildT3ProjectFileJsonSchema,
+  parseT3ProjectFile,
+  T3ProjectFileFromJson,
+} from "./t3ProjectFile.ts";
 
 const decodeJson = Schema.decodeUnknownSync(T3ProjectFileFromJson);
 
@@ -29,4 +35,12 @@ describe("parseT3ProjectFile", () => {
       }`),
     ).toEqual({ defaultThreadEnvMode: "worktree" });
   });
+});
+
+it("keeps the published cajucode.json schema in sync", () => {
+  const published = NodeFS.readFileSync(
+    new URL("../../contracts/schema/cajucode.json", import.meta.url),
+    "utf8",
+  );
+  expect(JSON.parse(published)).toEqual(buildT3ProjectFileJsonSchema());
 });
