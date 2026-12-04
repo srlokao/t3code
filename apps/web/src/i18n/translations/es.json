@@ -2640,10 +2640,10 @@
   "5ec39810fe974f5c": ["T3 Connect no pudo acceder al túnel de ", ["host"]],
   "8d5a964aef20e328": ["CajuCode en ", ["host"], " no aceptó este dispositivo"],
   "8cbdad2b535a4826": ["CajuCode en ", ["host"], " no respondió"],
-  "bb54c41bcdcd711b": [
+  "30bb90f5b625ccca": [
     "En ",
     ["host"],
-    ", revisa Ajustes > Compartir y acceso o ejecuta `t3 connect status`."
+    ", revisa Ajustes > Compartir y acceso o ejecuta `cajucode connect status`."
   ],
   "6968fb95ce9673ef": "Conecta este dispositivo a internet. CajuCode se vuelve a conectar solo.",
   "94c19cea9d41d50e": "Espera un momento. CajuCode lo reintenta solo.",
@@ -2660,8 +2660,8 @@
     ["host"],
     ", abre Ajustes > Compartir y acceso y aprueba este dispositivo."
   ],
-  "f3e316ff9ac84c8f": [
-    "O ejecuta `t3 auth connect-device approve ",
+  "c71c55e6e0d0a650": [
+    "O ejecuta `cajucode auth connect-device approve ",
     ["code"],
     "` en ",
     ["host"],
@@ -7194,7 +7194,7 @@
   "6e30afb274560bad": [["action"], " (", ["shortcut"], ")"],
   "f1dbe77128fab63a": ["No se pudo importar ", ["name"], "."],
   "4cd9e3c9e76dcc21": "No se pudo importar la acción.",
-  "3988622e7c9694b3": "Importar",
+  "a62af53f6be323de": "Import",
   "3245c3d5a462059a": ["Editar ", ["name"]],
   "4c40c9be772c27e6": "Añadir script del proyecto",
   "f551cf1d56d50a62": "Añadir acción",
@@ -7570,19 +7570,19 @@
   "4b615738deb70c94": "Actualizar todo",
   "fcd997c4fbc229c5": "Comando de actualización copiado",
   "8b21f11b7c0996f8": "Comando de reinicio copiado",
-  "9aebed060b7e8b35": [
+  "05ff2dbf00b3a834": [
     "Ejecuta `",
     ["command"],
     "` en ",
     ["serverLabel"],
-    " y reinicia t3 con tus opciones habituales."
+    " y reinicia cajucode con tus opciones habituales."
   ],
-  "966bdcf0e0beaf09": [
-    "Detén t3 en ",
+  "7cc9066dcd8dcc3d": [
+    "Detén cajucode en ",
     ["serverLabel"],
     " y vuelve a iniciarlo con `",
     ["command"],
-    "` usando el mismo subcomando y las mismas opciones. Esto no actualiza un comando t3 instalado."
+    "` usando el mismo subcomando y las mismas opciones. Esto no actualiza un comando cajucode instalado."
   ],
   "bb3c0629dd10fa7b": "No se pudo copiar el comando de actualización",
   "6076a2c4c69f74f6": [
@@ -8154,7 +8154,7 @@
   "f49a87f1d9610d58": "Se ejecuta cuando empieza un hilo en un worktree y cuando se restaura su carpeta",
   "98afc858aabb8604": "Se ejecuta cuando se elimina el worktree de un hilo",
   "7e8476e7306acabe": "¿Permitir que este proyecto ejecute sus comandos de worktree?",
-  "eb50e9faa38ad9eb": [
+  "9773da7726544aa0": [
     {
       "i": 1,
       "v": "v"
@@ -8163,7 +8163,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3.json"
+      "c": "cajucode.json"
     },
     ". Se ejecutan en la máquina de este entorno con tus permisos, fuera de cualquier sandbox de agente. Se te volverá a preguntar cada vez que cambie su texto."
   ],
@@ -8878,8 +8878,8 @@
   "1b97c33e42a717f1": "El entorno del borrador no está disponible para limpiar la transcripción.",
   "1db011556ef33d67": "Se añadió la transcripción original.",
   "6efe47ed9a984825": "Falló la limpieza de la transcripción",
-  "148bdf408bc16284": "El comando t3 no está disponible.",
-  "1fd1fd941607f813": "No se pudo cargar el estado del comando t3.",
+  "84b6a858dafdec5c": "El comando cajucode no está disponible.",
+  "8d1069d353694ffe": "No se pudo cargar el estado del comando t3.",
   "9b0bc9933df21dd0": "El acceso a la red del escritorio no está disponible.",
   "cd762e21e23327b2": "No se pudo cargar el estado de exposición del servidor de escritorio.",
   "fdc822182cb2f080": "No se pudieron cargar los endpoints anunciados del escritorio.",
@@ -9016,13 +9016,13 @@
   ],
   "c54cc9c75db9dc58": "Aprueba solo un inicio de sesión que acabes de iniciar.",
   "e9f4b93c4ec30453": "Código de inicio de sesión",
-  "fca2c76054de0fd6": [
+  "2fd2f69780a4e7a5": [
     "Obtén uno en Usar CajuCode en otra app (MCP), Ajustes → Compartir y acceso, o con",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "cajucode auth pairing create"
     },
     " en esta máquina."
   ],
@@ -11567,7 +11567,7 @@
   "c246e33dafd359cc": "Añadir",
   "6e9c8c936d00accd": "Solicitud de autorización",
   "574d77de110f6229": "Este enlace de conexión está incompleto",
-  "44a4ac4b96c80f53": "Al enlace le falta su solicitud de autorización. Vuelve a ejecutar `t3 connect` en tu terminal y abre la URL que se acaba de imprimir.",
+  "05402963b31c9ec6": "Al enlace le falta su solicitud de autorización. Vuelve a ejecutar `cajucode connect` en tu terminal y abre la URL que se acaba de imprimir.",
   "07f8d431b51259fc": "Autorización del navegador",
   "4875506ed308b0d1": "Conectando tu terminal",
   "1bde34f41322fad2": "Redirigiendo para autorizar T3 Connect para tu CLI…",
@@ -15299,10 +15299,10 @@
   "5cfe84c84ebab779": ["Conectar con ", ["environment"]],
   "92d06a062c5b5236": "Añadir entorno",
   "57523972fdd8efe5": "Vuelve a emparejar esta máquina con otra dirección, como su nombre de Tailscale. Se une a las rutas existentes en lugar de añadir una segunda máquina.",
-  "063bcb497a48e505": [
+  "de77ac527b75f6f7": [
     "Crea un código de emparejamiento en ",
     ["environment"],
-    ", en sus Ajustes → Compartir y acceso o con `t3 auth pairing create`, e introdúcelo aquí."
+    ", en sus Ajustes → Compartir y acceso o con `cajucode auth pairing create`, e introdúcelo aquí."
   ],
   "b8202934a70c3f04": "Empareja otro entorno con este cliente.",
   "6376c778fad07067": "Introduce un host de backend y un código de emparejamiento.",
@@ -15590,7 +15590,7 @@
   "5247ed94e26abd56": "Restablecer la nomenclatura de ramas al valor predeterminado",
   "9a835a956650e76e": "Nombres de ramas de los worktrees",
   "74676ac4a7cd9524": "Prefijo de rama",
-  "19d337d9daa26d6c": "Por ejemplo, t3 o t3/ produce t3/add-search. Déjalo vacío para no usar prefijo.",
+  "a27b74532ed786fd": "Por ejemplo, cajucode o t3/ produce t3/add-search. Déjalo vacío para no usar prefijo.",
   "d6f4fc131b68cf58": "Restablecer el prefijo de ramas al valor predeterminado",
   "b61b6fd318d4cd4c": "Sin prefijo",
   "ea59a37d51ad7dd7": "Instrucciones para nombrar ramas",
@@ -15816,13 +15816,13 @@
   ],
   "e2965944edd98775": "No se pudo instalar t3",
   "53d25c6a8148e181": "No se pudo quitar t3",
-  "c5e4d388ae5d901d": "No se pudo añadir t3 al PATH",
-  "6537b359e922b9cf": [
-    "Otro t3 en ",
+  "42ac67361120880b": "No se pudo añadir cajucode al PATH",
+  "7fa4986185a370ee": [
+    "Otro cajucode en ",
     ["path"],
     " se ejecuta primero en una terminal nueva. Quítalo para usar el de CajuCode."
   ],
-  "3510b7d921d1c663": "Ejecuta la CLI de CajuCode como `t3` desde cualquier terminal.",
+  "4baaf710d4b64a04": "Ejecuta la CLI de CajuCode como `cajucode` desde cualquier terminal.",
   "497204e7b2dfae2d": ["Instalado en ", ["path"], ". Abre una terminal nueva para usarlo."],
   "08a21c563e58a6e1": [
     "Instalado en ",
@@ -15837,8 +15837,8 @@
     ["path"],
     ", que aún no está en tu PATH. Añade su carpeta a tu PATH para ejecutar `t3`."
   ],
-  "9fcba6ab75be131d": "Quitar",
-  "5a7141d30e272792": "Instalar",
+  "0f47265237b8d501": "Quitar",
+  "44d43fa736ab9e8f": "Instalar",
   "73076e4b1abe7154": "Modelo de OpenRouter",
   "3dd684fce2f7fd48": "Buscar modelos de transcripción",
   "d6a83a50104ff552": "No se pudo guardar este cambio. Comprueba tu conexión y vuelve a intentarlo.",
@@ -17276,7 +17276,7 @@
     ["target"],
     " con acceso total, así que obtiene el código de emparejamiento. No hay que pegar ningún código."
   ],
-  "d7417ba9f3a49bf5": "Desde Compartir y acceso allí, o t3 pair",
+  "51712fad4b7b2743": "Desde Compartir y acceso allí, o cajucode pair",
   "6cb06b0b48367329": ["Vincular también ", ["target"], " de vuelta a ", ["source"]],
   "0af6c0790a164197": [
     "Los agentes de ",
@@ -17413,10 +17413,10 @@
   "1b183aaa62d2de13": "Comandos que se ejecutan en el checkout de este proyecto o en su worktree, con atajos opcionales.",
   "ad1f1aefc728e522": "Acciones distintas entre checkouts",
   "05cca2c86b13b183": "Limita la selección de arriba a un checkout para editar su lista. Añadir una acción aquí la añade a todos los checkouts seleccionados.",
-  "90e03ca401b2b7cc": "t3.json no es válido",
-  "29095c755b4a1320": "Existe un t3.json en este checkout, pero no se puede analizar, así que se ignoran todas las acciones e iconos que declara. Revisa la sintaxis JSON y los valores de los iconos.",
+  "b1a30b1097afd06c": "cajucode.json no es válido",
+  "666060b58f6aaec9": "Existe un cajucode.json en este checkout, pero no se puede analizar, así que se ignoran todas las acciones e iconos que declara. Revisa la sintaxis JSON y los valores de los iconos.",
   "df4cf566c6d08a4b": "Importar scripts",
-  "2aaeffe4fe3d29d7": "Importar de t3.json",
+  "7363b36e9a87812c": "Importar de cajucode.json",
   "84f1752d64c3152e": "Añade las acciones que declara este checkout sin editarlas antes.",
   "3b893da0373ab50e": "Añadir acción",
   "7802c1a28d81ded4": "Este proveedor no está disponible en este entorno.",
@@ -17433,7 +17433,7 @@
   "0f9de8001f153304": "Automático (mixto)",
   "3ce0179b0a9e5c69": "No hay proveedores disponibles",
   "aee9e20e0eff89be": "Dónde empiezan los nuevos hilos de este proyecto.",
-  "fe36b9c792852ca1": "Dónde empiezan los nuevos hilos. Los proyectos y su t3.json pueden anularlo.",
+  "03c4aad82b322760": "Dónde empiezan los nuevos hilos. Los proyectos y su cajucode.json pueden anularlo.",
   "7e8a1d4610743a59": "Restablecer el espacio de trabajo predeterminado al valor predeterminado",
   "8a0d63098b57730b": "Espacio de trabajo predeterminado",
   "8c7ad7f810c97e18": "No disponible",
@@ -17464,7 +17464,7 @@
   "2d16a9e7dc76fa4f": "Método de merge predeterminado de las pull requests",
   "6654edf7c3238f59": "Última selección",
   "79f4de2e5f7f5a95": "Cómo rellenan los submódulos de git los nuevos worktrees de este proyecto.",
-  "f57d3bd76279358a": "Cómo rellenan los submódulos de git los nuevos worktrees. Los proyectos y su t3.json pueden anularlo.",
+  "f13bdb7fb35bbe8f": "Cómo rellenan los submódulos de git los nuevos worktrees. Los proyectos y su cajucode.json pueden anularlo.",
   "cd0d6666e9f8a577": "Restablecer los submódulos del worktree al valor predeterminado",
   "c6cf90f7bf8cd51f": "Submódulos de worktrees",
   "2c2b437431e4cd1d": "No hay proveedores disponibles",
@@ -17577,12 +17577,12 @@
   "010aab97503c9cb2": "No se pudo revocar la aprobación",
   "4a9a62174b3b0632": ["Revocar la aprobación del comando ", ["kind"]],
   "6bf1a44aeca7a170": ["Aprobar el comando ", ["kind"]],
-  "f206891e124c77b0": [
+  "4a6efd824171c71a": [
     "El ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3.json"
+      "c": "cajucode.json"
     },
     " de este proyecto prepara los hilos en worktrees con sus propios comandos. Se ejecutan en la máquina de este entorno con tus permisos y solo tal como se aprobaron aquí: un comando cuyo texto cambia necesita aprobación de nuevo."
   ],
@@ -18195,8 +18195,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect está activado, pero otros dispositivos no pueden llegar a este entorno.",
   "62af7bbbac72b205": "T3 Connect está activado. Aún no se ha comprobado la accesibilidad.",
   "fecead165d17a845": "T3 Connect no está sincronizado. Este entorno solo está vinculado para publicar la actividad de agentes, así que otros dispositivos no pueden conectarse. Activa T3 Connect para repararlo.",
-  "96c9afd98d0a44c0": "Este entorno se quitó de T3 Connect. Ejecuta `t3 connect link` en el host para volver a vincularlo.",
-  "81d537297d2e3073": "Ejecuta `t3 connect link` en el host y después reinicia CajuCode allí.",
+  "41c115388f714cad": "Este entorno se quitó de T3 Connect. Ejecuta `cajucode connect link` en el host para volver a vincularlo.",
+  "e9b062f1304f66ba": "Ejecuta `cajucode connect link` en el host y después reinicia CajuCode allí.",
   "6e2e0ba1e1976ebf": "Inicia sesión para enviar la actividad a las notificaciones móviles y a las Actividades en directo.",
   "ca17332d83eb1bd3": "Envía la actividad a las notificaciones móviles y a las Actividades en directo sin T3 Connect.",
   "d7034d415686736e": "Publicar la actividad de agentes en los clientes móviles",
@@ -20538,7 +20538,7 @@
   "ef28651b439c7ef2": "Guardado en este dispositivo. Selecciona Todos los proyectos para cambiarlo.",
   "4bec371d2bc40155": "Varía entre los entornos seleccionados",
   "3e5dfaef8d5cc08a": "Anulado para este proyecto",
-  "d8e7674da43f3186": "Heredado del t3.json del repositorio",
+  "baa65403b4e30afc": "Heredado del cajucode.json del repositorio",
   "c4477849dc0359c1": "Heredado del entorno",
   "84fa83b8efce4497": ["Heredado de ", ["environment"]],
   "c57cf74f4032f4ac": "Definido en el entorno",
@@ -20615,7 +20615,7 @@
   "87826b0c9c56666e": "ocultar llamadas a herramientas comandos ediciones búsquedas registro de trabajo actividad chat silencioso zen solo respuestas finales",
   "c5fe746ec731243f": "accesibilidad a11y lector de pantalla nvda jaws voiceover orca narrador voz anunciar leer en voz alta mensajes actividad pasos",
   "6a6e92b79568d715": "accesibilidad a11y lector de pantalla nvda jaws voiceover orca narrador título de ventana título de pestaña alt tab barra de tareas estado del hilo orden en curso aprobación",
-  "88a0f175a2ee5030": "beta compartir invitado invitar enlace compañero ver t3 connect túnel",
+  "b834142f39875d3a": "beta compartir invitado invitar enlace compañero ver cajucode connect túnel",
   "5100b41c18d510a4": "beta vincular otra máquina vps agentes pares trabajar allí delegar",
   "250a9fc4b7e8bbda": "beta flujo de trabajo workflow ejecuciones duraderas automatización pasos programación webhook carpeta",
   "ad9c3407cab83d7a": "workflow flujo historial retención eliminar antiguas ejecuciones omitidas webhook history retention skipped runs",
@@ -20666,7 +20666,7 @@
   "97da9f198299a802": "equilibrado rendimiento ahorro de batería avanzado git fetch proveedor estado actualizar host energía monitor inactivo política",
   "2daed4667c7dad3b": "espacio de trabajo predeterminado modo borrador local worktree",
   "bc2c491bd598d957": "Submódulos",
-  "8eebb69fcd317398": "git submódulo init recursivo nivel superior ninguno worktree t3.json",
+  "0dd20216377c52e2": "git submódulo init recursivo nivel superior ninguno worktree cajucode.json",
   "1e665270ce85b8a5": "Iniciar desde el remoto",
   "67470327cb21eb7f": "worktrees nuevos empiezan remoto origin última rama obtenida local",
   "00c6864b8b2efc98": "Añadir proyecto empieza en",
@@ -20680,7 +20680,7 @@
   "d503b7b5c884e329": "títulos de hilos generados prompt estilo personalizado nombres renombrar regenerar",
   "4a586e2689f2d497": "acerca de buscar actualizaciones descargar instalar actualizar versión",
   "44d8a71d6a8af6ff": "canal de versiones estable latest nightly preliminar",
-  "57e546f4a6e5972e": "Comando t3",
+  "324db3a13dd0d08d": "Comando t3",
   "53950e7deed2d40e": "cli terminal shell ruta instalar línea de comandos",
   "91b2507cf21becbe": "App móvil",
   "9fd00997254ee3c0": "teléfono tableta iPhone iPad iOS Android App Store Google Play QR",
@@ -20690,7 +20690,7 @@
   "0c46d104588a93ed": "telemetría analítica datos de uso seguimiento legal desactivar",
   "4a235d1b7925d25e": "OTel OTLP telemetría exportar endpoints registros trazas métricas Grafana",
   "ed563ada609c0b4a": "registros trazas procesos historial de recursos fallos spans cpu memoria",
-  "6d39b0ef101b8992": "informe error problema t3 equipo enviar comentarios agentes herramientas automático cuando lo pida",
+  "d7c6d01a084e975b": "informe error problema cajucode equipo enviar comentarios agentes herramientas automático cuando lo pida",
   "5201b8c26ff58c79": "atajos de teclado teclas rápidas comandos combinaciones json",
   "fd99201d73f2bd1d": "ventana captura captura de pantalla",
   "e3a45cb8f4591ace": "Incluir el texto de la app",
@@ -20738,7 +20738,7 @@
   "6dcb9d27a381bc78": "pull request pr revisión guiada guía recorrido beta experimental",
   "e8e2f9a0ecbe0493": "pull request pr revisión guiada guía resumen mantenedor",
   "2188f8c4a49df39f": "pull request pr revisión guiada guía preferencias gusto prompt personalizado",
-  "461a015c5a76d153": "comandos scripts configuración ejecutar servidor de desarrollo checkout worktree t3.json importar",
+  "a915438e48bf2b1d": "comandos scripts configuración ejecutar servidor de desarrollo checkout worktree cajucode.json importar",
   "fa837fdbe5649031": "carpetas seguidas multi repo espacio de trabajo code-workspace volver a escanear añadir carpeta",
   "56530cce23d87a06": "Icono del entorno",
   "1101a5eddb2993e3": "máquina glifo barra lateral mac mini studio portátil escritorio servidor nube vm",
@@ -20747,18 +20747,18 @@
   "9664d6196205ab00": "exponer backend remoto emparejamiento máquina local interfaces host reiniciar",
   "e40a92cba662a890": "serve magicdns endpoint remoto seguro red",
   "da569a02e37e8e7a": "windows subsistema linux distro segundo servidor proyectos detener backend de windows reiniciar solo wsl",
-  "8e35418e7d8df684": "túnel gestionado nube otros dispositivos remoto túneles límite t3 chat",
+  "5dbb11a10493cfc2": "túnel gestionado nube otros dispositivos remoto túneles límite cajucode chat",
   "cbd886a9eb4918dc": "URL de MCP",
   "7d0153532b939385": "agentes externos chatgpt claude codex alojado bot oauth servidor dirección copiar",
-  "837fdf5088c8882a": "t3 connect dispositivos aprobar denegar confiar revocar código de emparejamiento seguridad cuenta",
+  "6fcc7a1ba9b5de55": "cajucode connect dispositivos aprobar denegar confiar revocar código de emparejamiento seguridad cuenta",
   "8ff171e5aaff7018": "Retener webhooks sin conexión",
-  "60669bf712200346": "webhook automatizaciones sin conexión cola buzón t3 connect",
+  "c137cca9f1ba750c": "webhook automatizaciones sin conexión cola buzón cajucode connect",
   "2871d7ead7da3488": "móvil notificaciones push actividades en directo live activities nube túnel",
   "918229b38ab2c831": "Túnel de vista previa",
   "f3ad6fb1c4a347e5": "localhost loopback reenvío de puertos abrir en este dispositivo pestañas navegador transmitir seguridad port forwarding",
   "c9830652a255727f": "conexiones servidor backend local remoto acceso administrativo permisos ámbito enlaces de emparejamiento código qr clientes autorizados sesiones revocar endpoint",
   "7a08bf5ecf7df3eb": "vincular par otra máquina vps agentes trabajar allí traspaso código de emparejamiento",
-  "e20f0878193be8ee": "añadir emparejar backend host código ssh config agente túnel guardado t3 connect",
+  "0a680203dee30fe0": "añadir emparejar backend host código ssh config agente túnel guardado cajucode connect",
   "4bfcc5874edbfbc4": "Equilibrio de carga",
   "71d313d6073a3f20": "automático máquina entorno recursos cpu memoria capacidad preferencia peso proyectos compartidos",
   "27c0cd860622936f": "Compartir pull requests",

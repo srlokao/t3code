@@ -93,8 +93,8 @@ describe("Pi orchestration prompt section", () => {
       { ui: { notify: assert.fail } },
     );
     assert.isUndefined(result);
-    assert.include(sections.t3_code_orchestration, "orchestrator_capabilities");
-    assert.include(sections.t3_code_orchestration, PULL_REQUEST_LINKING_INSTRUCTIONS);
+    assert.include(sections.cajucode_orchestration, "orchestrator_capabilities");
+    assert.include(sections.cajucode_orchestration, PULL_REQUEST_LINKING_INSTRUCTIONS);
   });
 });
 
@@ -569,7 +569,7 @@ describe("Pi tool discovery permissions", () => {
       ),
     );
     await NodeVM.runInNewContext(`${source}\nt3McpExtension(pi)`, {
-      process: { env: { T3_PI_RUNTIME_MODE: "approval-required" } },
+      process: { env: { CAJUCODE_PI_RUNTIME_MODE: "approval-required" } },
       pi: {
         on: (name: string, handler: ToolCallHook) => {
           if (name === "tool_call") toolCall = handler;

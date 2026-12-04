@@ -2604,10 +2604,10 @@
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
   "8d5a964aef20e328": ["CajuCode on ", ["host"], " did not accept this device"],
   "8cbdad2b535a4826": ["CajuCode on ", ["host"], " did not answer"],
-  "bb54c41bcdcd711b": [
+  "30bb90f5b625ccca": [
     "On ",
     ["host"],
-    ", check Settings > Sharing & access or run `t3 connect status`."
+    ", check Settings > Sharing & access or run `cajucode connect status`."
   ],
   "6968fb95ce9673ef": "Connect this device to the internet. CajuCode reconnects on its own.",
   "94c19cea9d41d50e": "Wait a moment. CajuCode retries on its own.",
@@ -2624,7 +2624,13 @@
     ["host"],
     ", open Settings > Sharing & access and approve this device."
   ],
-  "f3e316ff9ac84c8f": ["Or run `t3 auth connect-device approve ", ["code"], "` on ", ["host"], "."],
+  "c71c55e6e0d0a650": [
+    "Or run `cajucode auth connect-device approve ",
+    ["code"],
+    "` on ",
+    ["host"],
+    "."
+  ],
   "34b435ded0082eb7": ["Update CajuCode on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
@@ -7060,7 +7066,7 @@
   "6e30afb274560bad": [["action"], " (", ["shortcut"], ")"],
   "f1dbe77128fab63a": ["Failed to import ", ["name"], "."],
   "4cd9e3c9e76dcc21": "Failed to import action.",
-  "3988622e7c9694b3": "Import",
+  "a62af53f6be323de": "Import",
   "3245c3d5a462059a": ["Edit ", ["name"]],
   "4c40c9be772c27e6": "Add project script",
   "f551cf1d56d50a62": "Add action",
@@ -7431,19 +7437,19 @@
   "4b615738deb70c94": "Update all",
   "fcd997c4fbc229c5": "Update command copied",
   "8b21f11b7c0996f8": "Relaunch command copied",
-  "9aebed060b7e8b35": [
+  "05ff2dbf00b3a834": [
     "Run `",
     ["command"],
     "` on ",
     ["serverLabel"],
-    ", then restart t3 with your usual options."
+    ", then restart cajucode with your usual options."
   ],
-  "966bdcf0e0beaf09": [
-    "Stop t3 on ",
+  "7cc9066dcd8dcc3d": [
+    "Stop cajucode on ",
     ["serverLabel"],
     ", then relaunch with `",
     ["command"],
-    "` using the same subcommand and options. This does not update an installed t3 command."
+    "` using the same subcommand and options. This does not update an installed cajucode command."
   ],
   "bb3c0629dd10fa7b": "Could not copy update command",
   "6076a2c4c69f74f6": [
@@ -8015,7 +8021,7 @@
   "f49a87f1d9610d58": "Runs when a worktree thread starts, and when its folder is restored",
   "98afc858aabb8604": "Runs when a thread's worktree is removed",
   "7e8476e7306acabe": "Let this project run its worktree commands?",
-  "eb50e9faa38ad9eb": [
+  "9773da7726544aa0": [
     {
       "i": 1,
       "v": "v"
@@ -8024,7 +8030,7 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3.json"
+      "c": "cajucode.json"
     },
     ". They run on this environment's machine with your permissions, outside any agent sandbox. You are asked again whenever their text changes."
   ],
@@ -8735,8 +8741,8 @@
   "1b97c33e42a717f1": "The draft's environment is unavailable for transcript cleanup.",
   "1db011556ef33d67": "The original transcript was added.",
   "6efe47ed9a984825": "Transcript cleanup failed",
-  "148bdf408bc16284": "The t3 command is unavailable.",
-  "1fd1fd941607f813": "Failed to load the t3 command state.",
+  "84b6a858dafdec5c": "The cajucode command is unavailable.",
+  "8d1069d353694ffe": "Failed to load the cajucode command state.",
   "9b0bc9933df21dd0": "Desktop network access is unavailable.",
   "cd762e21e23327b2": "Failed to load desktop server exposure state.",
   "fdc822182cb2f080": "Failed to load advertised desktop endpoints.",
@@ -8873,13 +8879,13 @@
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
   "e9f4b93c4ec30453": "Sign-in code",
-  "fca2c76054de0fd6": [
+  "2fd2f69780a4e7a5": [
     "Get one from Use CajuCode in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "cajucode auth pairing create"
     },
     " on this machine."
   ],
@@ -11385,7 +11391,7 @@
   "c246e33dafd359cc": "Add",
   "6e9c8c936d00accd": "Authorization request",
   "574d77de110f6229": "This connect link is incomplete",
-  "44a4ac4b96c80f53": "The link is missing its authorization request. Re-run `t3 connect` in your terminal and open the freshly printed URL.",
+  "05402963b31c9ec6": "The link is missing its authorization request. Re-run `cajucode connect` in your terminal and open the freshly printed URL.",
   "07f8d431b51259fc": "Browser authorization",
   "4875506ed308b0d1": "Connecting your terminal",
   "1bde34f41322fad2": "Redirecting to authorize T3 Connect for your CLI…",
@@ -15110,10 +15116,10 @@
   "5cfe84c84ebab779": ["Connect to ", ["environment"]],
   "92d06a062c5b5236": "Add Environment",
   "57523972fdd8efe5": "Pair this machine again over another address, such as its Tailscale name. It joins the existing routes instead of adding a second machine.",
-  "063bcb497a48e505": [
+  "de77ac527b75f6f7": [
     "Create a pairing code on ",
     ["environment"],
-    ", in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here."
+    ", in its Settings → Sharing & access or with `cajucode auth pairing create`, and enter it here."
   ],
   "b8202934a70c3f04": "Pair another environment to this client.",
   "6376c778fad07067": "Enter a backend host and pairing code.",
@@ -15400,7 +15406,7 @@
   "5247ed94e26abd56": "Reset branch naming to default",
   "9a835a956650e76e": "Worktree branch naming",
   "74676ac4a7cd9524": "Branch prefix",
-  "19d337d9daa26d6c": "For example, t3 or t3/ produces t3/add-search. Leave empty for no prefix.",
+  "a27b74532ed786fd": "For example, cajucode or t3/ produces t3/add-search. Leave empty for no prefix.",
   "d6f4fc131b68cf58": "Reset branch prefix to default",
   "b61b6fd318d4cd4c": "No prefix",
   "ea59a37d51ad7dd7": "Branch naming instructions",
@@ -15627,13 +15633,13 @@
   ],
   "e2965944edd98775": "Could not install t3",
   "53d25c6a8148e181": "Could not remove t3",
-  "c5e4d388ae5d901d": "Could not add t3 to PATH",
-  "6537b359e922b9cf": [
-    "Another t3 at ",
+  "42ac67361120880b": "Could not add cajucode to PATH",
+  "7fa4986185a370ee": [
+    "Another cajucode at ",
     ["path"],
     " runs first in a new terminal. Remove it to use CajuCode's."
   ],
-  "3510b7d921d1c663": "Run CajuCode's CLI as `t3` from any terminal.",
+  "4baaf710d4b64a04": "Run CajuCode's CLI as `cajucode` from any terminal.",
   "497204e7b2dfae2d": ["Installed at ", ["path"], ". Open a new terminal to use it."],
   "08a21c563e58a6e1": [
     "Installed at ",
@@ -15648,8 +15654,8 @@
     ["path"],
     ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
   ],
-  "9fcba6ab75be131d": "Remove",
-  "5a7141d30e272792": "Install",
+  "0f47265237b8d501": "Remove",
+  "44d43fa736ab9e8f": "Install",
   "73076e4b1abe7154": "OpenRouter model",
   "3dd684fce2f7fd48": "Search transcription models",
   "d6a83a50104ff552": "Couldn’t save this change. Check your connection and try again.",
@@ -17072,7 +17078,7 @@
     ["target"],
     " at full access, so it gets the pairing code. No code to paste."
   ],
-  "d7417ba9f3a49bf5": "From Sharing & access there, or t3 pair",
+  "51712fad4b7b2743": "From Sharing & access there, or cajucode pair",
   "6cb06b0b48367329": ["Also link ", ["target"], " back to ", ["source"]],
   "0af6c0790a164197": ["Agents on ", ["target"], " can then work on ", ["source"], " too."],
   "390b19792f7b1601": [
@@ -17199,10 +17205,10 @@
   "1b183aaa62d2de13": "Commands that run in this project's checkout or its worktree, with optional shortcuts.",
   "ad1f1aefc728e522": "Different actions across checkouts",
   "05cca2c86b13b183": "Narrow the selection above to one checkout to edit its list. Adding an action here adds it to every selected checkout.",
-  "90e03ca401b2b7cc": "t3.json is invalid",
-  "29095c755b4a1320": "A t3.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.",
+  "b1a30b1097afd06c": "cajucode.json is invalid",
+  "666060b58f6aaec9": "A cajucode.json exists in this checkout but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values.",
   "df4cf566c6d08a4b": "Import scripts",
-  "2aaeffe4fe3d29d7": "Import from t3.json",
+  "7363b36e9a87812c": "Import from cajucode.json",
   "84f1752d64c3152e": "Add actions declared by this checkout without editing them first.",
   "3b893da0373ab50e": "Add action",
   "7802c1a28d81ded4": "This provider is not available on this environment.",
@@ -17219,7 +17225,7 @@
   "0f9de8001f153304": "Automatic (mixed)",
   "3ce0179b0a9e5c69": "No providers available",
   "aee9e20e0eff89be": "Where new threads in this project start.",
-  "fe36b9c792852ca1": "Where new threads start. Projects and their t3.json can override it.",
+  "03c4aad82b322760": "Where new threads start. Projects and their cajucode.json can override it.",
   "7e8a1d4610743a59": "Reset default workspace to default",
   "8a0d63098b57730b": "Default workspace",
   "8c7ad7f810c97e18": "Unavailable",
@@ -17250,7 +17256,7 @@
   "2d16a9e7dc76fa4f": "Default pull request merge method",
   "6654edf7c3238f59": "Last selected",
   "79f4de2e5f7f5a95": "How new worktrees in this project populate git submodules.",
-  "f57d3bd76279358a": "How new worktrees populate git submodules. Projects and their t3.json can override it.",
+  "f13bdb7fb35bbe8f": "How new worktrees populate git submodules. Projects and their cajucode.json can override it.",
   "cd0d6666e9f8a577": "Reset worktree submodules to default",
   "c6cf90f7bf8cd51f": "Worktree submodules",
   "2c2b437431e4cd1d": "No providers available",
@@ -17362,12 +17368,12 @@
   "010aab97503c9cb2": "Could not revoke the approval",
   "4a9a62174b3b0632": ["Revoke approval of the ", ["kind"], " command"],
   "6bf1a44aeca7a170": ["Approve the ", ["kind"], " command"],
-  "f206891e124c77b0": [
+  "4a6efd824171c71a": [
     "This project's ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3.json"
+      "c": "cajucode.json"
     },
     " sets up worktree threads with its own commands. They run on this environment's machine with your permissions, and only as approved here: a command whose text changes needs approval again."
   ],
@@ -17973,8 +17979,8 @@
   "ab9e1df2e5b6ad0b": "T3 Connect is on, but other devices cannot reach this environment.",
   "62af7bbbac72b205": "T3 Connect is on. Reachability has not been checked yet.",
   "fecead165d17a845": "T3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn T3 Connect on to repair it.",
-  "96c9afd98d0a44c0": "This environment was removed from T3 Connect. Run `t3 connect link` on the host to link it again.",
-  "81d537297d2e3073": "Run `t3 connect link` on the host, then restart CajuCode there.",
+  "41c115388f714cad": "This environment was removed from T3 Connect. Run `cajucode connect link` on the host to link it again.",
+  "e9b062f1304f66ba": "Run `cajucode connect link` on the host, then restart CajuCode there.",
   "6e2e0ba1e1976ebf": "Sign in to send activity to mobile notifications and Live Activities.",
   "ca17332d83eb1bd3": "Send activity to mobile notifications and Live Activities without T3 Connect.",
   "d7034d415686736e": "Publish agent activity to mobile clients",
@@ -20290,7 +20296,7 @@
   "ef28651b439c7ef2": "Saved on this device. Select All projects to change it.",
   "4bec371d2bc40155": "Mixed across selected environments",
   "3e5dfaef8d5cc08a": "Overridden for this project",
-  "d8e7674da43f3186": "Inherited from the repository's t3.json",
+  "baa65403b4e30afc": "Inherited from the repository's cajucode.json",
   "c4477849dc0359c1": "Inherited from environment",
   "84fa83b8efce4497": ["Inherited from ", ["environment"]],
   "c57cf74f4032f4ac": "Set on the environment",
@@ -20367,7 +20373,7 @@
   "87826b0c9c56666e": "hide tool calls commands edits searches work log activity quiet chat zen final answers only",
   "c5fe746ec731243f": "accessibility a11y screen reader nvda jaws voiceover orca narrator speech announce read aloud messages activity steps",
   "6a6e92b79568d715": "accessibility a11y screen reader nvda jaws voiceover orca narrator window title tab title alt tab taskbar thread status order working approval",
-  "88a0f175a2ee5030": "beta share guest invite link teammate watch t3 connect tunnel",
+  "b834142f39875d3a": "beta share guest invite link teammate watch cajucode connect tunnel",
   "5100b41c18d510a4": "beta link another machine vps peer agents work there delegate",
   "250a9fc4b7e8bbda": "beta workflow durable runs automation steps schedule webhook folder",
   "ad9c3407cab83d7a": "workflow history retention delete old skipped runs webhook",
@@ -20418,7 +20424,7 @@
   "97da9f198299a802": "balanced performance battery saver advanced git fetch provider health refresh host power monitor idle policy",
   "2daed4667c7dad3b": "default workspace mode draft local worktree",
   "bc2c491bd598d957": "Submodules",
-  "8eebb69fcd317398": "git submodule init recursive top-level none worktree t3.json",
+  "0dd20216377c52e2": "git submodule init recursive top-level none worktree cajucode.json",
   "1e665270ce85b8a5": "Start from remote",
   "67470327cb21eb7f": "new worktrees start remote origin latest fetched branch local",
   "00c6864b8b2efc98": "Add project starts in",
@@ -20432,7 +20438,7 @@
   "d503b7b5c884e329": "generated thread titles prompt custom style naming rename regenerate",
   "4a586e2689f2d497": "about check for updates download install upgrade release",
   "44d8a71d6a8af6ff": "release channel stable latest nightly prerelease",
-  "57e546f4a6e5972e": "t3 command",
+  "324db3a13dd0d08d": "cajucode command",
   "53950e7deed2d40e": "cli terminal shell path install command line",
   "91b2507cf21becbe": "Mobile app",
   "9fd00997254ee3c0": "phone tablet iPhone iPad iOS Android App Store Google Play QR",
@@ -20442,7 +20448,7 @@
   "0c46d104588a93ed": "telemetry analytics usage data tracking legal opt out",
   "4a235d1b7925d25e": "OTel OTLP telemetry export endpoints logs traces metrics Grafana",
   "ed563ada609c0b4a": "logs traces processes resource history failures spans cpu memory",
-  "6d39b0ef101b8992": "report bug problem t3 team send feedback agents tools automatic when i ask",
+  "d7c6d01a084e975b": "report bug problem cajucode team send feedback agents tools automatic when i ask",
   "5201b8c26ff58c79": "keyboard shortcuts hotkeys commands bindings json",
   "fd99201d73f2bd1d": "window capture screenshot",
   "e3a45cb8f4591ace": "Include app text",
@@ -20490,7 +20496,7 @@
   "6dcb9d27a381bc78": "pull request pr guided review guide tour beta experimental",
   "e8e2f9a0ecbe0493": "pull request pr guided review guide brief maintainer",
   "2188f8c4a49df39f": "pull request pr guided review guide preferences taste prompt custom",
-  "461a015c5a76d153": "commands scripts setup run dev server checkout worktree t3.json import",
+  "a915438e48bf2b1d": "commands scripts setup run dev server checkout worktree cajucode.json import",
   "fa837fdbe5649031": "tracked folders multi repo workspace code-workspace rescan add folder",
   "56530cce23d87a06": "Environment icon",
   "1101a5eddb2993e3": "machine glyph sidebar mac mini studio laptop desktop server cloud vm",
@@ -20499,18 +20505,18 @@
   "9664d6196205ab00": "expose backend remote pairing local machine interfaces host restart",
   "e40a92cba662a890": "serve magicdns endpoint remote secure network",
   "da569a02e37e8e7a": "windows subsystem linux distro second server projects stop windows backend restart wsl only",
-  "8e35418e7d8df684": "managed tunnel cloud other devices remote tunnels limit t3 chat",
+  "5dbb11a10493cfc2": "managed tunnel cloud other devices remote tunnels limit cajucode chat",
   "cbd886a9eb4918dc": "MCP URL",
   "7d0153532b939385": "outside agents chatgpt claude codex hosted bot oauth server address copy",
-  "837fdf5088c8882a": "t3 connect devices approve deny trust revoke pairing code security account",
+  "6fcc7a1ba9b5de55": "cajucode connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "Hold webhooks while offline",
-  "60669bf712200346": "webhook automations offline queue mailbox t3 connect",
+  "c137cca9f1ba750c": "webhook automations offline queue mailbox cajucode connect",
   "2871d7ead7da3488": "mobile push notifications live activities cloud tunnel",
   "918229b38ab2c831": "Preview tunnel",
   "f3ad6fb1c4a347e5": "localhost loopback port forwarding open on this device browser tabs stream security",
   "c9830652a255727f": "connections server backend local remote access administrative permissions scope pairing links qr code authorized clients sessions revoke endpoint",
   "7a08bf5ecf7df3eb": "link peer another machine vps agents work there handoff pairing code",
-  "e20f0878193be8ee": "add pair backend host code ssh config agent tunnel saved t3 connect",
+  "0a680203dee30fe0": "add pair backend host code ssh config agent tunnel saved cajucode connect",
   "4bfcc5874edbfbc4": "Load balancing",
   "71d313d6073a3f20": "automatic machine environment resources cpu memory capacity preference weight shared projects",
   "27c0cd860622936f": "Pull request sharing",

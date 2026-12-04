@@ -1835,7 +1835,7 @@ it.effect("SQL shells flag only an active turn blocked solely on CajuCode thread
     const foreign = {
       ...wait,
       id: TurnItemId.make("item:thread-wait:foreign"),
-      toolName: "weather.t3_thread_wait",
+      toolName: "weather.cajucode_thread_wait",
     };
     yield* updateItem(foreign);
     yield* assertBlocked(false);
@@ -1917,7 +1917,7 @@ it.effect("SQL shells flag only an active turn blocked solely on CajuCode thread
     const delegation = {
       ...wait,
       id: TurnItemId.make("item:thread-wait:delegation"),
-      toolName: "t3-code-thread_opencode2-adapter_delegate_task",
+      toolName: "cajucode-thread_opencode2-adapter_delegate_task",
       input: { task: "Review", mode: "async" },
     };
     yield* updateItem(delegation);
@@ -3392,7 +3392,7 @@ it.effect("SQL shells read a subagent family and a worktree's threads", () =>
     const store = yield* ProjectionStore.ProjectionStoreV2;
     const now = yield* DateTime.now;
     const projectId = ProjectId.make("project:family");
-    const worktreePath = "/repo/.t3/worktrees/family";
+    const worktreePath = "/repo/.cajucode/worktrees/family";
     const id = (name: string) => ThreadId.make(`thread:family:${name}`);
     const payloadOf = (input: {
       readonly name: string;
@@ -5235,7 +5235,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           payload: item,
         });
       for (const inline of [
-        { toolName: "t3-code.delegate_task" },
+        { toolName: "cajucode.delegate_task" },
         { toolName: "mcp__t3_code__delegate_task" },
         { toolName: "mcp__docs__search", output: { next: "Delegate-Task" } },
         { toolName: "view_image", viewedImagePath: "/repo/screenshot.png" },
@@ -5291,7 +5291,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       }
       // A cursor on inline output must resolve to its own row, even inside a work group.
       yield* sql`UPDATE orchestration_v2_projection_turn_items SET type = 'dynamic_tool',
-        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 't3-code.delegate_task'),
+        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'cajucode.delegate_task'),
         inline_work_output = 1 WHERE thread_id = ${threadId} AND ordinal = 4`;
       const sharedRunId = "run:bounded-sql-history:1";
       // A work page of rows that have no run leaves their inline output out too.
@@ -5353,7 +5353,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
             '$.runId', CASE WHEN ordinal <= 700 THEN 'run:bounded-sql-history:300' ELSE ${sharedRunId} END)
         WHERE thread_id = ${threadId} AND ordinal >= 100`;
       yield* sql`UPDATE orchestration_v2_projection_turn_items SET type = 'dynamic_tool',
-        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 't3-code.delegate_task'),
+        payload_json = json_set(payload_json, '$.type', 'dynamic_tool', '$.toolName', 'cajucode.delegate_task'),
         inline_work_output = 1 WHERE thread_id = ${threadId} AND ordinal = 720`;
       const beforeMissingCursor = yield* historyPage(
         threadId,

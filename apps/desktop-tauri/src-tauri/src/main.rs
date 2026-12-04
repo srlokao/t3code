@@ -1,9 +1,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-//! A light desktop window around the `t3` server.
+//! A light desktop window around the `cajucode` server.
 //!
-//! It reuses a server that is already running on this machine (`t3 pair`) or
-//! starts one (`t3 start --no-browser`), then opens the one-time pairing URL the
+//! It reuses a server that is already running on this machine (`cajucode pair`) or
+//! starts one (`cajucode start --no-browser`), then opens the one-time pairing URL the
 //! server prints, so the window is signed in without showing a pairing screen.
 
 use std::io::{BufRead, BufReader};
@@ -22,12 +22,12 @@ const SERVER_STOP_GRACE: Duration = Duration::from_secs(10);
 struct ServerProcess(Mutex<Option<Child>>);
 
 fn server_command() -> Command {
-    let program = std::env::var("T3CODE_SERVER_BIN").unwrap_or_else(|_| "t3".to_owned());
+    let program = std::env::var("CAJUCODE_SERVER_BIN").unwrap_or_else(|_| "cajucode".to_owned());
     let mut command = Command::new(program);
     command
         .stdin(Stdio::null())
         // The window decides what to open; don't turn the launch folder into a project.
-        .env("T3CODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD", "false");
+        .env("CAJUCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD", "false");
     #[cfg(target_os = "linux")]
     {
         use std::os::unix::process::CommandExt;
@@ -138,7 +138,7 @@ fn start_server(
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|error| {
-            format!("Could not run the t3 command ({error}). Install CajuCode's CLI or set T3CODE_SERVER_BIN.")
+            format!("Could not run the cajucode command ({error}). Install CajuCode's CLI or set CAJUCODE_SERVER_BIN.")
         })?;
     let stdout = child.stdout.take().ok_or("The server has no output.")?;
     if let Some(stderr) = child.stderr.take() {
@@ -169,7 +169,7 @@ fn start_server(
         Ok(())
     } else {
         Err(
-            "The server exited before it was ready. Run `t3 start` in a terminal to see why."
+            "The server exited before it was ready. Run `cajucode start` in a terminal to see why."
                 .to_owned(),
         )
     }
@@ -259,7 +259,7 @@ mod tests {
         let url =
             pairing_url("\u{1b}[1mPairing URL:\u{1b}[0m http://127.0.0.1:4000/pair#t=1").unwrap();
         assert_eq!(url.port(), Some(4000));
-        assert!(pairing_url("App link: t3code://pair?x=1").is_none());
+        assert!(pairing_url("App link: cajucode://pair?x=1").is_none());
         assert!(pairing_url("listening on 3773").is_none());
     }
 

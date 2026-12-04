@@ -18,7 +18,7 @@ import {
   type VcsCreateWorktreeResult,
   type WorkspaceLayoutCommandsResult,
   type WorktreeLayoutCommandKind,
-  T3_PROJECT_FILE_NAME,
+  CAJUCODE_PROJECT_FILE_NAME,
 } from "@t3tools/contracts";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { flattenTemporaryWorktreeBranchName, isTemporaryWorktreeBranch } from "@t3tools/shared/git";
@@ -233,12 +233,12 @@ export class TaskFolders extends Context.Service<
       readonly branch: string;
       readonly recreate: (checkout: TaskFolderCheckout) => Effect.Effect<void, E>;
     }) => Effect.Effect<void, TaskFolderError | TaskFolderCheckoutBlockedError | E>;
-    /** The project's layout commands as its `t3.json` holds them now, and whether each is approved. */
+    /** The project's layout commands as its `cajucode.json` holds them now, and whether each is approved. */
     readonly layoutCommands: (
       projectId: ProjectId,
     ) => Effect.Effect<WorkspaceLayoutCommandsResult, TaskFolderError>;
   }
->()("t3/workspace/TaskFolders") {}
+>()("cajucode/workspace/TaskFolders") {}
 
 const isTaskFolderError = Schema.is(TaskFolderError);
 
@@ -313,7 +313,7 @@ interface ClearedLayoutCommand {
 }
 
 const layoutRefusedDetail = (refusal: string) =>
-  `This project lays out its worktrees with its own command (worktreeLayout in ${T3_PROJECT_FILE_NAME}), ${refusal}`;
+  `This project lays out its worktrees with its own command (worktreeLayout in ${CAJUCODE_PROJECT_FILE_NAME}), ${refusal}`;
 
 const failureDetail = (cause: unknown) =>
   typeof cause === "object" &&
@@ -425,9 +425,9 @@ const make = Effect.gen(function* () {
     (cause: unknown): TaskFolderError =>
       new TaskFolderError({ operation, detail: `${prefix}: ${failureDetail(cause)}`, cause });
 
-  // A project that lays its own thread folder out says so in its `t3.json`.
+  // A project that lays its own thread folder out says so in its `cajucode.json`.
   const projectFile = (projectRoot: string) =>
-    fileSystem.readFileString(path.join(projectRoot, T3_PROJECT_FILE_NAME)).pipe(
+    fileSystem.readFileString(path.join(projectRoot, CAJUCODE_PROJECT_FILE_NAME)).pipe(
       Effect.map(parseT3ProjectFile),
       Effect.orElseSucceed(() => null),
     );
@@ -531,12 +531,12 @@ const make = Effect.gen(function* () {
               ...hostEnvironment,
               // A `GIT_DIR` the server inherited would point the command's Git at another repository.
               ...VcsProcess.unsetInheritedRepositoryEnv(hostEnvironment, hostPlatform),
-              T3_PROJECT_ROOT: taskFolder.projectRoot,
-              T3_WORKTREE_ROOT: taskFolder.root,
-              T3_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
-              T3_WORKTREE_BRANCH: branch,
-              T3_WORKTREE_BASE: baseBranch ?? "",
-              T3_WORKTREE_REPOSITORIES: repositories.join("\n"),
+              CAJUCODE_PROJECT_ROOT: taskFolder.projectRoot,
+              CAJUCODE_WORKTREE_ROOT: taskFolder.root,
+              CAJUCODE_WORKTREE_PROJECT_PATH: taskFolder.projectPath,
+              CAJUCODE_WORKTREE_BRANCH: branch,
+              CAJUCODE_WORKTREE_BASE: baseBranch ?? "",
+              CAJUCODE_WORKTREE_REPOSITORIES: repositories.join("\n"),
             },
             timeoutMs: LAYOUT_COMMAND_TIMEOUT_MS,
           })

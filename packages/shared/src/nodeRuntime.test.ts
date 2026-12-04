@@ -149,7 +149,7 @@ describe("Node runtime selection", () => {
       const path = yield* Path.Path;
       const directory = yield* fs.makeTempDirectoryScoped();
       const platform = yield* HostProcess.Platform;
-      const executable = path.join(directory, platform === "win32" ? "t3.exe" : "t3");
+      const executable = path.join(directory, platform === "win32" ? "cajucode.exe" : "cajucode");
       const node = path.join(directory, platform === "win32" ? "node.exe" : "node");
       yield* fs.writeFileString(executable, "standalone executable fixture");
       yield* fs.chmod(executable, 0o755);
@@ -176,7 +176,7 @@ describe("Node runtime selection", () => {
         const directory = yield* fs.makeTempDirectoryScoped();
         const platform = yield* HostProcess.Platform;
         const nodeName = platform === "win32" ? "node.exe" : "node";
-        const executable = path.join(directory, platform === "win32" ? "t3.exe" : "t3");
+        const executable = path.join(directory, platform === "win32" ? "cajucode.exe" : "cajucode");
         const symlinkDir = path.join(directory, "symlink");
         const hardlinkDir = path.join(directory, "hardlink");
         const realDir = path.join(directory, "real");

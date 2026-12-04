@@ -5,7 +5,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
 import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
 
@@ -18,10 +18,10 @@ test(
   WEB,
   async ({ t3, app, screen }) => {
     const project = await t3.project("demo");
-    const { cli } = makeState(T3_HOME);
+    const { cli } = makeState(CAJUCODE_HOME);
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, app.baseUrl);
+        const client = yield* rpcClient(CAJUCODE_HOME, app.baseUrl);
         yield* client.subscribeServerConfig({}).pipe(
           Stream.filter((event) => {
             const providers =
@@ -59,7 +59,7 @@ test(
     const thread = decodeThread(started.stdout);
     const worktreePath = await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, app.baseUrl);
+        const client = yield* rpcClient(CAJUCODE_HOME, app.baseUrl);
         const { thread: projection } = yield* client["orchestration.getThreadProjection"](thread);
         yield* client["server.updateSettings"]({
           patch: {
@@ -69,7 +69,7 @@ test(
                   {
                     id: "prepare",
                     name: "Prepare",
-                    command: 'test -f "$T3CODE_PROJECT_ROOT/allow-setup" && touch setup-ready',
+                    command: 'test -f "$CAJUCODE_PROJECT_ROOT/allow-setup" && touch setup-ready',
                     icon: "play",
                     runOnWorktreeCreate: true,
                     async: false,

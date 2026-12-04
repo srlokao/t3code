@@ -209,7 +209,7 @@ export function providerTurnProperties(
 function requestKind(origin: ProviderTurnOrigin | undefined) {
   if (origin === undefined) return "unknown";
   if (origin.scheduled) return "scheduled";
-  if (origin.subagent) return "t3_child";
+  if (origin.subagent) return "cajucode_child";
   if (origin.createdBy === "user") return "user";
   if (origin.creationSource === "provider") return "provider_continuation";
   return origin.createdBy;

@@ -3,7 +3,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
 import { runPromise, test, WEB } from "./t3.ts";
 
@@ -37,7 +37,7 @@ test(
     await screen.getByPlaceholder("Leave empty to auto-generate").fill("Add local notes");
 
     const shim = writeFakeCli({
-      directory: `${T3_HOME}/bin`,
+      directory: `${CAJUCODE_HOME}/bin`,
       name: "git",
       source: `
         import { spawnSync } from "node:child_process";

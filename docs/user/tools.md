@@ -3,7 +3,7 @@
 CajuCode can add MCP servers to the agent sessions on an environment and hide skills from its
 agents. There's no settings page for this yet. Ask an agent to add a server: it asks you for any key
 in a private card, and CajuCode keeps the key in its secret store, never in settings.json. You can also edit
-the environment's `<t3-home>/userdata/settings.json` (`~/.t3/userdata/settings.json` by default)
+the environment's `<t3-home>/userdata/settings.json` (`~/.cajucode/userdata/settings.json` by default)
 yourself. CajuCode reads the file as soon as it's saved. Agent sessions get the change when they
 next start.
 
@@ -60,8 +60,8 @@ saved by an agent like any other key:
 
 Only Claude and Codex use `oauth`; other agents connect to the server without it.
 
-Set `"enabled": false` on a server to switch it off without removing it. The names `t3-code` and
-`t3-code-direct` are taken by CajuCode's own servers.
+Set `"enabled": false` on a server to switch it off without removing it. The names `cajucode` and
+`cajucode-direct` are taken by CajuCode's own servers.
 
 These servers come on top of the ones each agent loads from its own config, which CajuCode never
 edits. Claude, Codex, Grok Build, OpenCode and the ACP agents (such as Kiro and Antigravity) get

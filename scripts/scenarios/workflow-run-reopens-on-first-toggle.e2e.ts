@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
 
 const DEFINITION = `export default T3.workflow("report", { version: 1, payload: Schema.Struct({}) },
@@ -17,12 +17,12 @@ test(
   WEB,
   async ({ t3, app, browser, screen }) => {
     const definition = await runPromise(
-      Effect.map(Path.Path, (path) => path.join(T3_HOME, "workflows/report.ts")),
+      Effect.map(Path.Path, (path) => path.join(CAJUCODE_HOME, "workflows/report.ts")),
     );
     const workflowsOn = (on: boolean) =>
       runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(T3_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(CAJUCODE_HOME, app.baseUrl ?? "");
           yield* client["server.updateSettings"]({ patch: { workflowsEnabled: on } });
         }).pipe(Effect.scoped),
       );
@@ -37,7 +37,9 @@ test(
       );
       await t3.project("demo");
       await workflowsOn(true);
-      await runPromise(makeState(T3_HOME).cli(["workflow", "start", "report", "--key", "one"]));
+      await runPromise(
+        makeState(CAJUCODE_HOME).cli(["workflow", "start", "report", "--key", "one"]),
+      );
 
       await browser.setViewport({ width: 640, height: 800 });
       await t3.open("/workflows");

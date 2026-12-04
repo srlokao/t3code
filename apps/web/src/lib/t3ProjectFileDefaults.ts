@@ -1,5 +1,5 @@
 import {
-  T3_PROJECT_FILE_NAME,
+  CAJUCODE_PROJECT_FILE_NAME,
   type EnvironmentId,
   type ProjectReadFileResult,
   type T3ProjectFile,
@@ -23,7 +23,7 @@ function toT3ProjectFile(
   const data = resolveProjectFileQueryData(
     environmentId,
     workspaceRoot,
-    T3_PROJECT_FILE_NAME,
+    CAJUCODE_PROJECT_FILE_NAME,
     result,
   );
   if (data === null || data.exists === false || data.truncated) return null;
@@ -38,7 +38,7 @@ export async function readT3ProjectFile(
   workspaceRoot: string,
   signal?: AbortSignal,
 ): Promise<T3ProjectFile | null> {
-  const query = getProjectFileQueryAtom(environmentId, workspaceRoot, T3_PROJECT_FILE_NAME);
+  const query = getProjectFileQueryAtom(environmentId, workspaceRoot, CAJUCODE_PROJECT_FILE_NAME);
   // A refresh that fails, or stalls on a reconnecting host, keeps the last file read.
   const lastRead = Option.getOrNull(AsyncResult.value(appAtomRegistry.get(query)));
   const refreshWait = AbortSignal.timeout(REFRESH_WAIT_MS);
@@ -55,13 +55,13 @@ export async function readT3ProjectFile(
   );
 }
 
-/** The project's settled t3.json, or `undefined` while none has loaded or a refresh is in flight. */
+/** The project's settled cajucode.json, or `undefined` while none has loaded or a refresh is in flight. */
 export function peekT3ProjectFile(
   environmentId: EnvironmentId,
   workspaceRoot: string,
 ): T3ProjectFile | null | undefined {
   const result = appAtomRegistry.get(
-    getProjectFileQueryAtom(environmentId, workspaceRoot, T3_PROJECT_FILE_NAME),
+    getProjectFileQueryAtom(environmentId, workspaceRoot, CAJUCODE_PROJECT_FILE_NAME),
   );
   return AsyncResult.isSuccess(result) && !result.waiting
     ? toT3ProjectFile(environmentId, workspaceRoot, result.value)

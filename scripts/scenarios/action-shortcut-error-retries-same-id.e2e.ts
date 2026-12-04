@@ -4,7 +4,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { rpcClient, runPromise, test, WEB } from "./t3.ts";
 
 function matchingActions(settings: ServerSettings) {
@@ -17,7 +17,7 @@ const readConfig = (origin: string) =>
   runPromise(
     Effect.scoped(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, origin);
+        const client = yield* rpcClient(CAJUCODE_HOME, origin);
         return yield* client[WS_METHODS.serverGetConfig]({});
       }),
     ),

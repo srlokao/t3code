@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://t3.codes/download"><strong>Download</strong></a> ·
-  <a href="https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824">iOS</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.t3tools.t3code">Android</a> ·
+  <a href="https://apps.apple.com/us/app/cajucode-remote-claude-more/id6787819824">iOS</a> ·
+  <a href="https://play.google.com/store/apps/details?id=com.cajucode.app">Android</a> ·
   <a href="https://app.t3.codes">Web</a> ·
   <a href="./docs/README.md">Docs</a> ·
   <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
@@ -45,7 +45,7 @@ It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kir
 
 | Platform       | Command                                                              |
 | -------------- | -------------------------------------------------------------------- |
-| macOS          | `brew install --cask t3-code`                                        |
+| macOS          | `brew install --cask cajucode`                                       |
 | Windows        | `winget install T3Tools.T3Code` or `scoop install extras/t3code`     |
 | Arch Linux     | `yay -S t3code-bin`                                                  |
 | Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |
@@ -53,7 +53,7 @@ It works with Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kir
 
 ### Command line
 
-This installs the `t3` command. Run `t3` to start the server and open the web app.
+This installs the `cajucode` command. Run `cajucode` to start the server and open the web app.
 
 ```bash
 curl -fsSL https://t3.codes/install.sh | sh
@@ -65,11 +65,11 @@ On Windows, in PowerShell:
 irm https://t3.codes/install.ps1 | iex
 ```
 
-To try it once without an install, run `npx t3@latest`.
+To try it once without an install, run `npx cajucode@latest`.
 
 ### Phone
 
-Get the app from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.
+Get the app from the [App Store](https://apps.apple.com/us/app/cajucode-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.cajucode.app). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.
 
 ### Sign in to an agent
 

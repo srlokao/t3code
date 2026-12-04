@@ -169,7 +169,7 @@ function steps(
   resolve: M,
 ): string[] {
   const checkHost = resolve(
-    msg`On ${{ host }}, check Settings > Sharing & access or run \`t3 connect status\`.`,
+    msg`On ${{ host }}, check Settings > Sharing & access or run \`cajucode connect status\`.`,
   );
   switch (located.cause) {
     case "offline":
@@ -191,7 +191,7 @@ function steps(
               msg`On a device already connected to ${{ host }}, open Settings > Sharing & access and approve this device.`,
             ),
         resolve(
-          msg`Or run \`t3 auth connect-device approve ${{ code: code ?? "<code>" }}\` on ${{ host }}.`,
+          msg`Or run \`cajucode auth connect-device approve ${{ code: code ?? "<code>" }}\` on ${{ host }}.`,
         ),
       ];
     }
@@ -287,7 +287,7 @@ function helpSection(
     case "offline":
       return "this-device-cant-reach-t3-connect";
     case "outdated":
-      return "the-host-runs-an-older-t3-code";
+      return "the-host-runs-an-older-cajucode";
     case "clock_skew":
       return "the-clock-is-off";
     case "session_pending":
@@ -303,7 +303,7 @@ function helpSection(
       return "the-hosts-tunnel-is-offline";
     case "origin_unreachable":
     case "invalid_response":
-      return "the-tunnel-works-but-t3-code-does-not-answer";
+      return "the-tunnel-works-but-cajucode-does-not-answer";
     case "dns":
     case "tls":
     case "refused":
@@ -329,11 +329,11 @@ function helpSection(
     case "server":
       return failure?.reason === "authentication" || failure?.reason === "permission"
         ? "sign-in-account-or-link-problems"
-        : "the-tunnel-works-but-t3-code-does-not-answer";
+        : "the-tunnel-works-but-cajucode-does-not-answer";
   }
 }
 
-const T3_CONNECT_NAME = "T3 Connect";
+const CAJUCODE_CONNECT_NAME = "T3 Connect";
 
 const HOP_ORDER = {
   relay: ["device", "relay", "tunnel", "server"],
@@ -345,7 +345,7 @@ function hopLabel(hop: ConnectionHop, host: string, resolve: M): string {
     case "device":
       return resolve(msg("This device"));
     case "relay":
-      return T3_CONNECT_NAME;
+      return CAJUCODE_CONNECT_NAME;
     case "tunnel":
       return resolve(msg`${{ host }} tunnel`);
     case "server":

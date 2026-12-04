@@ -1969,7 +1969,7 @@ function OpenCommandPaletteDialog(props: {
         "grouping",
         "checkout",
         "remove",
-        "t3.json",
+        "cajucode.json",
       ],
       title: gt`Project settings`,
       description: contextualProjectGroup.displayName,

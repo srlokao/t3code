@@ -5,7 +5,7 @@ import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import {
   expectHeldImageCompressions,
   finishImageCompression,
@@ -63,7 +63,7 @@ test(
     const instanceId = ProviderInstanceId.make("scenario-question-agent");
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(CAJUCODE_HOME, app.baseUrl ?? "");
         yield* client["server.updateSettings"]({
           patch: {},
           providerInstanceMutation: {
@@ -83,7 +83,7 @@ test(
         });
       }).pipe(Effect.scoped),
     );
-    const { cli } = makeState(T3_HOME);
+    const { cli } = makeState(CAJUCODE_HOME);
     const started = await runPromise(
       cli(
         [

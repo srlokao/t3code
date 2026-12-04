@@ -1,4 +1,4 @@
-// `test` for web scenarios: e2e's web test plus `t3`, which seeds state and opens the signed-in
+// `test` for web scenarios: e2e's web test plus `cajucode`, which seeds state and opens the signed-in
 // app. `t3-mobile.ts` is the same for the iOS app.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -33,7 +33,7 @@ import {
 import { RpcClient, RpcSerialization } from "effect/rpc";
 import { Socket } from "effect/socket";
 
-import { APP_DIR, T3_HOME } from "../e2e.config.ts";
+import { APP_DIR, CAJUCODE_HOME } from "../e2e.config.ts";
 import { run, ScenarioError } from "./shell.ts";
 
 export interface T3State {
@@ -249,7 +249,7 @@ const sameSite = { lax: "Lax", strict: "Strict", none: "None" } as const;
 const signIn = Effect.fn("scenario.signIn")(function* (baseUrl: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const credential = yield* fs.readFileString(path.join(T3_HOME, "browser-dev-token"));
+  const credential = yield* fs.readFileString(path.join(CAJUCODE_HOME, "browser-dev-token"));
   const client = yield* HttpApiClient.make(EnvironmentHttpApi, { baseUrl });
   // Only the cookies are read: a proof runs this against a base server whose body may differ.
   const response = yield* client.auth
@@ -330,7 +330,7 @@ export const rpcClient = Effect.fn("scenario.rpcClient")(function* (home: string
 
 export const test = base.extend<{ t3: T3 }>({
   t3: async ({ app, browser }, use) => {
-    const { state, cleanup, trackProject } = makeState(T3_HOME);
+    const { state, cleanup, trackProject } = makeState(CAJUCODE_HOME);
     await use({
       ...state,
       trackProject,

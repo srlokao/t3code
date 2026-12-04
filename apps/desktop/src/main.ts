@@ -1,8 +1,17 @@
 import * as MacPermissions from "./permissions/MacPermissions.ts";
 import { handleStdioError } from "./app/stdioErrors.ts";
+import { adoptLegacyHome } from "@t3tools/shared/legacyHome";
 
 for (const stream of [process.stdout, process.stderr]) {
   stream.on("error", handleStdioError);
+}
+
+if (!process.env.CAJUCODE_HOME?.trim()) {
+  try {
+    adoptLegacyHome(NodeOS.homedir());
+  } catch (error) {
+    process.stderr.write(`Could not copy ~/.t3 into ~/.cajucode: ${String(error)}\n`);
+  }
 }
 
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";

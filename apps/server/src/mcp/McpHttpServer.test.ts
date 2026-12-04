@@ -310,14 +310,14 @@ it.effect("rejects a metadata-only response when the screenshot is saved", () =>
 const layerRecordingTools = (calls: Array<unknown>) => {
   const RecordingToolkit = Toolkit.make(
     OrchestratorToolkit.tools.delegate_task,
-    OrchestratorToolkit.tools.t3_thread_list,
-    OrchestratorToolkit.tools.t3_thread_read,
-    OrchestratorToolkit.tools.t3_thread_wait,
-    ProjectToolkit.tools.t3_project_list,
-    ProjectToolkit.tools.t3_project_update,
-    ThreadToolkit.tools.t3_queue,
-    PreviewControlsToolkit.tools.t3_preview_list,
-    ProjectToolkit.tools.t3_thread_launch,
+    OrchestratorToolkit.tools.cajucode_thread_list,
+    OrchestratorToolkit.tools.cajucode_thread_read,
+    OrchestratorToolkit.tools.cajucode_thread_wait,
+    ProjectToolkit.tools.cajucode_project_list,
+    ProjectToolkit.tools.cajucode_project_update,
+    ThreadToolkit.tools.cajucode_queue,
+    PreviewControlsToolkit.tools.cajucode_preview_list,
+    ProjectToolkit.tools.cajucode_thread_launch,
   );
   const record = McpToolAccess.reads((params: unknown) =>
     Effect.sync(() => calls.push(params)).pipe(
@@ -330,14 +330,14 @@ const layerRecordingTools = (calls: Array<unknown>) => {
     RecordingToolkit,
     McpToolAccess.toLayer(RecordingToolkit, {
       delegate_task: record,
-      t3_thread_list: record,
-      t3_thread_read: record,
-      t3_thread_wait: record,
-      t3_project_list: record,
-      t3_project_update: record,
-      t3_queue: record,
-      t3_preview_list: record,
-      t3_thread_launch: record,
+      cajucode_thread_list: record,
+      cajucode_thread_read: record,
+      cajucode_thread_wait: record,
+      cajucode_project_list: record,
+      cajucode_project_update: record,
+      cajucode_queue: record,
+      cajucode_preview_list: record,
+      cajucode_thread_launch: record,
     }),
   ).pipe(
     Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
@@ -697,11 +697,11 @@ it.effect("decodes null optional arguments the way it decodes omitted ones", () 
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     const thread = { threadId: "thread-null-arguments" };
-    yield* callTool("t3_thread_read", thread);
-    yield* callTool("t3_thread_read", { ...thread, afterPosition: null, view: null });
+    yield* callTool("cajucode_thread_read", thread);
+    yield* callTool("cajucode_thread_read", { ...thread, afterPosition: null, view: null });
     yield* callTool("delegate_task", { task: "Inspect", target: {} });
     yield* callTool("delegate_task", { task: "Inspect", title: null, target: { model: null } });
-    yield* callTool("t3_project_update", { projectId: "project-1", projectIcon: null });
+    yield* callTool("cajucode_project_update", { projectId: "project-1", projectIcon: null });
 
     expect(calls).toHaveLength(5);
     expect(calls[1]).toEqual(calls[0]);
@@ -742,10 +742,10 @@ it.effect("rejects arguments a tool does not declare instead of dropping them", 
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     const launch = yield* Effect.flip(
-      callTool("t3_thread_launch", { title: "Repro", scratch: true, prompt: "say hi" }),
+      callTool("cajucode_thread_launch", { title: "Repro", scratch: true, prompt: "say hi" }),
     );
     const wait = yield* Effect.flip(
-      callTool("t3_thread_wait", { threadId: "thread-excess-arguments", timeout: 5_000 }),
+      callTool("cajucode_thread_wait", { threadId: "thread-excess-arguments", timeout: 5_000 }),
     );
 
     expect(calls).toEqual([]);
@@ -756,11 +756,11 @@ it.effect("rejects arguments a tool does not declare instead of dropping them", 
 
 it.effect("records invalid_params for rejected arguments and notes it for feedback", () => {
   const recorded = Deferred.makeUnsafe<{ event: string; properties: object }>();
-  const WaitToolkit = Toolkit.make(OrchestratorToolkit.tools.t3_thread_wait);
+  const WaitToolkit = Toolkit.make(OrchestratorToolkit.tools.cajucode_thread_wait);
   const layerWait = McpHttpServer.toolkitRegistration(
     WaitToolkit,
     McpToolAccess.toLayer(WaitToolkit, {
-      t3_thread_wait: McpToolAccess.reads(() => Effect.die("handler must not run")),
+      cajucode_thread_wait: McpToolAccess.reads(() => Effect.die("handler must not run")),
     }),
   ).pipe(
     Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
@@ -784,14 +784,14 @@ it.effect("records invalid_params for rejected arguments and notes it for feedba
   return Effect.gen(function* () {
     const failures = yield* ToolFailures.ToolFailures;
     const error = yield* Effect.flip(
-      callTool("t3_thread_wait", { threadId: "thread-invalid-params", timeout: 5_000 }),
+      callTool("cajucode_thread_wait", { threadId: "thread-invalid-params", timeout: 5_000 }),
     );
     expect(error).toBeInstanceOf(McpSchema.InvalidParams);
     expect(yield* Deferred.await(recorded)).toMatchObject({
       event: "mcp.tool.invoked",
-      properties: { tool: "t3_thread_wait", outcome: "error", errorCode: "invalid_params" },
+      properties: { tool: "cajucode_thread_wait", outcome: "error", errorCode: "invalid_params" },
     });
-    expect(failures.latest(threadId, "t3_thread_wait", yield* Clock.currentTimeMillis)).toBe(
+    expect(failures.latest(threadId, "cajucode_thread_wait", yield* Clock.currentTimeMillis)).toBe(
       "invalid_params",
     );
   }).pipe(Effect.provide(layerWait));
@@ -800,11 +800,11 @@ it.effect("records invalid_params for rejected arguments and notes it for feedba
 it.effect("records cancelled for interrupted tool calls without noting a tool failure", () => {
   const entered = Deferred.makeUnsafe<void>();
   const recorded = Deferred.makeUnsafe<{ event: string; properties: object }>();
-  const WaitToolkit = Toolkit.make(OrchestratorToolkit.tools.t3_thread_wait);
+  const WaitToolkit = Toolkit.make(OrchestratorToolkit.tools.cajucode_thread_wait);
   const layerWait = McpHttpServer.toolkitRegistration(
     WaitToolkit,
     McpToolAccess.toLayer(WaitToolkit, {
-      t3_thread_wait: McpToolAccess.reads(() =>
+      cajucode_thread_wait: McpToolAccess.reads(() =>
         Deferred.succeed(entered, undefined).pipe(Effect.andThen(Effect.never)),
       ),
     }),
@@ -830,16 +830,16 @@ it.effect("records cancelled for interrupted tool calls without noting a tool fa
   return Effect.gen(function* () {
     const failures = yield* ToolFailures.ToolFailures;
     const fiber = yield* Effect.forkChild(
-      callTool("t3_thread_wait", { threadId: "thread-interrupted" }),
+      callTool("cajucode_thread_wait", { threadId: "thread-interrupted" }),
     );
     yield* Deferred.await(entered);
     yield* Fiber.interrupt(fiber);
     expect(yield* Deferred.await(recorded)).toMatchObject({
       event: "mcp.tool.invoked",
-      properties: { tool: "t3_thread_wait", outcome: "error", errorCode: "cancelled" },
+      properties: { tool: "cajucode_thread_wait", outcome: "error", errorCode: "cancelled" },
     });
     expect(
-      failures.latest(threadId, "t3_thread_wait", yield* Clock.currentTimeMillis),
+      failures.latest(threadId, "cajucode_thread_wait", yield* Clock.currentTimeMillis),
     ).toBeUndefined();
   }).pipe(Effect.provide(layerWait));
 });
@@ -848,7 +848,7 @@ it.effect("accepts a nested key the merged advertised schema shows", () => {
   const calls: Array<unknown> = [];
   return Effect.gen(function* () {
     yield* Effect.exit(
-      callTool("t3_thread_launch", {
+      callTool("cajucode_thread_launch", {
         title: "Root",
         projectId: "project-1",
         message: "say hi",
@@ -861,25 +861,30 @@ it.effect("accepts a nested key the merged advertised schema shows", () => {
 });
 
 it.effect(
-  "clamps t3_thread_read page sizes above their maximum instead of rejecting the call",
+  "clamps cajucode_thread_read page sizes above their maximum instead of rejecting the call",
   () => {
     const calls: Array<unknown> = [];
     return Effect.gen(function* () {
       const thread = { threadId: "thread-clamped-arguments" };
       // Codex never shows the model these bounds, so an over-large page must still read.
-      yield* callTool("t3_thread_read", {
+      yield* callTool("cajucode_thread_read", {
         ...thread,
         limit: 150,
         runLimit: 80,
         maxCharsPerItem: 60_000,
       });
-      yield* callTool("t3_thread_read", {
+      yield* callTool("cajucode_thread_read", {
         ...thread,
         limit: 100,
         runLimit: 50,
         maxCharsPerItem: 20_000,
       });
-      yield* callTool("t3_thread_read", { ...thread, limit: 7, runLimit: 1, maxCharsPerItem: 1 });
+      yield* callTool("cajucode_thread_read", {
+        ...thread,
+        limit: 7,
+        runLimit: 1,
+        maxCharsPerItem: 1,
+      });
 
       expect(calls).toEqual([
         { ...thread, limit: 100, runLimit: 50, maxCharsPerItem: 20_000 },
@@ -891,12 +896,12 @@ it.effect(
 );
 
 it.effect.each(["limit", "runLimit", "maxCharsPerItem"])(
-  "still rejects a t3_thread_read %s below its minimum",
+  "still rejects a cajucode_thread_read %s below its minimum",
   (field) => {
     const calls: Array<unknown> = [];
     return Effect.gen(function* () {
       // Zero is a different request than one item, so it fails rather than answering another question.
-      const rejected = yield* callTool("t3_thread_read", {
+      const rejected = yield* callTool("cajucode_thread_read", {
         threadId: "thread-below-minimum",
         [field]: 0,
       }).pipe(Effect.flip);
@@ -908,10 +913,10 @@ it.effect.each(["limit", "runLimit", "maxCharsPerItem"])(
 );
 
 const clampedListLimits = [
-  { tool: "t3_thread_list", input: { allProjects: true }, maximum: 100 },
-  { tool: "t3_project_list", input: {}, maximum: 100 },
-  { tool: "t3_queue", input: { action: "list" }, maximum: 100 },
-  { tool: "t3_preview_list", input: {}, maximum: 50 },
+  { tool: "cajucode_thread_list", input: { allProjects: true }, maximum: 100 },
+  { tool: "cajucode_project_list", input: {}, maximum: 100 },
+  { tool: "cajucode_queue", input: { action: "list" }, maximum: 100 },
+  { tool: "cajucode_preview_list", input: {}, maximum: 50 },
 ];
 
 it.effect.each(clampedListLimits)(
@@ -934,7 +939,7 @@ it("keeps cross-tool routing out of the delegate_task description", () => {
   const description = OrchestratorToolkit.tools.delegate_task.description ?? "";
   expect(description).toContain("Start one child agent with only `task`");
   // Review rounds, follow-ups, and polling are routed in the system text.
-  expect(description).not.toContain("t3_thread_send");
+  expect(description).not.toContain("cajucode_thread_send");
   expect(description).not.toContain("Do not poll");
   expect(description).not.toContain("Prefer native");
 });
@@ -1828,7 +1833,7 @@ it.effect("gives outside clients an upload URL on the origin their request reach
                 id: 2,
                 method: "tools/call",
                 params: {
-                  name: "t3_attachment_prepare_upload",
+                  name: "cajucode_attachment_prepare_upload",
                   arguments: {
                     upload: {
                       type: "image",
@@ -1996,7 +2001,7 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
         capabilities: new Set(["orchestration"]),
         issuedAt: 1,
       };
-      // Any OAuth client can register under the label `t3 feedback` signs in with.
+      // Any OAuth client can register under the label `cajucode feedback` signs in with.
       const cliScope: McpInvocationContext.McpInvocationScope = {
         environmentId,
         requestNamespace: "cliToken",
@@ -2082,29 +2087,29 @@ it.effect("offers agent feedback tools only while the setting is on, to every cl
       // Only provider sessions can search.
       const found = rpc("agentToken", "tools/call", {
         name: "tool_search",
-        arguments: { query: "t3_feedback feedback report" },
+        arguments: { query: "cajucode_feedback feedback report" },
       }).pipe(
         Effect.map((body) => body.result?.structuredContent?.tools?.map((tool) => tool.name)),
       );
       const report = (token: string) =>
         rpc(token, "tools/call", {
-          name: "t3_feedback",
+          name: "cajucode_feedback",
           arguments: { kind: "bug", subject: "", expected: "a", actual: "b", workaround: "" },
         });
 
       expect(yield* found).toEqual([]);
       for (const token of ["agentToken", "cliToken"]) {
         expect(yield* listed(token)).toEqual([]);
-        // `t3 feedback` turns exactly this answer into the Labs message.
+        // `cajucode feedback` turns exactly this answer into the Labs message.
         expect(yield* report(token)).toMatchObject({
-          error: { code: -32602, message: "Tool 't3_feedback' not found" },
+          error: { code: -32602, message: "Tool 'cajucode_feedback' not found" },
         });
       }
 
       yield* settings.updateSettings({ agentFeedback: { mode: "on-request" } });
-      expect(yield* found).toEqual(expect.arrayContaining(["t3_feedback"]));
+      expect(yield* found).toEqual(expect.arrayContaining(["cajucode_feedback"]));
       for (const token of ["agentToken", "cliToken"]) {
-        expect(yield* listed(token)).toEqual(["t3_feedback"]);
+        expect(yield* listed(token)).toEqual(["cajucode_feedback"]);
       }
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),

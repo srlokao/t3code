@@ -8,7 +8,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { environmentId, makeState, runPromise, test, WEB } from "./t3.ts";
 
 test(
@@ -20,7 +20,12 @@ test(
     const environment = await runPromise(environmentId(origin));
     const project = await runPromise(
       Effect.gen(function* () {
-        const issued = yield* makeState(T3_HOME).cli(["auth", "session", "issue", "--token-only"]);
+        const issued = yield* makeState(CAJUCODE_HOME).cli([
+          "auth",
+          "session",
+          "issue",
+          "--token-only",
+        ]);
         const { projects } = yield* HttpClient.execute(
           HttpClientRequest.get(`${origin}/api/projects`).pipe(
             HttpClientRequest.bearerToken(issued.stdout.trim()),

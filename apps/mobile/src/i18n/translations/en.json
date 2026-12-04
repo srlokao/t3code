@@ -2604,10 +2604,10 @@
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
   "8d5a964aef20e328": ["CajuCode on ", ["host"], " did not accept this device"],
   "8cbdad2b535a4826": ["CajuCode on ", ["host"], " did not answer"],
-  "bb54c41bcdcd711b": [
+  "30bb90f5b625ccca": [
     "On ",
     ["host"],
-    ", check Settings > Sharing & access or run `t3 connect status`."
+    ", check Settings > Sharing & access or run `cajucode connect status`."
   ],
   "6968fb95ce9673ef": "Connect this device to the internet. CajuCode reconnects on its own.",
   "94c19cea9d41d50e": "Wait a moment. CajuCode retries on its own.",
@@ -2624,7 +2624,13 @@
     ["host"],
     ", open Settings > Sharing & access and approve this device."
   ],
-  "f3e316ff9ac84c8f": ["Or run `t3 auth connect-device approve ", ["code"], "` on ", ["host"], "."],
+  "c71c55e6e0d0a650": [
+    "Or run `cajucode auth connect-device approve ",
+    ["code"],
+    "` on ",
+    ["host"],
+    "."
+  ],
   "34b435ded0082eb7": ["Update CajuCode on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
@@ -6894,10 +6900,10 @@
   "85a52700c61c0ced": "Address",
   "0c883e0c85fa0dc2": "Code",
   "1beaf4a85c14844b": "Pairing code",
-  "063bcb497a48e505": [
+  "de77ac527b75f6f7": [
     "Create a pairing code on ",
     ["environment"],
-    ", in its Settings → Sharing & access or with `t3 auth pairing create`, and enter it here."
+    ", in its Settings → Sharing & access or with `cajucode auth pairing create`, and enter it here."
   ],
   "db241d2806290873": "For machines on your local network or tailnet. The machine keeps its own provider credentials.",
   "7faad0b047fe4aa9": "Scan QR code",
@@ -9725,14 +9731,14 @@
   ],
   "ad3fe30b154b130f": "Threads",
   "e6535d88f90039cc": "Inherit",
-  "daf7725a67ee91fe": "Use the repository's t3.json, or initialize recursively.",
+  "8209c74bc7941496": "Use the repository's cajucode.json, or initialize recursively.",
   "4f2415e4e64f745b": "Recursive",
   "ce56f2b3158d3b23": "Initialize nested submodules too.",
   "6da640c1bb806b85": "Top level only",
   "8049865375899930": "Skip submodules declared inside other submodules.",
   "09df30a74c408235": "Skip",
   "e414418592c89ec9": "Leave submodules empty for a setup script.",
-  "750644884d474a34": "Use the repository's t3.json, or the current checkout.",
+  "cae67f18f41ea62f": "Use the repository's cajucode.json, or the current checkout.",
   "83a00a8b00f571db": "Current checkout",
   "5d846b3658d199c0": "Start new threads in the existing workspace.",
   "8026905e4e0749c4": "Give each new thread a separate checkout.",

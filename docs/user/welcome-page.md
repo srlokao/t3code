@@ -5,7 +5,7 @@ The Welcome page runs on a fresh local installation to help you verify an agent,
 - Reopen it anytime from **Settings → About → Welcome page → Open**.
 - To import more projects later, open **Settings → Projects → Import projects and their threads**. It scans the environment shown there and opens the full project list; pick another environment in Settings to import from it.
 - To pick individual conversations, open a project in **Settings → Projects** and choose **Import conversations** next to its checkout. It lists recent Claude Code, Codex, Pi, and Gemini CLI conversations from that folder that are not imported yet; check the ones you want. Conversations you pick appear in Active. Gemini CLI conversations bring their messages only and continue with the project's default agent (Claude by default), like a [portable handoff](./portable-handoffs.md).
-- Hosted `app.t3.codes` skips this page and prompts you to sign in to T3 Connect and run `t3 connect` on your computer instead.
+- Hosted `app.t3.codes` skips this page and prompts you to sign in to T3 Connect and run `cajucode connect` on your computer instead.
 
 ## Agents
 
@@ -15,7 +15,7 @@ CajuCode lists detected agents first (ready ones on top), followed by **Add more
 - **Claude Code**: **Install** or **Sign in** opens a setup terminal using the vendor's installer (so **Update now** keeps working in Settings).
 - **Codex**: **Set up** offers ChatGPT sign-in or your existing Codex CLI.
 - **Outdated or other agents**: **Update** or selecting the agent opens its page in **Settings → Providers**. **Browse** opens the ACP Registry.
-- **Desktop CLI**: Click **Add to PATH** if the `t3` command isn't yet on your shell `PATH`.
+- **Desktop CLI**: Click **Add to PATH** if the `cajucode` command isn't yet on your shell `PATH`.
 
 Click **Start** once at least one agent is ready, or **Start without an agent** to enter the app immediately (checked projects still import).
 

@@ -265,7 +265,7 @@ describe("DesktopLifecycle", () => {
           "/opt/CajuCode/t3code",
           "--no-sandbox",
           "T3CODE://pair?token=spent",
-          "t3code://new?prompt=hello",
+          "cajucode://new?prompt=hello",
         ]),
       );
 

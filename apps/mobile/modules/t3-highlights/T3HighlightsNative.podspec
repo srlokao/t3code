@@ -20,7 +20,7 @@ Pod::Spec.new do |s|
   s.pod_target_xcconfig = {
     # Under C11, wasm2c makes its stack depth counter thread-local, so every lexer
     # function entry calls _tlv_get_addr (2–9% of lexing time on an iPhone 12).
-    # Callers already serialize the lexer (t3_highlights.h), so a plain global is safe.
+    # Callers already serialize the lexer (cajucode_highlights.h), so a plain global is safe.
     'GCC_C_LANGUAGE_STANDARD' => 'gnu99',
     # Plain malloc memory with explicit bounds checks: no guard-page signal
     # handlers competing with the app's crash reporting.

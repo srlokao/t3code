@@ -43,7 +43,7 @@ const identityEnv = (home) => {
   const { label, machine } = JSON.parse(
     NodeFS.readFileSync(NodePath.join(home, "identity.json"), "utf8"),
   );
-  return { T3CODE_ENVIRONMENT_LABEL: label, T3CODE_ENVIRONMENT_MACHINE_KIND: machine };
+  return { CAJUCODE_ENVIRONMENT_LABEL: label, CAJUCODE_ENVIRONMENT_MACHINE_KIND: machine };
 };
 
 /**
@@ -141,8 +141,8 @@ export async function startEnvironment(
           FAKE_CLAUDE_LOG: NodePath.join(home, "fake-claude.log"),
         }
       : {}),
-    T3CODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
-    T3CODE_PORT_OFFSET: String(webPort - BASE_WEB_PORT),
+    CAJUCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD: "0",
+    CAJUCODE_PORT_OFFSET: String(webPort - BASE_WEB_PORT),
     ...env,
   };
   const runner = (mode, extra) => [
@@ -162,8 +162,8 @@ export async function startEnvironment(
     runner("dev:server", ["--host", host]),
     {
       ...baseEnv,
-      T3CODE_DEV_ALLOWED_ORIGINS: [webOrigin, ...allowedOrigins].join(","),
-      T3CODE_DEV_AUTH_TOKEN: token,
+      CAJUCODE_DEV_ALLOWED_ORIGINS: [webOrigin, ...allowedOrigins].join(","),
+      CAJUCODE_DEV_AUTH_TOKEN: token,
     },
     log,
   );
@@ -302,7 +302,7 @@ export async function openBrowser({ width = 1440, height = 720, args = [] } = {}
 }
 
 /**
- * Writes link rows straight into a stopped server's database, as if `t3 environment link` had
+ * Writes link rows straight into a stopped server's database, as if `cajucode environment link` had
  * made them. The server must have started once (migrations). The map probes each row's URLs
  * live: a row is "reachable" only while something there answers as that environment.
  * Rows: { environmentId, label, urls, access = "full-access", lastError = null }.

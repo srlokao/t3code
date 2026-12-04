@@ -2269,10 +2269,10 @@ describe("PiAdapterV2", () => {
       assert.notInclude(spawn.args, "--offline");
       assert.isUndefined(spawn.env.PI_OFFLINE);
       assert.isTrue(extensions.some((path) => path?.endsWith("pi-t3-mcp-extension.ts")));
-      assert.equal(spawn.env.T3_MCP_URL, "http://127.0.0.1:43123/mcp");
-      assert.equal(spawn.env.T3_MCP_BEARER_TOKEN, "secret-pi-token");
-      assert.equal(spawn.env.T3_PI_RUNTIME_MODE, "full-access");
-      assert.equal(spawn.env.T3CODE_THREAD_ID, THREAD_ID);
+      assert.equal(spawn.env.CAJUCODE_MCP_URL, "http://127.0.0.1:43123/mcp");
+      assert.equal(spawn.env.CAJUCODE_MCP_BEARER_TOKEN, "secret-pi-token");
+      assert.equal(spawn.env.CAJUCODE_PI_RUNTIME_MODE, "full-access");
+      assert.equal(spawn.env.CAJUCODE_THREAD_ID, THREAD_ID);
     }).pipe(Effect.scoped, Effect.provide(layerTest)),
   );
 
@@ -3551,7 +3551,7 @@ describe("PiAdapterV2", () => {
             result: {
               content,
               structuredContent: scriptResult,
-              details: { server: "t3-code", tool: "preview_snapshot" },
+              details: { server: "cajucode", tool: "preview_snapshot" },
             },
             expected: { content, structuredContent: { threadId: "child-thread" } },
           },
@@ -3578,7 +3578,7 @@ describe("PiAdapterV2", () => {
                   { type: "text", text: "second" },
                 ],
               },
-              details: { server: "t3-code", tool: "preview_snapshot" },
+              details: { server: "cajucode", tool: "preview_snapshot" },
             },
             expected: {
               content: [

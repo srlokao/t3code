@@ -2640,10 +2640,10 @@
   "5ec39810fe974f5c": ["T3 Connect no pudo acceder al túnel de ", ["host"]],
   "8d5a964aef20e328": ["CajuCode en ", ["host"], " no aceptó este dispositivo"],
   "8cbdad2b535a4826": ["CajuCode en ", ["host"], " no respondió"],
-  "bb54c41bcdcd711b": [
+  "30bb90f5b625ccca": [
     "En ",
     ["host"],
-    ", revisa Ajustes > Compartir y acceso o ejecuta `t3 connect status`."
+    ", revisa Ajustes > Compartir y acceso o ejecuta `cajucode connect status`."
   ],
   "6968fb95ce9673ef": "Conecta este dispositivo a internet. CajuCode se vuelve a conectar solo.",
   "94c19cea9d41d50e": "Espera un momento. CajuCode lo reintenta solo.",
@@ -2660,8 +2660,8 @@
     ["host"],
     ", abre Ajustes > Compartir y acceso y aprueba este dispositivo."
   ],
-  "f3e316ff9ac84c8f": [
-    "O ejecuta `t3 auth connect-device approve ",
+  "c71c55e6e0d0a650": [
+    "O ejecuta `cajucode auth connect-device approve ",
     ["code"],
     "` en ",
     ["host"],
@@ -7042,10 +7042,10 @@
   "85a52700c61c0ced": "Dirección",
   "0c883e0c85fa0dc2": "Código",
   "1beaf4a85c14844b": "Código de emparejamiento",
-  "063bcb497a48e505": [
+  "de77ac527b75f6f7": [
     "Crea un código de emparejamiento en ",
     ["environment"],
-    ", en sus Ajustes → Compartir y acceso o con `t3 auth pairing create`, e introdúcelo aquí."
+    ", en sus Ajustes → Compartir y acceso o con `cajucode auth pairing create`, e introdúcelo aquí."
   ],
   "db241d2806290873": "Para máquinas de tu red local o tailnet. La máquina conserva sus propias credenciales de proveedores.",
   "7faad0b047fe4aa9": "Escanear código QR",
@@ -9903,14 +9903,14 @@
   ],
   "ad3fe30b154b130f": "Hilos",
   "e6535d88f90039cc": "Heredar",
-  "daf7725a67ee91fe": "Usa el t3.json del repositorio o inicializa de forma recursiva.",
+  "8209c74bc7941496": "Usa el cajucode.json del repositorio o inicializa de forma recursiva.",
   "4f2415e4e64f745b": "Recursivo",
   "ce56f2b3158d3b23": "Inicializa también los submódulos anidados.",
   "6da640c1bb806b85": "Solo el nivel superior",
   "8049865375899930": "Omite los submódulos declarados dentro de otros submódulos.",
   "09df30a74c408235": "Omitir",
   "e414418592c89ec9": "Deja los submódulos vacíos para un script de configuración.",
-  "750644884d474a34": "Usa el t3.json del repositorio o el checkout actual.",
+  "cae67f18f41ea62f": "Usa el cajucode.json del repositorio o el checkout actual.",
   "83a00a8b00f571db": "Checkout actual",
   "5d846b3658d199c0": "Inicia los hilos nuevos en el espacio de trabajo existente.",
   "8026905e4e0749c4": "Da a cada hilo nuevo un checkout propio.",

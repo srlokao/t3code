@@ -36,7 +36,7 @@ export class HandoffImport extends Context.Service<
       };
     }) => Effect.Effect<ThreadImportService.ImportedWorkspace, OrchestratorMcpFailure>;
   }
->()("t3/peer/handoff/HandoffImport") {}
+>()("cajucode/peer/handoff/HandoffImport") {}
 
 const make = Effect.gen(function* () {
   const config = yield* ServerConfig.ServerConfig;
@@ -51,7 +51,7 @@ const make = Effect.gen(function* () {
     if (parseThreadSegmentFromAttachmentId(input.bundle.attachmentId) !== "pending") {
       return yield* new OrchestratorMcpFailure({
         code: "invalid_request",
-        message: "The bundle must be a pending upload from t3_attachment_prepare_upload.",
+        message: "The bundle must be a pending upload from cajucode_attachment_prepare_upload.",
       });
     }
     const bundlePath = resolveAttachmentPathById({

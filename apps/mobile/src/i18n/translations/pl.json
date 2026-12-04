@@ -3223,10 +3223,10 @@
   "5ec39810fe974f5c": ["T3 Connect nie mógł połączyć się z tunelem ", ["host"]],
   "8d5a964aef20e328": ["CajuCode na ", ["host"], " nie zaakceptował tego urządzenia"],
   "8cbdad2b535a4826": ["CajuCode na ", ["host"], " nie odpowiedział"],
-  "bb54c41bcdcd711b": [
+  "30bb90f5b625ccca": [
     "Na ",
     ["host"],
-    " sprawdź Ustawienia > Udostępnianie i dostęp lub uruchom `t3 connect status`."
+    " sprawdź Ustawienia > Udostępnianie i dostęp lub uruchom `cajucode connect status`."
   ],
   "6968fb95ce9673ef": "Połącz to urządzenie z internetem. CajuCode połączy się ponownie sam.",
   "94c19cea9d41d50e": "Odczekaj chwilę. CajuCode ponowi próbę sam.",
@@ -3243,8 +3243,8 @@
     ["host"],
     " otwórz Ustawienia > Udostępnianie i dostęp i zatwierdź to urządzenie."
   ],
-  "f3e316ff9ac84c8f": [
-    "Albo uruchom `t3 auth connect-device approve ",
+  "c71c55e6e0d0a650": [
+    "Albo uruchom `cajucode auth connect-device approve ",
     ["code"],
     "` na ",
     ["host"],
@@ -7894,10 +7894,10 @@
   "85a52700c61c0ced": "Adres",
   "0c883e0c85fa0dc2": "Kod",
   "1beaf4a85c14844b": "Kod parowania",
-  "063bcb497a48e505": [
+  "de77ac527b75f6f7": [
     "Utwórz kod parowania na ",
     ["environment"],
-    ", w jego Ustawieniach → Udostępnianie i dostęp albo poleceniem `t3 auth pairing create`, i wpisz go tutaj."
+    ", w jego Ustawieniach → Udostępnianie i dostęp albo poleceniem `cajucode auth pairing create`, i wpisz go tutaj."
   ],
   "db241d2806290873": "Dla maszyn w Twojej sieci lokalnej lub tailnecie. Maszyna zachowuje własne dane uwierzytelniające dostawcy.",
   "7faad0b047fe4aa9": "Zeskanuj kod QR",
@@ -10867,14 +10867,14 @@
   ],
   "ad3fe30b154b130f": "Wątki",
   "e6535d88f90039cc": "Dziedzicz",
-  "daf7725a67ee91fe": "Użyj t3.json repozytorium albo zainicjuj rekurencyjnie.",
+  "8209c74bc7941496": "Użyj cajucode.json repozytorium albo zainicjuj rekurencyjnie.",
   "4f2415e4e64f745b": "Rekurencyjnie",
   "ce56f2b3158d3b23": "Zainicjuj też zagnieżdżone podmoduły.",
   "6da640c1bb806b85": "Tylko najwyższy poziom",
   "8049865375899930": "Pomiń podmoduły zadeklarowane wewnątrz innych podmodułów.",
   "09df30a74c408235": "Pomiń",
   "e414418592c89ec9": "Zostaw podmoduły puste dla skryptu konfiguracji.",
-  "750644884d474a34": "Użyj t3.json repozytorium albo bieżącego checkoutu.",
+  "cae67f18f41ea62f": "Użyj cajucode.json repozytorium albo bieżącego checkoutu.",
   "83a00a8b00f571db": "Bieżący checkout",
   "5d846b3658d199c0": "Rozpoczynaj nowe wątki w istniejącym obszarze roboczym.",
   "8026905e4e0749c4": "Daj każdemu nowemu wątkowi osobny checkout.",

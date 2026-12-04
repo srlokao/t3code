@@ -43,38 +43,38 @@
   "13c7261bd86a9fc9": "CajuCode använder Windows-backend för den här starten och försöker med WSL igen nästa gång appen startar.",
   "1d2cdba7f33a334f": "WSL-backend kunde inte starta",
   "b2af6fb83790265f": "Faller tillbaka på Windows-backend så att CajuCode kan öppnas. Aktivera WSL-backend igen i Inställningar > Delning och åtkomst när WSL-distributionen är åtgärdad.",
-  "6e67f04a5f257754": "En annan CajuCode-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `t3 update`. Om den äldre startaren inte kan uppdatera kör du `t3 service uninstall` och installerar eventuellt om med `t3 service install` från ett aktuellt CLI. Använd `npx t3@latest` om `t3` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens CajuCode-hemkatalog till varje kommando. Öppna sedan CajuCode igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs.",
-  "21693a0c9837f1a5": [
+  "76292cd7f7937326": "En annan CajuCode-server, till exempel bakgrundstjänsten, använder den här datakatalogen, eller så är en äldre bakgrundstjänst konfigurerad för den. Stoppa den servern eller prova `cajucode update`. Om den äldre startaren inte kan uppdatera kör du `cajucode service uninstall` och installerar eventuellt om med `cajucode service install` från ett aktuellt CLI. Använd `npx t3@latest` om `cajucode` saknas eller är inaktuellt, och skicka med `--base-dir` med tjänstens CajuCode-hemkatalog till varje kommando. Öppna sedan CajuCode igen. Du kan också ange en separat CAJUCODE_HOME och parkoppla med servern som körs.",
+  "8f2e1262432f1687": [
     "CajuCodes bakgrundstjänst använder den här CajuCode-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här CajuCode-hemkatalogen, och öppna CajuCode igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den med `cajucode service uninstall`, med `--base-dir` satt till den här CajuCode-hemkatalogen, och öppna CajuCode igen. Du kan också ange en separat CAJUCODE_HOME och parkoppla med servern som körs."
   ],
-  "f36607cd573db264": [
+  "53ab2636cdc2c7d0": [
     "CajuCodes bakgrundstjänst använder den här CajuCode-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stoppa den med `t3 service uninstall`, med `--base-dir` satt till den här CajuCode-hemkatalogen, och öppna CajuCode igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Stoppa den med `cajucode service uninstall`, med `--base-dir` satt till den här CajuCode-hemkatalogen, och öppna CajuCode igen. Du kan också ange en separat CAJUCODE_HOME och parkoppla med servern som körs."
   ],
-  "cf3af59f2a51f820": [
-    "En annan CajuCode-server (till exempel `t3 serve` eller en som startats över SSH) använder den här CajuCode-hemkatalogen (PID ",
+  "b50b8e9cba4aa118": [
+    "En annan CajuCode-server (till exempel `cajucode serve` eller en som startats över SSH) använder den här CajuCode-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Om en CajuCode-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna CajuCode igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en CajuCode-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna CajuCode igen. Du kan också ange en separat CAJUCODE_HOME och parkoppla med servern som körs."
   ],
-  "9edfb6f87c0d893f": [
-    "En annan CajuCode-server (till exempel `t3 serve` eller en som startats över SSH) använder den här CajuCode-hemkatalogen (PID ",
+  "c2d41f3113a6e719": [
+    "En annan CajuCode-server (till exempel `cajucode serve` eller en som startats över SSH) använder den här CajuCode-hemkatalogen (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Om en CajuCode-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna CajuCode igen. Du kan också ange en separat T3CODE_HOME och parkoppla med servern som körs."
+    "). Om en CajuCode-app på en annan dator startade den över SSH startar den appen om den: ta bort eller koppla från SSH-miljön där, eller avsluta appen. Stoppa sedan servern och öppna CajuCode igen. Du kan också ange en separat CAJUCODE_HOME och parkoppla med servern som körs."
   ],
   "90ccaf218f2b1927": "Konfigurera skärminspelning",
   "bec9cd92b8557fb9": "Konfigurera hjälpmedel",

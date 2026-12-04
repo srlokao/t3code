@@ -14,7 +14,7 @@ import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
-const SCRATCH_ROOT = "/home/user/.t3/scratch";
+const SCRATCH_ROOT = "/home/user/.cajucode/scratch";
 
 const state = vi.hoisted(() => ({
   workspaceRoot: "",
@@ -26,7 +26,7 @@ const state = vi.hoisted(() => ({
   refsAtom: null as unknown,
 }));
 
-// The read of t3.json is a cache: a re-read is the only way to see what is on disk now.
+// The read of cajucode.json is a cache: a re-read is the only way to see what is on disk now.
 const t3File = vi.hoisted(() => ({
   disk: "",
   cached: "",
@@ -51,7 +51,7 @@ vi.mock(import("~/components/files/projectFilesQueryState"), async (importOrigin
         for (const listener of t3File.listeners) listener();
       };
       const data =
-        relativePath === "t3.json" && contents !== ""
+        relativePath === "cajucode.json" && contents !== ""
           ? { relativePath, contents, byteLength: contents.length, truncated: false }
           : null;
       return {
@@ -121,7 +121,7 @@ vi.mock(import("~/state/session"), async (importOriginal) => {
         policy: "remote-reachable",
         bootstrapMethods: ["one-time-token"],
         sessionMethods: ["bearer-access-token"],
-        sessionCookieName: "t3_session",
+        sessionCookieName: "cajucode_session",
       },
     } as const satisfies AuthSessionState),
   );
@@ -398,7 +398,7 @@ it("offers no Initialize Git before the server config says where No project live
     .not.toBeInTheDocument();
 });
 
-it("lists the t3.json actions on disk when the actions menu opens again after the file changed", async () => {
+it("lists the cajucode.json actions on disk when the actions menu opens again after the file changed", async () => {
   using fixture = setup({ workspaceRoot: "/work/plain", folder: "/work/plain" });
   const t3Json = (name: string) =>
     JSON.stringify({ scripts: [{ name, command: `npm run dev -- --port ${name.slice(-4)}` }] });
@@ -412,7 +412,7 @@ it("lists the t3.json actions on disk when the actions menu opens again after th
   await chooser.click();
   await expect.element(page.getByRole("menu")).not.toBeInTheDocument();
 
-  // A setup hook rewrites this checkout's t3.json outside CajuCode.
+  // A setup hook rewrites this checkout's cajucode.json outside CajuCode.
   t3File.disk = t3Json("Dev 4200");
 
   await chooser.click();
@@ -420,7 +420,7 @@ it("lists the t3.json actions on disk when the actions menu opens again after th
 });
 
 it("updates the draft base branch instead of checking out a previous worktree when forceNewWorktree is set", async () => {
-  const worktreePath = "/work/repo/.t3/worktrees/prev";
+  const worktreePath = "/work/repo/.cajucode/worktrees/prev";
   const draftId = DraftId.make("multi-model-draft");
   using fixture = setup({
     workspaceRoot: "/work/repo",

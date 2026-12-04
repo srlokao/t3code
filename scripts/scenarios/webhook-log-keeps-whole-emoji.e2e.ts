@@ -3,7 +3,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
 
 const PROMPT_LOG_LIMIT = 64 * 1024;
@@ -11,7 +11,12 @@ const FRAME_OPEN = "<webhook-data-000000000000>".length;
 
 const deliverStraddlingEmoji = Effect.fn("scenario.deliverStraddlingEmoji")(
   function* (origin: string) {
-    const issued = yield* makeState(T3_HOME).cli(["auth", "session", "issue", "--token-only"]);
+    const issued = yield* makeState(CAJUCODE_HOME).cli([
+      "auth",
+      "session",
+      "issue",
+      "--token-only",
+    ]);
     const { projects } = yield* HttpClient.execute(
       HttpClientRequest.get(`${origin}/api/projects`).pipe(
         HttpClientRequest.bearerToken(issued.stdout.trim()),
@@ -20,7 +25,7 @@ const deliverStraddlingEmoji = Effect.fn("scenario.deliverStraddlingEmoji")(
       Effect.flatMap(HttpClientResponse.filterStatusOk),
       Effect.flatMap(HttpClientResponse.schemaBodyJson(ProjectSnapshot)),
     );
-    const client = yield* rpcClient(T3_HOME, origin);
+    const client = yield* rpcClient(CAJUCODE_HOME, origin);
     const { task } = yield* client["scheduledTasks.upsert"]({
       title: "Webhook log",
       prompt: "{{body.text}}",

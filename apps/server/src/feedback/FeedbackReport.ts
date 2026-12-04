@@ -13,7 +13,7 @@ export const FEEDBACK_TRACE_TURNS = 5;
 const reportFields = {
   kind: AgentFeedbackKind,
   subject: Schema.String.annotate({
-    description: "CajuCode tool name, `t3` command, or `general`.",
+    description: "CajuCode tool name, `cajucode` command, or `general`.",
   }),
   expected: FeedbackText,
   actual: FeedbackText,
@@ -50,7 +50,7 @@ export const FeedbackReport = Schema.Struct({
   trace: Schema.NullOr(FeedbackTrace),
 });
 
-/** What `t3_feedback` answers: the report, with only the size of what its trace attached. */
+/** What `cajucode_feedback` answers: the report, with only the size of what its trace attached. */
 export const FeedbackSubmitResult = Schema.Struct({
   ...reportFields,
   ...storedFields,
@@ -60,7 +60,7 @@ export const FeedbackSubmitResult = Schema.Struct({
 export const FEEDBACK_AWAITING_APPROVAL_NOTE =
   "The user sees this report in a card and chooses there whether to send it and whether to include the conversation. Nothing is sent until they do, and you will not learn their choice. Do not wait for it or send it another way. Call again only if the user asks to change it; that shows a new card.";
 
-/** What `t3_feedback` answers for a requested report: shown to the user, not yet sent. */
+/** What `cajucode_feedback` answers for a requested report: shown to the user, not yet sent. */
 export const FeedbackAwaitingApproval = Schema.Struct({
   status: Schema.Literal("awaiting_approval"),
   note: Schema.String,
@@ -83,7 +83,7 @@ export type FeedbackSource = "mcp" | "cli";
 
 // Requested reports count when their card is shown, unprompted ones when stored.
 export const MAX_REPORTS_PER_TURN = 3;
-// Reports from no turn, such as `t3 feedback`, have no turn to count in.
+// Reports from no turn, such as `cajucode feedback`, have no turn to count in.
 export const MAX_REPORTS_OUTSIDE_TURNS_PER_HOUR = 10;
 
 // One machine sends a problem (a subject and the failed call it follows) once in this long, so a
@@ -126,117 +126,117 @@ export class FeedbackStorageError extends Schema.TaggedError<FeedbackStorageErro
   }
 }
 
-/** The MCP client label `t3 feedback` signs in with, so its reports count as `cli`. */
-export const FEEDBACK_CLI_CLIENT_LABEL = "t3 feedback cli";
+/** The MCP client label `cajucode feedback` signs in with, so its reports count as `cli`. */
+export const FEEDBACK_CLI_CLIENT_LABEL = "cajucode feedback cli";
 
-/** Listed `t3` command paths a report may name. A CLI test keeps this in step with binCli. */
-export const T3_CLI_COMMANDS: ReadonlyArray<string> = [
+/** Listed `cajucode` command paths a report may name. A CLI test keeps this in step with binCli. */
+export const CAJUCODE_CLI_COMMANDS: ReadonlyArray<string> = [
   "t3",
-  "t3 help",
-  "t3 serve",
-  "t3 app",
-  "t3 pair",
-  "t3 auth",
-  "t3 auth connect-device",
-  "t3 auth connect-device approve",
-  "t3 auth connect-device list",
-  "t3 auth connect-device revoke",
-  "t3 auth pairing",
-  "t3 auth pairing create",
-  "t3 auth pairing list",
-  "t3 auth pairing revoke",
-  "t3 auth session",
-  "t3 auth session issue",
-  "t3 auth session list",
-  "t3 auth session revoke",
-  "t3 environment",
-  "t3 environment link",
-  "t3 environment list",
-  "t3 environment unlink",
-  "t3 browser",
-  "t3 browser setup",
-  "t3 project",
-  "t3 project add",
-  "t3 project remove",
-  "t3 project rename",
-  "t3 thread",
-  "t3 thread list",
-  "t3 thread start",
-  "t3 thread send",
-  "t3 thread show",
-  "t3 feedback",
-  "t3 feedback list",
-  "t3 workflow",
-  "t3 workflow start",
-  "t3 workflow list",
-  "t3 workflow show",
-  "t3 workflow resume",
-  "t3 workflow cancel",
-  "t3 workflow signal",
-  "t3 workflow withdraw",
-  "t3 workflow questions",
-  "t3 workflow hooks",
-  "t3 workflow store",
-  "t3 workflow store list",
-  "t3 workflow store set",
-  "t3 workflow store delete",
-  "t3 up",
-  "t3 status",
-  "t3 service",
-  "t3 service install",
-  "t3 service restart",
-  "t3 service uninstall",
-  "t3 service status",
-  "t3 service protect",
-  "t3 update",
-  "t3 install",
-  "t3 uninstall",
-  "t3 theme",
-  "t3 theme set",
-  "t3 theme clear",
-  "t3 theme show",
-  "t3 trace",
-  "t3 trace summary",
-  "t3 doctor",
-  "t3 policy",
-  "t3 policy show",
-  "t3 policy check",
-  "t3 policy templates",
-  "t3 policy settings",
-  "t3 triage",
-  "t3 connect",
-  "t3 connect link",
-  "t3 connect login",
-  "t3 connect logout",
-  "t3 connect publish",
-  "t3 connect status",
-  "t3 connect unlink",
+  "cajucode help",
+  "cajucode serve",
+  "cajucode app",
+  "cajucode pair",
+  "cajucode auth",
+  "cajucode auth connect-device",
+  "cajucode auth connect-device approve",
+  "cajucode auth connect-device list",
+  "cajucode auth connect-device revoke",
+  "cajucode auth pairing",
+  "cajucode auth pairing create",
+  "cajucode auth pairing list",
+  "cajucode auth pairing revoke",
+  "cajucode auth session",
+  "cajucode auth session issue",
+  "cajucode auth session list",
+  "cajucode auth session revoke",
+  "cajucode environment",
+  "cajucode environment link",
+  "cajucode environment list",
+  "cajucode environment unlink",
+  "cajucode browser",
+  "cajucode browser setup",
+  "cajucode project",
+  "cajucode project add",
+  "cajucode project remove",
+  "cajucode project rename",
+  "cajucode thread",
+  "cajucode thread list",
+  "cajucode thread start",
+  "cajucode thread send",
+  "cajucode thread show",
+  "cajucode feedback",
+  "cajucode feedback list",
+  "cajucode workflow",
+  "cajucode workflow start",
+  "cajucode workflow list",
+  "cajucode workflow show",
+  "cajucode workflow resume",
+  "cajucode workflow cancel",
+  "cajucode workflow signal",
+  "cajucode workflow withdraw",
+  "cajucode workflow questions",
+  "cajucode workflow hooks",
+  "cajucode workflow store",
+  "cajucode workflow store list",
+  "cajucode workflow store set",
+  "cajucode workflow store delete",
+  "cajucode up",
+  "cajucode status",
+  "cajucode service",
+  "cajucode service install",
+  "cajucode service restart",
+  "cajucode service uninstall",
+  "cajucode service status",
+  "cajucode service protect",
+  "cajucode update",
+  "cajucode install",
+  "cajucode uninstall",
+  "cajucode theme",
+  "cajucode theme set",
+  "cajucode theme clear",
+  "cajucode theme show",
+  "cajucode trace",
+  "cajucode trace summary",
+  "cajucode doctor",
+  "cajucode policy",
+  "cajucode policy show",
+  "cajucode policy check",
+  "cajucode policy templates",
+  "cajucode policy settings",
+  "cajucode triage",
+  "cajucode connect",
+  "cajucode connect link",
+  "cajucode connect login",
+  "cajucode connect logout",
+  "cajucode connect publish",
+  "cajucode connect status",
+  "cajucode connect unlink",
 ];
 
 export type FeedbackInput = typeof FeedbackInput.Type;
 export type FeedbackReport = typeof FeedbackReport.Type;
 
 export const FEEDBACK_SUBJECT_MESSAGE =
-  "Set subject to the exact CajuCode tool name, the t3 command, or `general`.";
+  "Set subject to the exact CajuCode tool name, the cajucode command, or `general`.";
 
 // The shared resolver knows the presented tools; the prefix covers the rest, such as these.
-// Codex also registers `t3-code-direct` for CajuCode tools it keeps out of Code Mode.
-const T3_PREFIX = /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|t3[-_]?code(?:[-_]direct)?[.:/])/iu;
+// Codex also registers `cajucode-direct` for CajuCode tools it keeps out of Code Mode.
+const CAJUCODE_PREFIX = /^(?:mcp__t3[-_]?code(?:[-_]direct)?__|t3[-_]?code(?:[-_]direct)?[.:/])/iu;
 
 /** The bare name of a registered CajuCode tool however a provider prefixed it, else undefined. */
 export const resolveT3ToolName = (name: string, toolNames: ReadonlyArray<string>) => {
-  const tool = resolveT3McpToolId(name) ?? name.replace(T3_PREFIX, "");
+  const tool = resolveT3McpToolId(name) ?? name.replace(CAJUCODE_PREFIX, "");
   if (toolNames.includes(tool)) return tool;
-  // OpenCode 2 prefixes tools with `t3-code-<thread>_`, underscores and all: the longest name wins.
-  if (!/^t3-code-/iu.test(name)) return undefined;
+  // OpenCode 2 prefixes tools with `cajucode-<thread>_`, underscores and all: the longest name wins.
+  if (!/^cajucode-/iu.test(name)) return undefined;
   return toolNames
     .filter((candidate) => name.endsWith(`_${candidate}`))
     .toSorted((a, b) => b.length - a.length)[0];
 };
 
-/** The stored subject, or undefined when the value names no CajuCode tool, `t3` command, or `general`. */
+/** The stored subject, or undefined when the value names no CajuCode tool, `cajucode` command, or `general`. */
 export const resolveFeedbackSubject = (value: string, toolNames: ReadonlyArray<string>) => {
   const subject = value.trim();
-  if (subject === "general" || T3_CLI_COMMANDS.includes(subject)) return subject;
+  if (subject === "general" || CAJUCODE_CLI_COMMANDS.includes(subject)) return subject;
   return resolveT3ToolName(subject, toolNames);
 };

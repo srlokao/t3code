@@ -101,12 +101,12 @@ const turnItems = [
       item(turn, { type: "assistant_message", text: "z".repeat(2_000) }),
     ),
   ),
-  item(6, { type: "dynamic_tool", toolName: "t3-code.t3_thread_read", status: "running" }),
+  item(6, { type: "dynamic_tool", toolName: "cajucode.cajucode_thread_read", status: "running" }),
   item(5, { type: "dynamic_tool", toolName: "mcp__t3-code__t3_feedback", status: "running" }),
   item(6, { type: "dynamic_tool", toolName: "mcp__t3-code__t3_feedback", status: "failed" }),
   // The call making the card in the active run, as Claude names it and as OpenCode 2 does.
   item(6, { type: "dynamic_tool", toolName: "mcp__t3-code__t3_feedback", status: "running" }),
-  item(6, { type: "dynamic_tool", toolName: "t3-code-thread_1_t3_feedback", status: "running" }),
+  item(6, { type: "dynamic_tool", toolName: "cajucode-thread_1_t3_feedback", status: "running" }),
 ];
 
 it("says so when the report asks for more turns than a trace can hold", () => {
@@ -273,7 +273,7 @@ const harness = Effect.gen(function* () {
       });
     }),
   );
-  const layer = Feedback.layer(() => ["t3_thread_read", "t3_feedback"]).pipe(
+  const layer = Feedback.layer(() => ["cajucode_thread_read", "cajucode_feedback"]).pipe(
     Layer.provideMerge(Store.layer),
     Layer.provideMerge(
       Layer.mergeAll(
@@ -386,7 +386,7 @@ const approved = (
 
 const input = {
   kind: "bug" as const,
-  subject: "t3_thread_read",
+  subject: "cajucode_thread_read",
   expected: "Items for a completed thread.",
   actual: "No items.",
   workaround: "",
@@ -438,7 +438,7 @@ it.effect("scrubs the caller's private values and sends only the event contract"
       );
       expect(local).toMatchObject({
         kind: "other",
-        subject: "t3_thread_read",
+        subject: "cajucode_thread_read",
         expected: "Reading [redacted] on [redacted] as [redacted]",
         actual: "[redacted] in [redacted] with [redacted]",
         workaround: "x".repeat(300),
@@ -454,14 +454,17 @@ it.effect("scrubs the caller's private values and sends only the event contract"
       expect(closed.conversationTrace).toBeUndefined();
 
       yield* Ref.set(telemetry, true);
-      const sent = yield* feedback.submit({ ...input, subject: "t3 thread show" }, fromThread);
+      const sent = yield* feedback.submit(
+        { ...input, subject: "cajucode thread show" },
+        fromThread,
+      );
       expect("sent" in sent && sent.sent).toBe(true);
       expect(yield* Ref.get(events)).toEqual([
         [
           "agent.feedback",
           {
             kind: "bug",
-            subject: "t3 thread show",
+            subject: "cajucode thread show",
             userRequested: false,
             trace: null,
             source: "mcp",
@@ -484,7 +487,7 @@ it.effect("scrubs the caller's private values and sends only the event contract"
       yield* feedback.submit({ ...input, subject: "mcp__t3_code__t3_thread_read" }, fromThread);
       // Codex's second server, for CajuCode tools kept out of Code Mode, in both of its forms.
       for (const subject of [
-        "t3-code-direct.t3_thread_read",
+        "cajucode-direct.cajucode_thread_read",
         "mcp__t3-code-direct__t3_thread_read",
       ])
         yield* feedback.submit({ ...input, subject }, { source: "cli" });
@@ -497,12 +500,12 @@ it.effect("scrubs the caller's private values and sends only the event contract"
         })),
       ).toEqual([
         // The same problem again within a day stays on this machine.
-        { subject: "t3_thread_read", userRequested: false, sent: false, threadId: null },
-        { subject: "t3_thread_read", userRequested: false, sent: false, threadId: null },
-        { subject: "t3_thread_read", userRequested: false, sent: true, threadId },
+        { subject: "cajucode_thread_read", userRequested: false, sent: false, threadId: null },
+        { subject: "cajucode_thread_read", userRequested: false, sent: false, threadId: null },
+        { subject: "cajucode_thread_read", userRequested: false, sent: true, threadId },
         { subject: "general", userRequested: false, sent: true, threadId: null },
-        { subject: "t3 thread show", userRequested: false, sent: true, threadId },
-        { subject: "t3_thread_read", userRequested: true, sent: false, threadId },
+        { subject: "cajucode thread show", userRequested: false, sent: true, threadId },
+        { subject: "cajucode_thread_read", userRequested: true, sent: false, threadId },
       ]);
     }).pipe(Effect.provide(layer));
   }),
@@ -523,7 +526,7 @@ it.effect("names the failed call a report follows, and sends each problem once a
         .submit(input, fromThread)
         .pipe(Effect.map((stored) => "sent" in stored && stored.sent));
 
-      failures.note(threadId, "t3_thread_read", "thread_not_found", 0);
+      failures.note(threadId, "cajucode_thread_read", "thread_not_found", 0);
       expect(yield* report).toBe(true);
       // The agent's kind does not make a new problem, and neither does a new turn.
       expect(yield* feedback.submit({ ...input, kind: "confusing" }, fromThread)).toMatchObject({
@@ -534,7 +537,7 @@ it.effect("names the failed call a report follows, and sends each problem once a
       expect(yield* sentCodes).toEqual(["thread_not_found"]);
 
       // Another failure of the same tool is another problem.
-      failures.note(threadId, "t3_thread_read", "invalid_request", 0);
+      failures.note(threadId, "cajucode_thread_read", "invalid_request", 0);
       expect(yield* report).toBe(true);
       // A failure too long ago is not what the report is about, and no failure is a problem too.
       yield* TestClock.adjust(ToolFailures.TOOL_FAILURE_REPORT_WINDOW_MS + 1);
@@ -569,7 +572,7 @@ it.effect(
         for (const subject of ["", "acme payments roadmap", "mcp__other__t3_thread_read"]) {
           const error = yield* Effect.flip(feedback.submit({ ...input, subject }, fromThread));
           expect(error.message).toBe(
-            "Set subject to the exact CajuCode tool name, the t3 command, or `general`.",
+            "Set subject to the exact CajuCode tool name, the cajucode command, or `general`.",
           );
         }
         const refused = (report: Partial<typeof input>, caller: Feedback.FeedbackCaller) =>
@@ -605,7 +608,7 @@ it.effect(
         expect((yield* Effect.flip(feedback.submit(input, fromThread))).message).toBe(
           "This turn already sent 3 agent feedback reports; nothing was sent.",
         );
-        // Outside a turn, such as `t3 feedback`, 10 an hour.
+        // Outside a turn, such as `cajucode feedback`, 10 an hour.
         const fromCli = { source: "cli" as const };
         yield* Effect.replicateEffect(feedback.submit(input, fromCli), 10, { discard: true });
         expect((yield* Effect.flip(feedback.submit(input, fromCli))).message).toBe(
@@ -638,16 +641,22 @@ it.effect("a card holds the outline and the conversation, and sends the one the 
         1, 2, 3, 4, 5,
       ]);
       expect(outline.entries.filter((entry) => entry.turn === 5 && entry.type === "tool")).toEqual([
-        { turn: 5, type: "tool", tool: "t3_thread_read", outcome: "error", durationMs: 1_500 },
+        {
+          turn: 5,
+          type: "tool",
+          tool: "cajucode_thread_read",
+          outcome: "error",
+          durationMs: 1_500,
+        },
         { turn: 5, type: "tool", tool: "mcp", outcome: "ok" },
         { turn: 5, type: "tool", tool: "Read", outcome: "ok" },
         { turn: 5, type: "tool", tool: "shell", outcome: "error" },
-        { turn: 5, type: "tool", tool: "t3_thread_read", outcome: "unfinished" },
-        { turn: 5, type: "tool", tool: "t3_feedback", outcome: "error" },
+        { turn: 5, type: "tool", tool: "cajucode_thread_read", outcome: "unfinished" },
+        { turn: 5, type: "tool", tool: "cajucode_feedback", outcome: "error" },
       ]);
-      expect(outline.entries.filter((entry) => entry.tool === "t3_feedback")).toEqual([
-        { turn: 4, type: "tool", tool: "t3_feedback", outcome: "unfinished" },
-        { turn: 5, type: "tool", tool: "t3_feedback", outcome: "error" },
+      expect(outline.entries.filter((entry) => entry.tool === "cajucode_feedback")).toEqual([
+        { turn: 4, type: "tool", tool: "cajucode_feedback", outcome: "unfinished" },
+        { turn: 5, type: "tool", tool: "cajucode_feedback", outcome: "error" },
       ]);
 
       // The conversation is the same outline with the scrubbed text of its turns, newest kept

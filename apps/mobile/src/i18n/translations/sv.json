@@ -2641,10 +2641,10 @@
   "5ec39810fe974f5c": ["T3 Connect kunde inte nå tunneln för ", ["host"]],
   "8d5a964aef20e328": ["CajuCode på ", ["host"], " godtog inte den här enheten"],
   "8cbdad2b535a4826": ["CajuCode på ", ["host"], " svarade inte"],
-  "bb54c41bcdcd711b": [
+  "30bb90f5b625ccca": [
     "Öppna Inställningar > Delning och åtkomst på ",
     ["host"],
-    " eller kör `t3 connect status`."
+    " eller kör `cajucode connect status`."
   ],
   "6968fb95ce9673ef": "Anslut den här enheten till internet. CajuCode återansluter av sig själv.",
   "94c19cea9d41d50e": "Vänta en stund. CajuCode försöker igen av sig själv.",
@@ -2661,8 +2661,8 @@
     ["host"],
     " och godkänn den här enheten."
   ],
-  "f3e316ff9ac84c8f": [
-    "Eller kör `t3 auth connect-device approve ",
+  "c71c55e6e0d0a650": [
+    "Eller kör `cajucode auth connect-device approve ",
     ["code"],
     "` på ",
     ["host"],
@@ -6985,10 +6985,10 @@
   "85a52700c61c0ced": "Adress",
   "0c883e0c85fa0dc2": "Kod",
   "1beaf4a85c14844b": "Parkopplingskod",
-  "063bcb497a48e505": [
+  "de77ac527b75f6f7": [
     "Skapa en parkopplingskod på ",
     ["environment"],
-    ", i dess Inställningar → Delning och åtkomst eller med `t3 auth pairing create`, och ange den här."
+    ", i dess Inställningar → Delning och åtkomst eller med `cajucode auth pairing create`, och ange den här."
   ],
   "db241d2806290873": "För datorer i ditt lokala nätverk eller tailnet. Datorn behåller sina egna leverantörsuppgifter.",
   "7faad0b047fe4aa9": "Skanna QR-kod",
@@ -9817,14 +9817,14 @@
   ],
   "ad3fe30b154b130f": "Trådar",
   "e6535d88f90039cc": "Ärv",
-  "daf7725a67ee91fe": "Använd repots t3.json, eller initiera rekursivt.",
+  "8209c74bc7941496": "Använd repots cajucode.json, eller initiera rekursivt.",
   "4f2415e4e64f745b": "Rekursivt",
   "ce56f2b3158d3b23": "Initiera även nästlade submoduler.",
   "6da640c1bb806b85": "Bara översta nivån",
   "8049865375899930": "Hoppa över submoduler som deklareras i andra submoduler.",
   "09df30a74c408235": "Hoppa över",
   "e414418592c89ec9": "Lämna submoduler tomma för ett konfigurationsskript.",
-  "750644884d474a34": "Använd repots t3.json, eller den aktuella utcheckningen.",
+  "cae67f18f41ea62f": "Använd repots cajucode.json, eller den aktuella utcheckningen.",
   "83a00a8b00f571db": "Aktuell utcheckning",
   "5d846b3658d199c0": "Starta nya trådar i den befintliga arbetsytan.",
   "8026905e4e0749c4": "Ge varje ny tråd en egen utcheckning.",

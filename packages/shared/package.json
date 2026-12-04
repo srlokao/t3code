@@ -706,6 +706,10 @@
     "./assistantInsights": {
       "types": "./src/assistantInsights.ts",
       "import": "./src/assistantInsights.ts"
+    },
+    "./legacyHome": {
+      "types": "./src/legacyHome.ts",
+      "import": "./src/legacyHome.ts"
     }
   },
   "scripts": {

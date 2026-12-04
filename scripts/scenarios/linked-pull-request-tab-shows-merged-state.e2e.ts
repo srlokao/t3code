@@ -9,7 +9,7 @@ import {
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { rpcClient, runPromise, test, WEB } from "./t3.ts";
 
 test(
@@ -41,7 +41,7 @@ test(
     const mergedAt = "2026-01-02T00:00:00.000Z";
     await runPromise(
       Effect.gen(function* () {
-        const client = yield* rpcClient(T3_HOME, app.baseUrl ?? "");
+        const client = yield* rpcClient(CAJUCODE_HOME, app.baseUrl ?? "");
         yield* client["orchestration.dispatchCommand"]({
           type: "thread.pull-request.link",
           commandId: CommandId.make(`${thread.threadId}-link`),

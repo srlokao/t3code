@@ -8,7 +8,7 @@ import {
   readHtmlRenderLinkRequest,
   htmlRenderTheme,
 } from "./htmlRender.ts";
-import { T3_CODE_DARK_THEME_COLORS } from "./themePalettes.ts";
+import { CAJUCODE_CODE_DARK_THEME_COLORS } from "./themePalettes.ts";
 import { htmlRenderFromToolItem } from "./toolOutput.ts";
 
 const reference = { attachmentId: "thread-abc-123.html", title: "Chart", height: 420 };
@@ -238,14 +238,14 @@ describe("htmlRenderFromToolItem", () => {
   it("reads the reference from each provider's result envelope", () => {
     for (const [toolName, output] of [
       ["mcp__t3-code__html_render", [{ type: "text", text: JSON.stringify(result) }]],
-      ["t3-code.html_render", { structuredContent: result, content: [] }],
-      ["t3-code-thread_1_html_render", JSON.stringify(result)],
+      ["cajucode.html_render", { structuredContent: result, content: [] }],
+      ["cajucode-thread_1_html_render", JSON.stringify(result)],
       ["html_render", result],
       // OpenCode 2 Code Mode reports a script's nested html_render call as one `execute` item.
       ["execute", JSON.stringify(result)],
       // Antigravity runs the `acp-mcp-call` terminal fallback and wraps its stdout.
       [
-        "t3-code.html_render",
+        "cajucode.html_render",
         {
           output: `Created At: 2026-11-19T02:54:02Z\nCompleted At: 2026-11-19T02:54:02Z\nCommand exited with code 0.\n\nCommand output:\n${JSON.stringify({ content: [], structuredContent: result, isError: false })}\r\n`,
           exit_code: 0,
@@ -272,7 +272,7 @@ function contrastRatio(a: string, b: string): number {
 describe("htmlRenderTheme", () => {
   it("keeps accent-based graphic colors visible on the canvas when the theme accent is dark", () => {
     const { variables } = htmlRenderTheme(
-      { ...T3_CODE_DARK_THEME_COLORS, canvas: "#161515", accent: "#21180e" },
+      { ...CAJUCODE_CODE_DARK_THEME_COLORS, canvas: "#161515", accent: "#21180e" },
       "dark",
     );
     for (const name of ["--chart-1", "--accent"]) {

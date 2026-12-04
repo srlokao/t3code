@@ -190,7 +190,7 @@ describe("resolveEnvironmentProjectMatch", () => {
       workspaceRoot: "C:\\Users\\me\\t3code",
     });
     const mac = makeProject("mac", "mac", {
-      title: "t3 (mac)",
+      title: "cajucode (mac)",
       workspaceRoot: "/Users/me/t3code/",
     });
     const other = makeProject("other", "server");

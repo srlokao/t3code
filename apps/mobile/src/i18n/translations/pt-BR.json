@@ -2634,10 +2634,10 @@
   "5ec39810fe974f5c": ["O T3 Connect não conseguiu acessar o túnel de ", ["host"]],
   "8d5a964aef20e328": ["O CajuCode em ", ["host"], " não aceitou este dispositivo"],
   "8cbdad2b535a4826": ["O CajuCode em ", ["host"], " não respondeu"],
-  "bb54c41bcdcd711b": [
+  "30bb90f5b625ccca": [
     "Em ",
     ["host"],
-    ", verifique Configurações > Compartilhamento e acesso ou execute `t3 connect status`."
+    ", verifique Configurações > Compartilhamento e acesso ou execute `cajucode connect status`."
   ],
   "6968fb95ce9673ef": "Conecte este dispositivo à internet. O CajuCode se reconecta sozinho.",
   "94c19cea9d41d50e": "Aguarde um momento. O CajuCode tenta novamente sozinho.",
@@ -2654,8 +2654,8 @@
     ["host"],
     ", abra Configurações > Compartilhamento e acesso e aprove este dispositivo."
   ],
-  "f3e316ff9ac84c8f": [
-    "Ou execute `t3 auth connect-device approve ",
+  "c71c55e6e0d0a650": [
+    "Ou execute `cajucode auth connect-device approve ",
     ["code"],
     "` em ",
     ["host"],
@@ -7033,10 +7033,10 @@
   "85a52700c61c0ced": "Endereço",
   "0c883e0c85fa0dc2": "Código",
   "1beaf4a85c14844b": "Código de pareamento",
-  "063bcb497a48e505": [
+  "de77ac527b75f6f7": [
     "Crie um código de pareamento em ",
     ["environment"],
-    ", em Configurações → Compartilhamento e acesso ou com `t3 auth pairing create`, e insira-o aqui."
+    ", em Configurações → Compartilhamento e acesso ou com `cajucode auth pairing create`, e insira-o aqui."
   ],
   "db241d2806290873": "Para máquinas na sua rede local ou tailnet. A máquina mantém as próprias credenciais dos provedores.",
   "7faad0b047fe4aa9": "Escanear QR code",
@@ -9894,14 +9894,14 @@
   ],
   "ad3fe30b154b130f": "Threads",
   "e6535d88f90039cc": "Herdar",
-  "daf7725a67ee91fe": "Usa o t3.json do repositório ou inicializa recursivamente.",
+  "8209c74bc7941496": "Usa o cajucode.json do repositório ou inicializa recursivamente.",
   "4f2415e4e64f745b": "Recursivo",
   "ce56f2b3158d3b23": "Inicializa também os submódulos aninhados.",
   "6da640c1bb806b85": "Só o nível superior",
   "8049865375899930": "Ignora os submódulos declarados dentro de outros submódulos.",
   "09df30a74c408235": "Ignorar",
   "e414418592c89ec9": "Deixa os submódulos vazios para um script de setup.",
-  "750644884d474a34": "Usa o t3.json do repositório ou o checkout atual.",
+  "cae67f18f41ea62f": "Usa o cajucode.json do repositório ou o checkout atual.",
   "83a00a8b00f571db": "Checkout atual",
   "5d846b3658d199c0": "Inicia novas threads no workspace existente.",
   "8026905e4e0749c4": "Dá a cada nova thread um checkout separado.",

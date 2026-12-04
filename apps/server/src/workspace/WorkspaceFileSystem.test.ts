@@ -308,11 +308,11 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
 
         const result = yield* workspaceFileSystem.readFile({
           cwd,
-          relativePath: "t3.json",
+          relativePath: "cajucode.json",
           allowMissing: true,
         });
         expect(result).toEqual({
-          relativePath: "t3.json",
+          relativePath: "cajucode.json",
           contents: "",
           byteLength: 0,
           truncated: false,
@@ -320,7 +320,7 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
         });
 
         const error = yield* workspaceFileSystem
-          .readFile({ cwd, relativePath: "t3.json" })
+          .readFile({ cwd, relativePath: "cajucode.json" })
           .pipe(Effect.flip);
         expect(error).toMatchObject({ operation: "realpath-workspace-root" });
       }),
@@ -629,7 +629,7 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
 
           const missing = yield* workspaceFileSystem.readFile({
             cwd,
-            relativePath: "_files/missing/t3.json",
+            relativePath: "_files/missing/cajucode.json",
             allowMissing: true,
           });
           expect(missing.exists).toBe(false);

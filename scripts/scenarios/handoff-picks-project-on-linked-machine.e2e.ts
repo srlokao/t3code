@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { SECOND_HOME, startSecondServer } from "./second-server.ts";
 import { run } from "./shell.ts";
 import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
@@ -28,7 +28,7 @@ test("A move can choose between projects on a linked machine", WEB, async ({ t3,
     await runPromise(
       Effect.gen(function* () {
         yield* run("git", ["fetch", "-u", source, "+main:main"], { cwd: second });
-        const primary = yield* rpcClient(T3_HOME, origin);
+        const primary = yield* rpcClient(CAJUCODE_HOME, origin);
         const destination = yield* rpcClient(SECOND_HOME, host);
         for (const client of [primary, destination]) {
           yield* client["server.updateSettings"]({ patch: { linkedEnvironmentsEnabled: true } });

@@ -7,7 +7,7 @@ import * as Schema from "effect/Schema";
 export class DesktopUserDataInitializationError extends Schema.TaggedError<DesktopUserDataInitializationError>()(
   "DesktopUserDataInitializationError",
   {
-    operation: Schema.Literals(["inspect", "read", "create-directory", "write"]),
+    operation: Schema.Literals(["inspect", "read", "create-directory", "write", "copy"]),
     resourcePath: Schema.String,
     category: Schema.String,
     cause: Schema.Defect(),
@@ -40,8 +40,8 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const names = input.isDevelopment
-      ? { current: "t3code-dev", legacy: "T3 Code (Dev)" }
-      : { current: "t3code-v2", legacy: "T3 Code (Alpha)" };
+      ? { current: "cajucode-dev", legacy: "T3 Code (Dev)" }
+      : { current: "cajucode", legacy: "T3 Code (Alpha)" };
     const destinationPath = path.join(input.appDataDirectory, names.current);
     const legacyPath = path.join(input.appDataDirectory, names.legacy);
     const inspect = (resourcePath: string) =>
@@ -52,6 +52,21 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
             DesktopUserDataInitializationError.fromFileSystem(cause, "inspect", resourcePath),
           ),
         );
+    const previousPath = path.join(
+      input.appDataDirectory,
+      input.isDevelopment ? "t3code-dev" : "t3code-v2",
+    );
+    if (!(yield* inspect(destinationPath)) && (yield* inspect(previousPath))) {
+      const staging = `${destinationPath}.migrating`;
+      yield* fs.remove(staging, { recursive: true, force: true }).pipe(
+        Effect.andThen(fs.copy(previousPath, staging)),
+        Effect.andThen(fs.rename(staging, destinationPath)),
+        Effect.mapError((cause) =>
+          DesktopUserDataInitializationError.fromFileSystem(cause, "copy", previousPath),
+        ),
+      );
+      return destinationPath;
+    }
     if (input.isDevelopment) {
       return (yield* inspect(legacyPath)) ? legacyPath : destinationPath;
     }

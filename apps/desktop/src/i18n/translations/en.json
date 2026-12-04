@@ -39,38 +39,38 @@
   "13c7261bd86a9fc9": "CajuCode will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
   "b2af6fb83790265f": "Falling back to the Windows backend so CajuCode can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "6e67f04a5f257754": "Another CajuCode server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's CajuCode home to each command. Then reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server.",
-  "21693a0c9837f1a5": [
+  "76292cd7f7937326": "Another CajuCode server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `cajucode update`. If the older launcher cannot update, run `cajucode service uninstall` and optionally reinstall with `cajucode service install` from a current CLI. Use `npx t3@latest` if `cajucode` is missing or outdated, and pass `--base-dir` with the service's CajuCode home to each command. Then reopen CajuCode. You can also set a separate CAJUCODE_HOME and pair with the running server.",
+  "8f2e1262432f1687": [
     "The CajuCode background service is using this CajuCode home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this CajuCode home, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stop it with `cajucode service uninstall`, passing `--base-dir` with this CajuCode home, and reopen CajuCode. You can also set a separate CAJUCODE_HOME and pair with the running server."
   ],
-  "f36607cd573db264": [
+  "53ab2636cdc2c7d0": [
     "The CajuCode background service is using this CajuCode home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this CajuCode home, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stop it with `cajucode service uninstall`, passing `--base-dir` with this CajuCode home, and reopen CajuCode. You can also set a separate CAJUCODE_HOME and pair with the running server."
   ],
-  "cf3af59f2a51f820": [
-    "Another CajuCode server (for example `t3 serve`, or one started over SSH) is using this CajuCode home (PID ",
+  "b50b8e9cba4aa118": [
+    "Another CajuCode server (for example `cajucode serve`, or one started over SSH) is using this CajuCode home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). If a CajuCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). If a CajuCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen CajuCode. You can also set a separate CAJUCODE_HOME and pair with the running server."
   ],
-  "9edfb6f87c0d893f": [
-    "Another CajuCode server (for example `t3 serve`, or one started over SSH) is using this CajuCode home (PID ",
+  "c2d41f3113a6e719": [
+    "Another CajuCode server (for example `cajucode serve`, or one started over SSH) is using this CajuCode home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). If a CajuCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). If a CajuCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen CajuCode. You can also set a separate CAJUCODE_HOME and pair with the running server."
   ],
   "90ccaf218f2b1927": "Set up Screen Recording",
   "bec9cd92b8557fb9": "Set up Accessibility",

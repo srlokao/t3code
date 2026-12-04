@@ -41,38 +41,38 @@
   "13c7261bd86a9fc9": "今回の起動では Windows バックエンドを使用し、次回アプリの起動時に WSL を再試行します。",
   "1d2cdba7f33a334f": "WSL バックエンドを起動できませんでした",
   "b2af6fb83790265f": "CajuCode を開けるように Windows バックエンドに切り替えます。WSL ディストリビューションを修正したら、設定 > 共有とアクセスで WSL バックエンドを再度有効にしてください。",
-  "6e67f04a5f257754": "バックグラウンドサービスなどの別の CajuCode サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`t3 update` を試してください。古いランチャーが更新できない場合は、`t3 service uninstall` を実行し、必要に応じて最新の CLI から `t3 service install` で再インストールしてください。`t3` がない、または古い場合は `npx t3@latest` を使い、各コマンドにサービスの CajuCode ホームを指定した `--base-dir` を渡してください。その後、CajuCode を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。",
-  "21693a0c9837f1a5": [
+  "76292cd7f7937326": "バックグラウンドサービスなどの別の CajuCode サーバーがこのデータディレクトリを使用しているか、古いバックグラウンドサービスがこのディレクトリ用に設定されています。そのサーバーを停止するか、`cajucode update` を試してください。古いランチャーが更新できない場合は、`cajucode service uninstall` を実行し、必要に応じて最新の CLI から `cajucode service install` で再インストールしてください。`cajucode` がない、または古い場合は `npx t3@latest` を使い、各コマンドにサービスの CajuCode ホームを指定した `--base-dir` を渡してください。その後、CajuCode を開き直してください。別の CAJUCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。",
+  "8f2e1262432f1687": [
     "CajuCode のバックグラウンドサービスがこの CajuCode ホームを使用しています (PID ",
     ["pid"],
     "、ポート ",
     ["port"],
     "、バージョン ",
     ["version"],
-    ")。この CajuCode ホームを指定した `--base-dir` を付けて `t3 service uninstall` で停止し、CajuCode を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    ")。この CajuCode ホームを指定した `--base-dir` を付けて `cajucode service uninstall` で停止し、CajuCode を開き直してください。別の CAJUCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
-  "f36607cd573db264": [
+  "53ab2636cdc2c7d0": [
     "CajuCode のバックグラウンドサービスがこの CajuCode ホームを使用しています (PID ",
     ["pid"],
     "、ポート ",
     ["port"],
-    ")。この CajuCode ホームを指定した `--base-dir` を付けて `t3 service uninstall` で停止し、CajuCode を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    ")。この CajuCode ホームを指定した `--base-dir` を付けて `cajucode service uninstall` で停止し、CajuCode を開き直してください。別の CAJUCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
-  "cf3af59f2a51f820": [
-    "別の CajuCode サーバー (`t3 serve` や SSH 経由で起動したものなど) がこの CajuCode ホームを使用しています (PID ",
+  "b50b8e9cba4aa118": [
+    "別の CajuCode サーバー (`cajucode serve` や SSH 経由で起動したものなど) がこの CajuCode ホームを使用しています (PID ",
     ["pid"],
     "、ポート ",
     ["port"],
     "、バージョン ",
     ["version"],
-    ")。別のマシンの CajuCode アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、CajuCode を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    ")。別のマシンの CajuCode アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、CajuCode を開き直してください。別の CAJUCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
-  "9edfb6f87c0d893f": [
-    "別の CajuCode サーバー (`t3 serve` や SSH 経由で起動したものなど) がこの CajuCode ホームを使用しています (PID ",
+  "c2d41f3113a6e719": [
+    "別の CajuCode サーバー (`cajucode serve` や SSH 経由で起動したものなど) がこの CajuCode ホームを使用しています (PID ",
     ["pid"],
     "、ポート ",
     ["port"],
-    ")。別のマシンの CajuCode アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、CajuCode を開き直してください。別の T3CODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
+    ")。別のマシンの CajuCode アプリが SSH 経由で起動した場合、そのアプリが再起動します。そのアプリで SSH 環境を削除するか切断するか、アプリを終了してください。その後サーバーを停止し、CajuCode を開き直してください。別の CAJUCODE_HOME を設定して、実行中のサーバーとペアリングすることもできます。"
   ],
   "90ccaf218f2b1927": "画面収録を設定",
   "bec9cd92b8557fb9": "アクセシビリティを設定",

@@ -245,12 +245,13 @@ describe("preview stream host setup", () => {
       onConnectedChange: vi.fn(),
       onUnauthorized: vi.fn(),
     });
-    const command = "sudo /opt/t3code/bin/t3 browser setup --base-dir /srv/a-long-server-home/.t3";
+    const command =
+      "sudo /opt/t3code/bin/t3 browser setup --base-dir /srv/a-long-server-home/.cajucode";
     FakeSocket.current.message(JSON.stringify({ type: "hostSetup", need: "libraries", command }));
     FakeSocket.current.dispatchEvent(
       Object.assign(new Event("close"), {
         code: 4503,
-        reason: JSON.stringify({ need: "libraries", command: "sudo npx t3 browser setup" }),
+        reason: JSON.stringify({ need: "libraries", command: "sudo npx cajucode browser setup" }),
       }),
     );
     expect(onHostSetup).toHaveBeenCalledExactlyOnceWith({ need: "libraries", command });

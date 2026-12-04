@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
 
 const DEFINITION = `export default T3.workflow("panel-demo", {
@@ -22,16 +22,16 @@ test(
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const directory = path.join(T3_HOME, "workflows");
+        const directory = path.join(CAJUCODE_HOME, "workflows");
         yield* fs.makeDirectory(directory, { recursive: true });
         yield* fs.writeFileString(path.join(directory, "panel-demo.ts"), DEFINITION);
-        const client = yield* rpcClient(T3_HOME, app.baseUrl);
+        const client = yield* rpcClient(CAJUCODE_HOME, app.baseUrl);
         yield* client["server.updateSettings"]({ patch: { workflowsEnabled: true } });
         yield* client["server.upsertKeybinding"]({ key: "alt+w", command: "rightPanel.close" });
       }).pipe(Effect.scoped),
     );
     await runPromise(
-      makeState(T3_HOME).cli(["workflow", "start", "panel-demo", "--key", "nightly"]),
+      makeState(CAJUCODE_HOME).cli(["workflow", "start", "panel-demo", "--key", "nightly"]),
     );
     await t3.open("/workflows");
 

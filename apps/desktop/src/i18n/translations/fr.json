@@ -43,38 +43,38 @@
   "13c7261bd86a9fc9": "CajuCode utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
   "b2af6fb83790265f": "Retour au backend Windows pour que CajuCode puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
-  "6e67f04a5f257754": "Un autre serveur CajuCode, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `t3` est absent ou obsolète, et passez `--base-dir` avec le home CajuCode du service à chaque commande. Rouvrez ensuite CajuCode. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
-  "21693a0c9837f1a5": [
+  "76292cd7f7937326": "Un autre serveur CajuCode, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `cajucode update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `cajucode service uninstall` puis, si besoin, réinstallez avec `cajucode service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `cajucode` est absent ou obsolète, et passez `--base-dir` avec le home CajuCode du service à chaque commande. Rouvrez ensuite CajuCode. Vous pouvez aussi définir un CAJUCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
+  "8f2e1262432f1687": [
     "Le service en arrière-plan de CajuCode utilise ce home CajuCode (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Arrêtez-le avec `t3 service uninstall` en passant `--base-dir` avec ce home CajuCode, puis rouvrez CajuCode. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Arrêtez-le avec `cajucode service uninstall` en passant `--base-dir` avec ce home CajuCode, puis rouvrez CajuCode. Vous pouvez aussi définir un CAJUCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "f36607cd573db264": [
+  "53ab2636cdc2c7d0": [
     "Le service en arrière-plan de CajuCode utilise ce home CajuCode (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Arrêtez-le avec `t3 service uninstall` en passant `--base-dir` avec ce home CajuCode, puis rouvrez CajuCode. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Arrêtez-le avec `cajucode service uninstall` en passant `--base-dir` avec ce home CajuCode, puis rouvrez CajuCode. Vous pouvez aussi définir un CAJUCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "cf3af59f2a51f820": [
-    "Un autre serveur CajuCode (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home CajuCode (PID ",
+  "b50b8e9cba4aa118": [
+    "Un autre serveur CajuCode (par exemple `cajucode serve`, ou un serveur démarré via SSH) utilise ce home CajuCode (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Si une app CajuCode sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez CajuCode. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Si une app CajuCode sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez CajuCode. Vous pouvez aussi définir un CAJUCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "9edfb6f87c0d893f": [
-    "Un autre serveur CajuCode (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home CajuCode (PID ",
+  "c2d41f3113a6e719": [
+    "Un autre serveur CajuCode (par exemple `cajucode serve`, ou un serveur démarré via SSH) utilise ce home CajuCode (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Si une app CajuCode sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez CajuCode. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). Si une app CajuCode sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez CajuCode. Vous pouvez aussi définir un CAJUCODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
   "90ccaf218f2b1927": "Configurer l’enregistrement de l’écran",
   "bec9cd92b8557fb9": "Configurer l’accessibilité",

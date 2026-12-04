@@ -1,7 +1,7 @@
 import { writeFakeCli } from "@t3tools/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { CAJUCODE_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
 import { makeState, runPromise, test, WEB } from "./t3.ts";
 
@@ -64,10 +64,10 @@ test(
   WEB,
   async ({ t3, app, screen }) => {
     const seed = await t3.project("Pagination fixtures");
-    writeFakeCli({ directory: `${T3_HOME}/bin`, name: "gt", source: forgejoCli });
-    const { cli } = makeState(T3_HOME);
+    writeFakeCli({ directory: `${CAJUCODE_HOME}/bin`, name: "gt", source: forgejoCli });
+    const { cli } = makeState(CAJUCODE_HOME);
     for (const name of ["steady", "flaky"]) {
-      const repository = `${T3_HOME}/${name}`;
+      const repository = `${CAJUCODE_HOME}/${name}`;
       await runPromise(run("git", ["clone", "--quiet", seed, repository]));
       await runPromise(
         run("git", ["remote", "set-url", "origin", `https://${HOST}/demo/${name}.git`], {
