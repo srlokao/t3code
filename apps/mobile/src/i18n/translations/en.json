@@ -2979,7 +2979,7 @@
   "805d4132c9755233": "Versions have not been checked. Reconnect the host and check versions.",
   "ee8f10f9673d9aa2": "Update pending. Required tools will install automatically when next used. The host needs network access; an older install is not used as a fallback.",
   "97ecf466ac79272d": "Required tools are installed automatically when needed. Checking versions does not install or start anything.",
-  "6f99299bcc321604": "This environment's T3 server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
+  "1b078702393cc698": "This environment's CajuCode server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "No DPoP signer is available to authorize the environment request.",
   "1cc3606699b32265": "Could not create the environment request authorization proof.",
   "80f2e896f90df81a": "The environment is not connected.",
@@ -4213,87 +4213,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "494e7700ad61fcd9": [
     [
       "status",
       "select",
       {
-        "completed": "Created T3 threads",
-        "declined": "Declined to create T3 threads",
-        "failed": "Failed to create T3 threads",
-        "inProgress": "Creating T3 threads",
-        "other": "Creating T3 threads",
-        "stopped": "Stopped creating T3 threads"
+        "completed": "Created CajuCode threads",
+        "declined": "Declined to create CajuCode threads",
+        "failed": "Failed to create CajuCode threads",
+        "inProgress": "Creating CajuCode threads",
+        "other": "Creating CajuCode threads",
+        "stopped": "Stopped creating CajuCode threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "56f238d422e1a12d": [
     [
       "status",
       "select",
       {
-        "completed": "Started a T3 thread",
-        "declined": "Declined to start a T3 thread",
-        "failed": "Failed to start a T3 thread",
-        "inProgress": "Starting a T3 thread",
-        "other": "Starting a T3 thread",
-        "stopped": "Stopped starting a T3 thread"
+        "completed": "Started a CajuCode thread",
+        "declined": "Declined to start a CajuCode thread",
+        "failed": "Failed to start a CajuCode thread",
+        "inProgress": "Starting a CajuCode thread",
+        "other": "Starting a CajuCode thread",
+        "stopped": "Stopped starting a CajuCode thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "50d7a6088a9b08d8": [
     [
       "status",
       "select",
       {
-        "completed": "Listed T3 threads",
-        "declined": "Declined to list T3 threads",
-        "failed": "Failed to list T3 threads",
-        "inProgress": "Listing T3 threads",
-        "other": "Listing T3 threads",
-        "stopped": "Stopped listing T3 threads"
+        "completed": "Listed CajuCode threads",
+        "declined": "Declined to list CajuCode threads",
+        "failed": "Failed to list CajuCode threads",
+        "inProgress": "Listing CajuCode threads",
+        "other": "Listing CajuCode threads",
+        "stopped": "Stopped listing CajuCode threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "df53048a48df301a": [
     [
       "status",
       "select",
       {
-        "completed": "Read a T3 thread",
-        "declined": "Declined to read a T3 thread",
-        "failed": "Failed to read a T3 thread",
-        "inProgress": "Reading a T3 thread",
-        "other": "Reading a T3 thread",
-        "stopped": "Stopped reading a T3 thread"
+        "completed": "Read a CajuCode thread",
+        "declined": "Declined to read a CajuCode thread",
+        "failed": "Failed to read a CajuCode thread",
+        "inProgress": "Reading a CajuCode thread",
+        "other": "Reading a CajuCode thread",
+        "stopped": "Stopped reading a CajuCode thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "b595ba8ed2472fa4": [
     [
       "status",
       "select",
       {
-        "completed": "Sent to a T3 thread",
-        "declined": "Declined to send to a T3 thread",
-        "failed": "Failed to send to a T3 thread",
-        "inProgress": "Sending to a T3 thread",
-        "other": "Sending to a T3 thread",
-        "stopped": "Stopped sending to a T3 thread"
+        "completed": "Sent to a CajuCode thread",
+        "declined": "Declined to send to a CajuCode thread",
+        "failed": "Failed to send to a CajuCode thread",
+        "inProgress": "Sending to a CajuCode thread",
+        "other": "Sending to a CajuCode thread",
+        "stopped": "Stopped sending to a CajuCode thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "8f499b78f7b85a5f": [
     [
       "status",
       "select",
       {
-        "completed": "Waited for a T3 thread",
-        "declined": "Declined to wait for a T3 thread",
-        "failed": "Failed to wait for a T3 thread",
-        "inProgress": "Waiting for a T3 thread",
-        "other": "Waiting for a T3 thread",
-        "stopped": "Stopped waiting for a T3 thread"
+        "completed": "Waited for a CajuCode thread",
+        "declined": "Declined to wait for a CajuCode thread",
+        "failed": "Failed to wait for a CajuCode thread",
+        "inProgress": "Waiting for a CajuCode thread",
+        "other": "Waiting for a CajuCode thread",
+        "stopped": "Stopped waiting for a CajuCode thread"
       }
     ]
   ],
@@ -4325,17 +4325,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "b155cd7e34fcd4ba": [
     [
       "status",
       "select",
       {
-        "completed": "Requested an interrupt of a T3 thread",
-        "declined": "Declined to interrupt a T3 thread",
-        "failed": "Failed to interrupt a T3 thread",
-        "inProgress": "Interrupting a T3 thread",
-        "other": "Interrupting a T3 thread",
-        "stopped": "Stopped interrupting a T3 thread"
+        "completed": "Requested an interrupt of a CajuCode thread",
+        "declined": "Declined to interrupt a CajuCode thread",
+        "failed": "Failed to interrupt a CajuCode thread",
+        "inProgress": "Interrupting a CajuCode thread",
+        "other": "Interrupting a CajuCode thread",
+        "stopped": "Stopped interrupting a CajuCode thread"
       }
     ]
   ],
@@ -4983,17 +4983,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "78800661bbbd8523": [
     [
       "status",
       "select",
       {
-        "completed": "Updated T3 thread metadata",
-        "declined": "Declined to update T3 thread metadata",
-        "failed": "Failed to update T3 thread metadata",
-        "inProgress": "Updating T3 thread metadata",
-        "other": "Updating T3 thread metadata",
-        "stopped": "Stopped updating T3 thread metadata"
+        "completed": "Updated CajuCode thread metadata",
+        "declined": "Declined to update CajuCode thread metadata",
+        "failed": "Failed to update CajuCode thread metadata",
+        "inProgress": "Updating CajuCode thread metadata",
+        "other": "Updating CajuCode thread metadata",
+        "stopped": "Stopped updating CajuCode thread metadata"
       }
     ]
   ],
@@ -5398,10 +5398,10 @@
   "7c299a7ec747a7e5": "This link names a pull request CajuCode cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
   "47049d0bfe2c9875": "This link names a repository CajuCode cannot read.",
-  "f6dd82054d2c8b75": [
+  "ad8954df507bdaf7": [
     "After you stop, ",
     ["environment"],
-    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. T3 requests zero data retention; your OpenRouter account may allow safety retention."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. CajuCode requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "After you stop, ",
@@ -5446,15 +5446,15 @@
   "40c8e225eed10ca7": "Update a scheduled task",
   "0e50139ae52e8574": "Delete a scheduled task",
   "426e688beafeafb5": "Ask for a secret",
-  "65c6ae1b8c479bd9": "Create T3 threads",
-  "0bf893cf81f4d690": "Start a T3 thread",
-  "991645bf3b64de7e": "List T3 threads",
-  "fd3ad10da61be23e": "Read a T3 thread",
-  "a4ec28193a956093": "Send to a T3 thread",
-  "aff5dac41c1f2c66": "Wait for a T3 thread",
+  "56f6f3ec41b3529b": "Create CajuCode threads",
+  "a69dc49d524ed1c3": "Start a CajuCode thread",
+  "4aae35866948b86b": "List CajuCode threads",
+  "01ecd6580932edac": "Read a CajuCode thread",
+  "3ff721e54fb29104": "Send to a CajuCode thread",
+  "18efd153b1426af9": "Wait for a CajuCode thread",
   "6c0f36e93d8e8707": "Stop a workflow",
   "ad9eee7524568002": "Update background waits",
-  "19b48fcc52328f1a": "Interrupt a T3 thread",
+  "3bda91cbe130dbf2": "Interrupt a CajuCode thread",
   "c2df5bdda884d8bc": "Hand off thread to a git worktree",
   "d27ed5407327d529": "Get thread worktree status",
   "fc504215ae399b8d": "Get preview browser status",
@@ -5501,7 +5501,7 @@
   "b8f026420851a65e": "Search thread content",
   "5f92fd5ae0997594": "Read thread transfers",
   "51dba0dc3fafe4af": "Organize a thread",
-  "aabc7679b1936396": "Update T3 thread metadata",
+  "067c65dbef437bba": "Update CajuCode thread metadata",
   "bfe15d7f26aa7012": "List workspace branches",
   "509b376752a0aaac": "List preview tabs",
   "289a225a6b746ff3": "Close a preview tab",
@@ -9896,7 +9896,7 @@
   "1c1929d5704758d3": "Linked environments",
   "c7bf5f50c9f01bd4": "Let agents on a machine work on your other machines, and theirs on it. Turn it on for each machine. While off, nothing new starts over a link; running tasks finish.",
   "eaa192350a5a77de": "Fast worktree checkout",
-  "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "496c6856dc9de589": "On a Mac, clone new worktrees from a checkout cached in the CajuCode home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "053874d81eaeaa89": "Usage limits",
   "0b9bf3c26e587da8": "Resume after usage limits",
   "537b13fd9a0e132a": "Automatically resume threads when their usage limits reset. You can cancel auto-resume in each thread.",

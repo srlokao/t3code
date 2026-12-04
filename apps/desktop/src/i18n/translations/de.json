@@ -1,6 +1,6 @@
 {
   "ee487b4c7d3619e7": "CajuCode konnte nicht gestartet werden",
-  "eb7a98801da6a8d7": "Dieses T3-Home ist nicht verfügbar",
+  "7a1b4911a1452553": "Dieses CajuCode-Home ist nicht verfügbar",
   "0d4569fb5cff90e0": "Nach einer neueren Version wird gesucht…",
   "be924a534cb8ecc5": [
     "Version ",
@@ -41,38 +41,38 @@
   "13c7261bd86a9fc9": "CajuCode verwendet für diesen Start das Windows-Backend und versucht es beim nächsten App-Start erneut mit WSL.",
   "1d2cdba7f33a334f": "Das WSL-Backend konnte nicht starten",
   "b2af6fb83790265f": "Es wird auf das Windows-Backend ausgewichen, damit CajuCode sich öffnen kann. Aktiviere das WSL-Backend unter Einstellungen > Freigabe & Zugriff wieder, sobald die WSL-Distribution repariert ist.",
-  "ccfd6284ae547b9d": "Ein anderer T3-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem T3-Home des Dienstes. Öffne CajuCode dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
-  "c4494b971b420eb1": [
-    "Der T3-Code-Hintergrunddienst verwendet dieses T3-Home (PID ",
+  "6e67f04a5f257754": "Ein anderer CajuCode-Code-Server, etwa der Hintergrunddienst, verwendet dieses Datenverzeichnis, oder ein älterer Hintergrunddienst ist dafür eingerichtet. Stoppe diesen Server oder versuche `t3 update`. Wenn der ältere Launcher sich nicht aktualisieren kann, führe `t3 service uninstall` aus und installiere ihn optional mit `t3 service install` aus einer aktuellen CLI neu. Verwende `npx t3@latest`, wenn `t3` fehlt oder veraltet ist, und übergib jedem Befehl `--base-dir` mit dem CajuCode-Home des Dienstes. Öffne CajuCode dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln.",
+  "21693a0c9837f1a5": [
+    "Der CajuCode-Code-Hintergrunddienst verwendet dieses CajuCode-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
     ", Version ",
     ["version"],
-    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne CajuCode dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem CajuCode-Home, und öffne CajuCode dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "4d5d68bd4e7aced7": [
-    "Der T3-Code-Hintergrunddienst verwendet dieses T3-Home (PID ",
+  "f36607cd573db264": [
+    "Der CajuCode-Code-Hintergrunddienst verwendet dieses CajuCode-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
-    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem T3-Home, und öffne CajuCode dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Stoppe ihn mit `t3 service uninstall` und übergib dabei `--base-dir` mit diesem CajuCode-Home, und öffne CajuCode dann erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "e4a56c484d9214f6": [
-    "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "cf3af59f2a51f820": [
+    "Ein anderer CajuCode-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses CajuCode-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
     ", Version ",
     ["version"],
-    "). Wenn eine T3-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne CajuCode erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Wenn eine CajuCode-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne CajuCode erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
-  "a369258c3c4c4cc7": [
-    "Ein anderer T3-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses T3-Home (PID ",
+  "9edfb6f87c0d893f": [
+    "Ein anderer CajuCode-Code-Server (zum Beispiel `t3 serve` oder einer, der über SSH gestartet wurde) verwendet dieses CajuCode-Home (PID ",
     ["pid"],
     ", Port ",
     ["port"],
-    "). Wenn eine T3-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne CajuCode erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
+    "). Wenn eine CajuCode-Code-App auf einem anderen Rechner ihn über SSH gestartet hat, startet diese App ihn neu: Entferne oder trenne dort diese SSH-Umgebung oder beende diese App. Stoppe dann den Server und öffne CajuCode erneut. Du kannst auch ein separates T3CODE_HOME setzen und mit dem laufenden Server koppeln."
   ],
   "90ccaf218f2b1927": "Bildschirmaufnahme einrichten",
   "bec9cd92b8557fb9": "Bedienungshilfen einrichten",

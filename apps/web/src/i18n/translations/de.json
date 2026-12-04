@@ -3089,7 +3089,7 @@
   "805d4132c9755233": "Die Versionen wurden nicht geprüft. Verbinde den Host neu und prüfe die Versionen.",
   "ee8f10f9673d9aa2": "Update ausstehend. Die erforderlichen Tools werden bei der nächsten Verwendung automatisch installiert. Der Host braucht Netzwerkzugriff; eine ältere Installation wird nicht als Ersatz verwendet.",
   "97ecf466ac79272d": "Erforderliche Tools werden bei Bedarf automatisch installiert. Das Prüfen der Versionen installiert oder startet nichts.",
-  "6f99299bcc321604": "Der T3-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
+  "1b078702393cc698": "Der CajuCode-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
   "eb6ece736b73c30b": "Kein DPoP-Signierer verfügbar, um die Anfrage an die Umgebung zu autorisieren.",
   "1cc3606699b32265": "Der Autorisierungsnachweis für die Anfrage an die Umgebung konnte nicht erstellt werden.",
   "80f2e896f90df81a": "Die Umgebung ist nicht verbunden.",
@@ -4373,87 +4373,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "494e7700ad61fcd9": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Threads erstellt",
-        "declined": "Erstellen von T3-Threads abgelehnt",
-        "failed": "T3-Threads konnten nicht erstellt werden",
-        "inProgress": "T3-Threads werden erstellt",
-        "other": "T3-Threads werden erstellt",
-        "stopped": "Erstellen von T3-Threads abgebrochen"
+        "completed": "CajuCode-Threads erstellt",
+        "declined": "Erstellen von CajuCode-Threads abgelehnt",
+        "failed": "CajuCode-Threads konnten nicht erstellt werden",
+        "inProgress": "CajuCode-Threads werden erstellt",
+        "other": "CajuCode-Threads werden erstellt",
+        "stopped": "Erstellen von CajuCode-Threads abgebrochen"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "56f238d422e1a12d": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Thread gestartet",
-        "declined": "Starten eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht gestartet werden",
-        "inProgress": "T3-Thread wird gestartet",
-        "other": "T3-Thread wird gestartet",
-        "stopped": "Starten eines T3-Threads abgebrochen"
+        "completed": "CajuCode-Thread gestartet",
+        "declined": "Starten eines CajuCode-Threads abgelehnt",
+        "failed": "CajuCode-Thread konnte nicht gestartet werden",
+        "inProgress": "CajuCode-Thread wird gestartet",
+        "other": "CajuCode-Thread wird gestartet",
+        "stopped": "Starten eines CajuCode-Threads abgebrochen"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "50d7a6088a9b08d8": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Threads aufgelistet",
-        "declined": "Auflisten von T3-Threads abgelehnt",
-        "failed": "T3-Threads konnten nicht aufgelistet werden",
-        "inProgress": "T3-Threads werden aufgelistet",
-        "other": "T3-Threads werden aufgelistet",
-        "stopped": "Auflisten von T3-Threads abgebrochen"
+        "completed": "CajuCode-Threads aufgelistet",
+        "declined": "Auflisten von CajuCode-Threads abgelehnt",
+        "failed": "CajuCode-Threads konnten nicht aufgelistet werden",
+        "inProgress": "CajuCode-Threads werden aufgelistet",
+        "other": "CajuCode-Threads werden aufgelistet",
+        "stopped": "Auflisten von CajuCode-Threads abgebrochen"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "df53048a48df301a": [
     [
       "status",
       "select",
       {
-        "completed": "T3-Thread gelesen",
-        "declined": "Lesen eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht gelesen werden",
-        "inProgress": "T3-Thread wird gelesen",
-        "other": "T3-Thread wird gelesen",
-        "stopped": "Lesen eines T3-Threads abgebrochen"
+        "completed": "CajuCode-Thread gelesen",
+        "declined": "Lesen eines CajuCode-Threads abgelehnt",
+        "failed": "CajuCode-Thread konnte nicht gelesen werden",
+        "inProgress": "CajuCode-Thread wird gelesen",
+        "other": "CajuCode-Thread wird gelesen",
+        "stopped": "Lesen eines CajuCode-Threads abgebrochen"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "b595ba8ed2472fa4": [
     [
       "status",
       "select",
       {
-        "completed": "An einen T3-Thread gesendet",
-        "declined": "Senden an einen T3-Thread abgelehnt",
-        "failed": "Senden an einen T3-Thread fehlgeschlagen",
-        "inProgress": "Wird an einen T3-Thread gesendet",
-        "other": "Wird an einen T3-Thread gesendet",
-        "stopped": "Senden an einen T3-Thread abgebrochen"
+        "completed": "An einen CajuCode-Thread gesendet",
+        "declined": "Senden an einen CajuCode-Thread abgelehnt",
+        "failed": "Senden an einen CajuCode-Thread fehlgeschlagen",
+        "inProgress": "Wird an einen CajuCode-Thread gesendet",
+        "other": "Wird an einen CajuCode-Thread gesendet",
+        "stopped": "Senden an einen CajuCode-Thread abgebrochen"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "8f499b78f7b85a5f": [
     [
       "status",
       "select",
       {
-        "completed": "Auf einen T3-Thread gewartet",
-        "declined": "Warten auf einen T3-Thread abgelehnt",
-        "failed": "Warten auf einen T3-Thread fehlgeschlagen",
-        "inProgress": "Wartet auf einen T3-Thread",
-        "other": "Wartet auf einen T3-Thread",
-        "stopped": "Warten auf einen T3-Thread abgebrochen"
+        "completed": "Auf einen CajuCode-Thread gewartet",
+        "declined": "Warten auf einen CajuCode-Thread abgelehnt",
+        "failed": "Warten auf einen CajuCode-Thread fehlgeschlagen",
+        "inProgress": "Wartet auf einen CajuCode-Thread",
+        "other": "Wartet auf einen CajuCode-Thread",
+        "stopped": "Warten auf einen CajuCode-Thread abgebrochen"
       }
     ]
   ],
@@ -4485,17 +4485,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "b155cd7e34fcd4ba": [
     [
       "status",
       "select",
       {
-        "completed": "Unterbrechung eines T3-Threads angefordert",
-        "declined": "Unterbrechen eines T3-Threads abgelehnt",
-        "failed": "T3-Thread konnte nicht unterbrochen werden",
-        "inProgress": "T3-Thread wird unterbrochen",
-        "other": "T3-Thread wird unterbrochen",
-        "stopped": "Unterbrechen eines T3-Threads abgebrochen"
+        "completed": "Unterbrechung eines CajuCode-Threads angefordert",
+        "declined": "Unterbrechen eines CajuCode-Threads abgelehnt",
+        "failed": "CajuCode-Thread konnte nicht unterbrochen werden",
+        "inProgress": "CajuCode-Thread wird unterbrochen",
+        "other": "CajuCode-Thread wird unterbrochen",
+        "stopped": "Unterbrechen eines CajuCode-Threads abgebrochen"
       }
     ]
   ],
@@ -5143,17 +5143,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "78800661bbbd8523": [
     [
       "status",
       "select",
       {
-        "completed": "Metadaten des T3-Threads aktualisiert",
-        "declined": "Aktualisieren der Metadaten des T3-Threads abgelehnt",
-        "failed": "Metadaten des T3-Threads konnten nicht aktualisiert werden",
-        "inProgress": "Metadaten des T3-Threads werden aktualisiert",
-        "other": "Metadaten des T3-Threads werden aktualisiert",
-        "stopped": "Aktualisieren der Metadaten des T3-Threads abgebrochen"
+        "completed": "Metadaten des CajuCode-Threads aktualisiert",
+        "declined": "Aktualisieren der Metadaten des CajuCode-Threads abgelehnt",
+        "failed": "Metadaten des CajuCode-Threads konnten nicht aktualisiert werden",
+        "inProgress": "Metadaten des CajuCode-Threads werden aktualisiert",
+        "other": "Metadaten des CajuCode-Threads werden aktualisiert",
+        "stopped": "Aktualisieren der Metadaten des CajuCode-Threads abgebrochen"
       }
     ]
   ],
@@ -5558,10 +5558,10 @@
   "7c299a7ec747a7e5": "Dieser Link verweist auf einen Pull Request, den CajuCode nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
   "47049d0bfe2c9875": "Dieser Link verweist auf ein Repository, das CajuCode nicht lesen kann.",
-  "f6dd82054d2c8b75": [
+  "ad8954df507bdaf7": [
     "Wenn du stoppst, sendet ",
     ["environment"],
-    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. T3 fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
+    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. CajuCode fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
   ],
   "3dddfb8a85fbfab9": [
     "Wenn du stoppst, sendet ",
@@ -5606,15 +5606,15 @@
   "40c8e225eed10ca7": "Geplante Aufgabe aktualisieren",
   "0e50139ae52e8574": "Geplante Aufgabe löschen",
   "426e688beafeafb5": "Nach einem Geheimnis fragen",
-  "65c6ae1b8c479bd9": "T3-Threads erstellen",
-  "0bf893cf81f4d690": "T3-Thread starten",
-  "991645bf3b64de7e": "T3-Threads auflisten",
-  "fd3ad10da61be23e": "T3-Thread lesen",
-  "a4ec28193a956093": "An einen T3-Thread senden",
-  "aff5dac41c1f2c66": "Auf einen T3-Thread warten",
+  "56f6f3ec41b3529b": "CajuCode-Threads erstellen",
+  "a69dc49d524ed1c3": "CajuCode-Thread starten",
+  "4aae35866948b86b": "CajuCode-Threads auflisten",
+  "01ecd6580932edac": "CajuCode-Thread lesen",
+  "3ff721e54fb29104": "An einen CajuCode-Thread senden",
+  "18efd153b1426af9": "Auf einen CajuCode-Thread warten",
   "6c0f36e93d8e8707": "Workflow stoppen",
   "ad9eee7524568002": "Hintergrund-Wartevorgänge aktualisieren",
-  "19b48fcc52328f1a": "T3-Thread unterbrechen",
+  "3bda91cbe130dbf2": "CajuCode-Thread unterbrechen",
   "c2df5bdda884d8bc": "Thread an einen Git-Worktree übergeben",
   "d27ed5407327d529": "Worktree-Status des Threads abrufen",
   "fc504215ae399b8d": "Status des Vorschaubrowsers abrufen",
@@ -5661,7 +5661,7 @@
   "b8f026420851a65e": "Thread-Inhalte durchsuchen",
   "5f92fd5ae0997594": "Thread-Übertragungen lesen",
   "51dba0dc3fafe4af": "Thread organisieren",
-  "aabc7679b1936396": "Metadaten des T3-Threads aktualisieren",
+  "067c65dbef437bba": "Metadaten des CajuCode-Threads aktualisieren",
   "bfe15d7f26aa7012": "Branches des Arbeitsbereichs auflisten",
   "509b376752a0aaac": "Vorschau-Tabs auflisten",
   "289a225a6b746ff3": "Vorschau-Tab schließen",
@@ -8460,13 +8460,13 @@
     ["label"],
     ", einen anderen Rechner. Füge ihn stattdessen als eigene Umgebung hinzu."
   ],
-  "186bde8b19db986f": [
+  "1ff91a4caa166534": [
     ["label"],
     " verwendet CajuCode ",
     ["serverVersion"],
     ", dieser Desktop aber ",
     ["appVersion"],
-    ", und der Server konnte die Kopplung nicht annehmen. Starte den T3-Server auf ",
+    ", und der Server konnte die Kopplung nicht annehmen. Starte den CajuCode-Server auf ",
     ["label"],
     " neu, damit er ",
     ["appVersion"],
@@ -15305,7 +15305,7 @@
   "20f3cb39c1f669d7": "ACP-Anbieter konnte nicht deaktiviert werden",
   "47d6ece51d3ebbb2": "Abmelden vom ACP-Agenten fehlgeschlagen",
   "d625821545e3ae43": "Native Sitzungen",
-  "d92270ccb20ba9fd": "Unterhaltungen des Agenten als T3-Threads fortsetzen.",
+  "1c47ce420d36e266": "Unterhaltungen des Agenten als CajuCode-Threads fortsetzen.",
   "e516960215bf709e": "Füge ein Projekt hinzu, bevor du Sitzungen importierst.",
   "8b3cdd5bc557db66": "Wird abgemeldet",
   "5271f62a8c9e39ef": "Abmelden",
@@ -16066,7 +16066,7 @@
   "90f46dbf8782cfde": "Verbinden",
   "2c2103f711ffceb5": "Anmeldung im Browser versuchen",
   "f2400365e53495c3": "Andere Verbindungswege",
-  "90ad13e5c4703e22": "T3 Desktop für automatische Rückkehr verwenden",
+  "824d2ddd9102e2c5": "CajuCode Desktop für automatische Rückkehr verwenden",
   "ee07cdc25d1562d0": "Codex aktualisieren",
   "c4e68ca143d1cb28": "Konto wechseln",
   "d356add77d113720": "Trennen",
@@ -16468,7 +16468,7 @@
   "d489f6ab9a0ef0cd": "Ressourcenverlauf",
   "2f19f17367b3ab23": "Ressourcenverlauf aktualisieren",
   "cb4cf9fd738f6d4d": "CPU-Zeit",
-  "4721d7f4ca1f7953": "Ungefähre aktive CPU-Zeit des T3-Server-Stammprozesses und seiner Unterprozesse im gewählten Zeitraum. Sie wächst nur, solange erfasste Prozesse CPU nutzen, und ältere Messwerte fallen heraus, wenn sich das Zeitfenster verschiebt.",
+  "e56ebc5778a456ca": "Ungefähre aktive CPU-Zeit des CajuCode-Server-Stammprozesses und seiner Unterprozesse im gewählten Zeitraum. Sie wächst nur, solange erfasste Prozesse CPU nutzen, und ältere Messwerte fallen heraus, wenn sich das Zeitfenster verschiebt.",
   "683c45c1912cd9de": "Messwerte",
   "c3b9d0afcb711282": "Vom Server im Speicher gehaltene Prozessmesswerte. Der Server misst nur, solange die Diagnose geöffnet ist, und die Werte werden beim Neustart des Servers zurückgesetzt.",
   "6fc1033f8bf7f4ed": "Intervall",
@@ -17191,7 +17191,7 @@
   "7649181bd2173f19": "Automatisch",
   "a0027242afc82925": "Agenten senden kein Feedback an das T3-Team.",
   "3aba6cf46a630a0b": "Wenn du darum bittest, zeigen Agenten dir einen kurzen Bericht über CajuCode und senden ihn mit deiner Zustimmung an das T3-Team.",
-  "48340ee2bc9437c1": "Agenten melden auch selbstständig Probleme mit CajuCode, auf die sie stoßen, etwa ein fehlgeschlagenes T3-Tool.",
+  "94d5b26715f8423c": "Agenten melden auch selbstständig Probleme mit CajuCode, auf die sie stoßen, etwa ein fehlgeschlagenes CajuCode-Tool.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
   "ccc1e5c173b087a2": "Schlichte Seitenleiste (nach Projekt gruppieren)",
@@ -17200,7 +17200,7 @@
   "53d1365efb943e75": "Teile einen Thread mit einem Gast, der ihn live im Browser verfolgt und Nachrichten sendet, die du genehmigst. Melde dich bei T3 Connect an, um Gastlinks zu nutzen.",
   "8d64869059ad6f90": "Gastlinks",
   "1c1929d5704758d3": "Verknüpfte Umgebungen",
-  "612cd1682e2c6ea7": "Führe mehrstufige Workflows aus Dateien im Ordner workflows des T3-Home dieses Servers aus. Öffne sie über die Befehlspalette. Solange es aus ist, läuft nichts aus diesem Ordner; Läufe warten, bis es wieder an ist.",
+  "6cb1dc287704c0e4": "Führe mehrstufige Workflows aus Dateien im Ordner workflows des CajuCode-Home dieses Servers aus. Öffne sie über die Befehlspalette. Solange es aus ist, läuft nichts aus diesem Ordner; Läufe warten, bis es wieder an ist.",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "Wie viele übersprungene Läufe jeder Workflow in seinem Verlauf behält. Ältere übersprungene Läufe werden gelöscht; Läufe, die etwas getan haben, bleiben immer erhalten.",
   "a8db80235fa5f820": "Behaltene übersprungene Läufe auf Standard zurücksetzen",
@@ -17209,7 +17209,7 @@
   "1fdf38562bbcf86e": "Nach einer Claude- oder Codex-Runde eine vorhergesagte nächste Nachricht im leeren Eingabefeld anzeigen. Tab übernimmt sie. Jede ist eine zusätzliche gecachte Anfrage in deinem Tarif. Erfordert Codex 0.165+. Claude-Threads werden nach einem Neustart aktualisiert.",
   "ab8c13ed56c1c28b": "Nächsten Prompt vorschlagen",
   "a9a30551ce8c448f": "Simlock-Geräte-Hosts",
-  "852caba091be79ab": "Auf einem Mac neue Worktrees aus einem im T3-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
+  "496c6856dc9de589": "Auf einem Mac neue Worktrees aus einem im CajuCode-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
   "eaa192350a5a77de": "Schneller Worktree-Checkout",
   "c883c4e2a030429c": "Die ausgewählten Rechner verwenden unterschiedliche Modi für Agenten-Feedback.",
   "81db114dcfa23e26": "Agenten-Feedback",
@@ -18211,7 +18211,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": ["Server ", ["label"]],
+  "1da51f2212203ec1": ["Server ", ["label"]],
   "7c16da895b8f6c2a": "Aktualisieren",
   "b0c86b3130480d20": [["label"], " ausschalten"],
   "84cc62623bcaa084": [["label"], " einschalten"],
@@ -19705,7 +19705,7 @@
   "4d6851557ad60082": "Nicht committete Änderungen",
   "768b9a26068535b1": "Bearbeitete versionierte Dateien",
   "80efb3b748eec039": [["counts"], " auf jedem Rechner"],
-  "a075d846d0c9faef": "Ordner, in dem neue Worktrees erstellt werden, auf einem beliebigen Laufwerk, etwa D:\\worktrees oder ~/worktrees. Bestehende Worktrees bleiben, wo sie sind. Leer lassen, um den T3-Home-Ordner zu verwenden.",
+  "ebe8a1dfc032de87": "Ordner, in dem neue Worktrees erstellt werden, auf einem beliebigen Laufwerk, etwa D:\\worktrees oder ~/worktrees. Bestehende Worktrees bleiben, wo sie sind. Leer lassen, um den CajuCode-Home-Ordner zu verwenden.",
   "d8db23c37e3b4683": "Worktree-Speicherort auf Standard zurücksetzen",
   "06488e13efb35ebc": "Worktree-Speicherort",
   "95e2dbc011342486": [["label"], " verringern"],

@@ -3031,7 +3031,7 @@
   "805d4132c9755233": "Versionerna har inte kontrollerats. Återanslut värden och kontrollera versionerna.",
   "ee8f10f9673d9aa2": "Uppdatering väntar. Nödvändiga verktyg installeras automatiskt nästa gång de används. Värden behöver nätverksåtkomst; en äldre installation används inte som reserv.",
   "97ecf466ac79272d": "Nödvändiga verktyg installeras automatiskt när de behövs. Att kontrollera versioner installerar eller startar ingenting.",
-  "6f99299bcc321604": "Den här miljöns T3-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
+  "1b078702393cc698": "Den här miljöns CajuCode-server väljer versioner av enhetsverktygen för sig själv och sina SSH-värdar. Uppdatera den servern för att få nyare verktygsversioner; att bara uppdatera webbläsaren eller mobilappen uppdaterar inte en fjärrserver.",
   "eb6ece736b73c30b": "Ingen DPoP-signerare finns för att auktorisera miljöbegäran.",
   "1cc3606699b32265": "Kunde inte skapa auktoriseringsbeviset för miljöbegäran.",
   "80f2e896f90df81a": "Miljön är inte ansluten.",
@@ -4283,87 +4283,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "494e7700ad61fcd9": [
     [
       "status",
       "select",
       {
-        "completed": "Skapade T3-trådar",
-        "declined": "Avböjde att skapa T3-trådar",
-        "failed": "Kunde inte skapa T3-trådar",
-        "inProgress": "Skapar T3-trådar",
-        "other": "Skapar T3-trådar",
-        "stopped": "Slutade skapa T3-trådar"
+        "completed": "Skapade CajuCode-trådar",
+        "declined": "Avböjde att skapa CajuCode-trådar",
+        "failed": "Kunde inte skapa CajuCode-trådar",
+        "inProgress": "Skapar CajuCode-trådar",
+        "other": "Skapar CajuCode-trådar",
+        "stopped": "Slutade skapa CajuCode-trådar"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "56f238d422e1a12d": [
     [
       "status",
       "select",
       {
-        "completed": "Startade en T3-tråd",
-        "declined": "Avböjde att starta en T3-tråd",
-        "failed": "Kunde inte starta en T3-tråd",
-        "inProgress": "Startar en T3-tråd",
-        "other": "Startar en T3-tråd",
-        "stopped": "Slutade starta en T3-tråd"
+        "completed": "Startade en CajuCode-tråd",
+        "declined": "Avböjde att starta en CajuCode-tråd",
+        "failed": "Kunde inte starta en CajuCode-tråd",
+        "inProgress": "Startar en CajuCode-tråd",
+        "other": "Startar en CajuCode-tråd",
+        "stopped": "Slutade starta en CajuCode-tråd"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "50d7a6088a9b08d8": [
     [
       "status",
       "select",
       {
-        "completed": "Listade T3-trådar",
-        "declined": "Avböjde att lista T3-trådar",
-        "failed": "Kunde inte lista T3-trådar",
-        "inProgress": "Listar T3-trådar",
-        "other": "Listar T3-trådar",
-        "stopped": "Slutade lista T3-trådar"
+        "completed": "Listade CajuCode-trådar",
+        "declined": "Avböjde att lista CajuCode-trådar",
+        "failed": "Kunde inte lista CajuCode-trådar",
+        "inProgress": "Listar CajuCode-trådar",
+        "other": "Listar CajuCode-trådar",
+        "stopped": "Slutade lista CajuCode-trådar"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "df53048a48df301a": [
     [
       "status",
       "select",
       {
-        "completed": "Läste en T3-tråd",
-        "declined": "Avböjde att läsa en T3-tråd",
-        "failed": "Kunde inte läsa en T3-tråd",
-        "inProgress": "Läser en T3-tråd",
-        "other": "Läser en T3-tråd",
-        "stopped": "Slutade läsa en T3-tråd"
+        "completed": "Läste en CajuCode-tråd",
+        "declined": "Avböjde att läsa en CajuCode-tråd",
+        "failed": "Kunde inte läsa en CajuCode-tråd",
+        "inProgress": "Läser en CajuCode-tråd",
+        "other": "Läser en CajuCode-tråd",
+        "stopped": "Slutade läsa en CajuCode-tråd"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "b595ba8ed2472fa4": [
     [
       "status",
       "select",
       {
-        "completed": "Skickade till en T3-tråd",
-        "declined": "Avböjde att skicka till en T3-tråd",
-        "failed": "Kunde inte skicka till en T3-tråd",
-        "inProgress": "Skickar till en T3-tråd",
-        "other": "Skickar till en T3-tråd",
-        "stopped": "Slutade skicka till en T3-tråd"
+        "completed": "Skickade till en CajuCode-tråd",
+        "declined": "Avböjde att skicka till en CajuCode-tråd",
+        "failed": "Kunde inte skicka till en CajuCode-tråd",
+        "inProgress": "Skickar till en CajuCode-tråd",
+        "other": "Skickar till en CajuCode-tråd",
+        "stopped": "Slutade skicka till en CajuCode-tråd"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "8f499b78f7b85a5f": [
     [
       "status",
       "select",
       {
-        "completed": "Väntade på en T3-tråd",
-        "declined": "Avböjde att vänta på en T3-tråd",
-        "failed": "Kunde inte vänta på en T3-tråd",
-        "inProgress": "Väntar på en T3-tråd",
-        "other": "Väntar på en T3-tråd",
-        "stopped": "Slutade vänta på en T3-tråd"
+        "completed": "Väntade på en CajuCode-tråd",
+        "declined": "Avböjde att vänta på en CajuCode-tråd",
+        "failed": "Kunde inte vänta på en CajuCode-tråd",
+        "inProgress": "Väntar på en CajuCode-tråd",
+        "other": "Väntar på en CajuCode-tråd",
+        "stopped": "Slutade vänta på en CajuCode-tråd"
       }
     ]
   ],
@@ -4395,17 +4395,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "b155cd7e34fcd4ba": [
     [
       "status",
       "select",
       {
-        "completed": "Begärde avbrott av en T3-tråd",
-        "declined": "Avböjde att avbryta en T3-tråd",
-        "failed": "Kunde inte avbryta en T3-tråd",
-        "inProgress": "Avbryter en T3-tråd",
-        "other": "Avbryter en T3-tråd",
-        "stopped": "Slutade försöka avbryta en T3-tråd"
+        "completed": "Begärde avbrott av en CajuCode-tråd",
+        "declined": "Avböjde att avbryta en CajuCode-tråd",
+        "failed": "Kunde inte avbryta en CajuCode-tråd",
+        "inProgress": "Avbryter en CajuCode-tråd",
+        "other": "Avbryter en CajuCode-tråd",
+        "stopped": "Slutade försöka avbryta en CajuCode-tråd"
       }
     ]
   ],
@@ -5053,17 +5053,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "78800661bbbd8523": [
     [
       "status",
       "select",
       {
-        "completed": "Uppdaterade T3-trådens metadata",
-        "declined": "Avböjde att uppdatera T3-trådens metadata",
-        "failed": "Kunde inte uppdatera T3-trådens metadata",
-        "inProgress": "Uppdaterar T3-trådens metadata",
-        "other": "Uppdaterar T3-trådens metadata",
-        "stopped": "Slutade uppdatera T3-trådens metadata"
+        "completed": "Uppdaterade CajuCode-trådens metadata",
+        "declined": "Avböjde att uppdatera CajuCode-trådens metadata",
+        "failed": "Kunde inte uppdatera CajuCode-trådens metadata",
+        "inProgress": "Uppdaterar CajuCode-trådens metadata",
+        "other": "Uppdaterar CajuCode-trådens metadata",
+        "stopped": "Slutade uppdatera CajuCode-trådens metadata"
       }
     ]
   ],
@@ -5468,10 +5468,10 @@
   "7c299a7ec747a7e5": "Den här länken pekar på en pull request som CajuCode inte kan läsa.",
   "7e2a2a42f64ae9aa": "Den här länken har ingen prompt.",
   "47049d0bfe2c9875": "Den här länken pekar på ett repo som CajuCode inte kan läsa.",
-  "f6dd82054d2c8b75": [
+  "ad8954df507bdaf7": [
     "När du stoppar skickar ",
     ["environment"],
-    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. T3 begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
+    " inspelningen till OpenRouter. OpenRouter väljer vem som kör din modell. CajuCode begär att ingen data sparas; ditt OpenRouter-konto kan tillåta lagring av säkerhetsskäl."
   ],
   "3dddfb8a85fbfab9": [
     "När du stoppar skickar ",
@@ -5516,15 +5516,15 @@
   "40c8e225eed10ca7": "Uppdatera en schemalagd uppgift",
   "0e50139ae52e8574": "Ta bort en schemalagd uppgift",
   "426e688beafeafb5": "Be om en hemlighet",
-  "65c6ae1b8c479bd9": "Skapa T3-trådar",
-  "0bf893cf81f4d690": "Starta en T3-tråd",
-  "991645bf3b64de7e": "Lista T3-trådar",
-  "fd3ad10da61be23e": "Läs en T3-tråd",
-  "a4ec28193a956093": "Skicka till en T3-tråd",
-  "aff5dac41c1f2c66": "Vänta på en T3-tråd",
+  "56f6f3ec41b3529b": "Skapa CajuCode-trådar",
+  "a69dc49d524ed1c3": "Starta en CajuCode-tråd",
+  "4aae35866948b86b": "Lista CajuCode-trådar",
+  "01ecd6580932edac": "Läs en CajuCode-tråd",
+  "3ff721e54fb29104": "Skicka till en CajuCode-tråd",
+  "18efd153b1426af9": "Vänta på en CajuCode-tråd",
   "6c0f36e93d8e8707": "Stoppa ett arbetsflöde",
   "ad9eee7524568002": "Uppdatera bakgrundsväntan",
-  "19b48fcc52328f1a": "Avbryt en T3-tråd",
+  "3bda91cbe130dbf2": "Avbryt en CajuCode-tråd",
   "c2df5bdda884d8bc": "Lämna över tråden till en git-worktree",
   "d27ed5407327d529": "Hämta trådens worktree-status",
   "fc504215ae399b8d": "Hämta förhandsvisningswebbläsarens status",
@@ -5571,7 +5571,7 @@
   "b8f026420851a65e": "Sök i trådinnehåll",
   "5f92fd5ae0997594": "Läs trådöverföringar",
   "51dba0dc3fafe4af": "Organisera en tråd",
-  "aabc7679b1936396": "Uppdatera T3-trådens metadata",
+  "067c65dbef437bba": "Uppdatera CajuCode-trådens metadata",
   "bfe15d7f26aa7012": "Lista arbetsytans grenar",
   "509b376752a0aaac": "Lista förhandsvisningsflikar",
   "289a225a6b746ff3": "Stäng en förhandsvisningsflik",
@@ -9988,7 +9988,7 @@
   "1c1929d5704758d3": "Länkade miljöer",
   "c7bf5f50c9f01bd4": "Låt agenter på en dator arbeta på dina andra datorer, och deras på den. Aktivera det på varje dator. När det är av startar inget nytt via en länk; pågående uppgifter slutförs.",
   "eaa192350a5a77de": "Snabb utcheckning av worktree",
-  "852caba091be79ab": "På en Mac klonas nya worktrees från en utcheckning som cachas i T3-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
+  "496c6856dc9de589": "På en Mac klonas nya worktrees från en utcheckning som cachas i CajuCode-hemmappen i stället för att varje fil skrivs. Använder Gits vanliga utcheckning när det inte går. Om du stänger av det tas cachen bort.",
   "053874d81eaeaa89": "Användningsgränser",
   "0b9bf3c26e587da8": "Återuppta efter användningsgränser",
   "537b13fd9a0e132a": "Återuppta trådar automatiskt när deras användningsgränser återställs. Du kan avbryta automatisk återupptagning i varje tråd.",

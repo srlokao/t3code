@@ -3048,7 +3048,7 @@
   "805d4132c9755233": "No se han comprobado las versiones. Vuelve a conectar el host y comprueba las versiones.",
   "ee8f10f9673d9aa2": "Actualización pendiente. Las herramientas requeridas se instalarán automáticamente la próxima vez que se usen. El host necesita acceso a la red; no se usa una instalación anterior como alternativa.",
   "97ecf466ac79272d": "Las herramientas requeridas se instalan automáticamente cuando hacen falta. Comprobar las versiones no instala ni inicia nada.",
-  "6f99299bcc321604": "El servidor T3 de este entorno elige las versiones de las herramientas del dispositivo para sí mismo y sus hosts SSH. Actualiza ese servidor para recibir versiones más recientes; actualizar solo el navegador o la app móvil no actualiza un servidor remoto.",
+  "1b078702393cc698": "El servidor CajuCode de este entorno elige las versiones de las herramientas del dispositivo para sí mismo y sus hosts SSH. Actualiza ese servidor para recibir versiones más recientes; actualizar solo el navegador o la app móvil no actualiza un servidor remoto.",
   "eb6ece736b73c30b": "No hay ningún firmante DPoP disponible para autorizar la solicitud al entorno.",
   "1cc3606699b32265": "No se pudo crear la prueba de autorización de la solicitud al entorno.",
   "80f2e896f90df81a": "El entorno no está conectado.",
@@ -4312,87 +4312,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "494e7700ad61fcd9": [
     [
       "status",
       "select",
       {
-        "completed": "Creó hilos de T3",
-        "declined": "Se rechazó crear hilos de T3",
-        "failed": "No se pudo crear hilos de T3",
-        "inProgress": "Creando hilos de T3",
-        "other": "Creando hilos de T3",
-        "stopped": "Se dejó de crear hilos de T3"
+        "completed": "Creó hilos de CajuCode",
+        "declined": "Se rechazó crear hilos de CajuCode",
+        "failed": "No se pudo crear hilos de CajuCode",
+        "inProgress": "Creando hilos de CajuCode",
+        "other": "Creando hilos de CajuCode",
+        "stopped": "Se dejó de crear hilos de CajuCode"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "56f238d422e1a12d": [
     [
       "status",
       "select",
       {
-        "completed": "Inició un hilo de T3",
-        "declined": "Se rechazó iniciar un hilo de T3",
-        "failed": "No se pudo iniciar un hilo de T3",
-        "inProgress": "Iniciando un hilo de T3",
-        "other": "Iniciando un hilo de T3",
-        "stopped": "Se dejó de iniciar un hilo de T3"
+        "completed": "Inició un hilo de CajuCode",
+        "declined": "Se rechazó iniciar un hilo de CajuCode",
+        "failed": "No se pudo iniciar un hilo de CajuCode",
+        "inProgress": "Iniciando un hilo de CajuCode",
+        "other": "Iniciando un hilo de CajuCode",
+        "stopped": "Se dejó de iniciar un hilo de CajuCode"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "50d7a6088a9b08d8": [
     [
       "status",
       "select",
       {
-        "completed": "Listó hilos de T3",
-        "declined": "Se rechazó listar hilos de T3",
-        "failed": "No se pudo listar hilos de T3",
-        "inProgress": "Listando hilos de T3",
-        "other": "Listando hilos de T3",
-        "stopped": "Se dejó de listar hilos de T3"
+        "completed": "Listó hilos de CajuCode",
+        "declined": "Se rechazó listar hilos de CajuCode",
+        "failed": "No se pudo listar hilos de CajuCode",
+        "inProgress": "Listando hilos de CajuCode",
+        "other": "Listando hilos de CajuCode",
+        "stopped": "Se dejó de listar hilos de CajuCode"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "df53048a48df301a": [
     [
       "status",
       "select",
       {
-        "completed": "Leyó un hilo de T3",
-        "declined": "Se rechazó leer un hilo de T3",
-        "failed": "No se pudo leer un hilo de T3",
-        "inProgress": "Leyendo un hilo de T3",
-        "other": "Leyendo un hilo de T3",
-        "stopped": "Se dejó de leer un hilo de T3"
+        "completed": "Leyó un hilo de CajuCode",
+        "declined": "Se rechazó leer un hilo de CajuCode",
+        "failed": "No se pudo leer un hilo de CajuCode",
+        "inProgress": "Leyendo un hilo de CajuCode",
+        "other": "Leyendo un hilo de CajuCode",
+        "stopped": "Se dejó de leer un hilo de CajuCode"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "b595ba8ed2472fa4": [
     [
       "status",
       "select",
       {
-        "completed": "Envió a un hilo de T3",
-        "declined": "Se rechazó enviar a un hilo de T3",
-        "failed": "No se pudo enviar a un hilo de T3",
-        "inProgress": "Enviando a un hilo de T3",
-        "other": "Enviando a un hilo de T3",
-        "stopped": "Se dejó de enviar a un hilo de T3"
+        "completed": "Envió a un hilo de CajuCode",
+        "declined": "Se rechazó enviar a un hilo de CajuCode",
+        "failed": "No se pudo enviar a un hilo de CajuCode",
+        "inProgress": "Enviando a un hilo de CajuCode",
+        "other": "Enviando a un hilo de CajuCode",
+        "stopped": "Se dejó de enviar a un hilo de CajuCode"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "8f499b78f7b85a5f": [
     [
       "status",
       "select",
       {
-        "completed": "Esperó a un hilo de T3",
-        "declined": "Se rechazó esperar a un hilo de T3",
-        "failed": "No se pudo esperar a un hilo de T3",
-        "inProgress": "Esperando a un hilo de T3",
-        "other": "Esperando a un hilo de T3",
-        "stopped": "Se dejó de esperar a un hilo de T3"
+        "completed": "Esperó a un hilo de CajuCode",
+        "declined": "Se rechazó esperar a un hilo de CajuCode",
+        "failed": "No se pudo esperar a un hilo de CajuCode",
+        "inProgress": "Esperando a un hilo de CajuCode",
+        "other": "Esperando a un hilo de CajuCode",
+        "stopped": "Se dejó de esperar a un hilo de CajuCode"
       }
     ]
   ],
@@ -4424,17 +4424,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "b155cd7e34fcd4ba": [
     [
       "status",
       "select",
       {
-        "completed": "Solicitó interrumpir un hilo de T3",
-        "declined": "Se rechazó interrumpir un hilo de T3",
-        "failed": "No se pudo interrumpir un hilo de T3",
-        "inProgress": "Interrumpiendo un hilo de T3",
-        "other": "Interrumpiendo un hilo de T3",
-        "stopped": "Se dejó de interrumpir un hilo de T3"
+        "completed": "Solicitó interrumpir un hilo de CajuCode",
+        "declined": "Se rechazó interrumpir un hilo de CajuCode",
+        "failed": "No se pudo interrumpir un hilo de CajuCode",
+        "inProgress": "Interrumpiendo un hilo de CajuCode",
+        "other": "Interrumpiendo un hilo de CajuCode",
+        "stopped": "Se dejó de interrumpir un hilo de CajuCode"
       }
     ]
   ],
@@ -5082,17 +5082,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "78800661bbbd8523": [
     [
       "status",
       "select",
       {
-        "completed": "Actualizó los metadatos del hilo de T3",
-        "declined": "Se rechazó actualizar los metadatos del hilo de T3",
-        "failed": "No se pudo actualizar los metadatos del hilo de T3",
-        "inProgress": "Actualizando los metadatos del hilo de T3",
-        "other": "Actualizando los metadatos del hilo de T3",
-        "stopped": "Se dejó de actualizar los metadatos del hilo de T3"
+        "completed": "Actualizó los metadatos del hilo de CajuCode",
+        "declined": "Se rechazó actualizar los metadatos del hilo de CajuCode",
+        "failed": "No se pudo actualizar los metadatos del hilo de CajuCode",
+        "inProgress": "Actualizando los metadatos del hilo de CajuCode",
+        "other": "Actualizando los metadatos del hilo de CajuCode",
+        "stopped": "Se dejó de actualizar los metadatos del hilo de CajuCode"
       }
     ]
   ],
@@ -5497,10 +5497,10 @@
   "7c299a7ec747a7e5": "Este enlace apunta a una pull request que CajuCode no puede leer.",
   "7e2a2a42f64ae9aa": "Este enlace no tiene prompt.",
   "47049d0bfe2c9875": "Este enlace apunta a un repositorio que CajuCode no puede leer.",
-  "f6dd82054d2c8b75": [
+  "ad8954df507bdaf7": [
     "Cuando te detengas, ",
     ["environment"],
-    " envía la grabación a OpenRouter. OpenRouter elige quién ejecuta tu modelo. T3 solicita retención de datos cero; tu cuenta de OpenRouter puede permitir la retención por seguridad."
+    " envía la grabación a OpenRouter. OpenRouter elige quién ejecuta tu modelo. CajuCode solicita retención de datos cero; tu cuenta de OpenRouter puede permitir la retención por seguridad."
   ],
   "3dddfb8a85fbfab9": [
     "Cuando te detengas, ",
@@ -5545,15 +5545,15 @@
   "40c8e225eed10ca7": "Actualizar una tarea programada",
   "0e50139ae52e8574": "Eliminar una tarea programada",
   "426e688beafeafb5": "Pedir un secreto",
-  "65c6ae1b8c479bd9": "Crear hilos de T3",
-  "0bf893cf81f4d690": "Iniciar un hilo de T3",
-  "991645bf3b64de7e": "Listar hilos de T3",
-  "fd3ad10da61be23e": "Leer un hilo de T3",
-  "a4ec28193a956093": "Enviar a un hilo de T3",
-  "aff5dac41c1f2c66": "Esperar a un hilo de T3",
+  "56f6f3ec41b3529b": "Crear hilos de CajuCode",
+  "a69dc49d524ed1c3": "Iniciar un hilo de CajuCode",
+  "4aae35866948b86b": "Listar hilos de CajuCode",
+  "01ecd6580932edac": "Leer un hilo de CajuCode",
+  "3ff721e54fb29104": "Enviar a un hilo de CajuCode",
+  "18efd153b1426af9": "Esperar a un hilo de CajuCode",
   "6c0f36e93d8e8707": "Detener un flujo de trabajo",
   "ad9eee7524568002": "Actualizar esperas en segundo plano",
-  "19b48fcc52328f1a": "Interrumpir un hilo de T3",
+  "3bda91cbe130dbf2": "Interrumpir un hilo de CajuCode",
   "c2df5bdda884d8bc": "Traspasar el hilo a un worktree de git",
   "d27ed5407327d529": "Obtener el estado del worktree del hilo",
   "fc504215ae399b8d": "Obtener el estado del navegador de vista previa",
@@ -5600,7 +5600,7 @@
   "b8f026420851a65e": "Buscar en el contenido de los hilos",
   "5f92fd5ae0997594": "Leer las transferencias de hilos",
   "51dba0dc3fafe4af": "Organizar un hilo",
-  "aabc7679b1936396": "Actualizar los metadatos del hilo de T3",
+  "067c65dbef437bba": "Actualizar los metadatos del hilo de CajuCode",
   "bfe15d7f26aa7012": "Listar ramas del espacio de trabajo",
   "509b376752a0aaac": "Listar pestañas de vista previa",
   "289a225a6b746ff3": "Cerrar una pestaña de vista previa",
@@ -10074,7 +10074,7 @@
   "1c1929d5704758d3": "Entornos vinculados",
   "c7bf5f50c9f01bd4": "Permite que los agentes de una máquina trabajen en tus otras máquinas, y los de ellas en esta. Actívalo en cada máquina. Mientras esté desactivado, no se inicia nada nuevo a través de un vínculo; las tareas en curso terminan.",
   "eaa192350a5a77de": "Checkout rápido de worktrees",
-  "852caba091be79ab": "En un Mac, clona los nuevos worktrees desde un checkout en caché en la carpeta de inicio de T3 en lugar de escribir cada archivo. Usa el checkout normal de Git cuando no puede. Al desactivarlo se elimina la caché.",
+  "496c6856dc9de589": "En un Mac, clona los nuevos worktrees desde un checkout en caché en la carpeta de inicio de CajuCode en lugar de escribir cada archivo. Usa el checkout normal de Git cuando no puede. Al desactivarlo se elimina la caché.",
   "053874d81eaeaa89": "Límites de uso",
   "0b9bf3c26e587da8": "Reanudar tras los límites de uso",
   "537b13fd9a0e132a": "Reanuda automáticamente los hilos cuando se restablecen sus límites de uso. Puedes cancelar la reanudación automática en cada hilo.",

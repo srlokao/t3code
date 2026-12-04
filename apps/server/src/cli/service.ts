@@ -191,7 +191,7 @@ function formatServiceStatus(
   if (status.otherBaseDir !== undefined) {
     return [
       "CajuCode service",
-      "  Status: installed for another T3 home",
+      "  Status: installed for another CajuCode home",
       `  Base dir: ${status.otherBaseDir}`,
       `  Next: Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to manage it.`,
     ].join("\n");
@@ -312,7 +312,7 @@ const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe
               : status.otherBaseDir !== undefined
                 ? `The CajuCode service serves ${status.otherBaseDir}, so it was not restarted. Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to restart it.`
                 : status.installed
-                  ? `A CajuCode service definition was found, but its T3 home could not be determined, so it was not restarted. Check ${status.unitPath}.`
+                  ? `A CajuCode service definition was found, but its CajuCode home could not be determined, so it was not restarted. Check ${status.unitPath}.`
                   : "CajuCode service is not installed.",
         );
       }),

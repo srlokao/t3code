@@ -1,7 +1,7 @@
 import { msg, select, part, type Msg } from "gt-i18n";
 
 /**
- * Whole sentences for each T3 MCP tool row, keyed by the tool's labels from
+ * Whole sentences for each CajuCode MCP tool row, keyed by the tool's labels from
  * `@t3tools/shared/t3McpToolPresentation`.
  */
 export interface T3ToolSentence {
@@ -604,29 +604,29 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Creating T3 threads",
-            completed: "Created T3 threads",
-            failed: "Failed to create T3 threads",
-            declined: "Declined to create T3 threads",
-            stopped: "Stopped creating T3 threads",
-            other: "Creating T3 threads",
+            inProgress: "Creating CajuCode threads",
+            completed: "Created CajuCode threads",
+            failed: "Failed to create CajuCode threads",
+            declined: "Declined to create CajuCode threads",
+            stopped: "Stopped creating CajuCode threads",
+            other: "Creating CajuCode threads",
           },
         )}`,
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\na CajuCode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Starting a T3 thread",
-            completed: "Started a T3 thread",
-            failed: "Failed to start a T3 thread",
-            declined: "Declined to start a T3 thread",
-            stopped: "Stopped starting a T3 thread",
-            other: "Starting a T3 thread",
+            inProgress: "Starting a CajuCode thread",
+            completed: "Started a CajuCode thread",
+            failed: "Failed to start a CajuCode thread",
+            declined: "Declined to start a CajuCode thread",
+            stopped: "Stopped starting a CajuCode thread",
+            other: "Starting a CajuCode thread",
           },
         )}`,
     },
@@ -638,63 +638,63 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Listing T3 threads",
-            completed: "Listed T3 threads",
-            failed: "Failed to list T3 threads",
-            declined: "Declined to list T3 threads",
-            stopped: "Stopped listing T3 threads",
-            other: "Listing T3 threads",
+            inProgress: "Listing CajuCode threads",
+            completed: "Listed CajuCode threads",
+            failed: "Failed to list CajuCode threads",
+            declined: "Declined to list CajuCode threads",
+            stopped: "Stopped listing CajuCode threads",
+            other: "Listing CajuCode threads",
           },
         )}`,
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\na CajuCode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Reading a T3 thread",
-            completed: "Read a T3 thread",
-            failed: "Failed to read a T3 thread",
-            declined: "Declined to read a T3 thread",
-            stopped: "Stopped reading a T3 thread",
-            other: "Reading a T3 thread",
+            inProgress: "Reading a CajuCode thread",
+            completed: "Read a CajuCode thread",
+            failed: "Failed to read a CajuCode thread",
+            declined: "Declined to read a CajuCode thread",
+            stopped: "Stopped reading a CajuCode thread",
+            other: "Reading a CajuCode thread",
           },
         )}`,
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto a CajuCode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Sending to a T3 thread",
-            completed: "Sent to a T3 thread",
-            failed: "Failed to send to a T3 thread",
-            declined: "Declined to send to a T3 thread",
-            stopped: "Stopped sending to a T3 thread",
-            other: "Sending to a T3 thread",
+            inProgress: "Sending to a CajuCode thread",
+            completed: "Sent to a CajuCode thread",
+            failed: "Failed to send to a CajuCode thread",
+            declined: "Declined to send to a CajuCode thread",
+            stopped: "Stopped sending to a CajuCode thread",
+            other: "Sending to a CajuCode thread",
           },
         )}`,
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor a CajuCode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Waiting for a T3 thread",
-            completed: "Waited for a T3 thread",
-            failed: "Failed to wait for a T3 thread",
-            declined: "Declined to wait for a T3 thread",
-            stopped: "Stopped waiting for a T3 thread",
-            other: "Waiting for a T3 thread",
+            inProgress: "Waiting for a CajuCode thread",
+            completed: "Waited for a CajuCode thread",
+            failed: "Failed to wait for a CajuCode thread",
+            declined: "Declined to wait for a CajuCode thread",
+            stopped: "Stopped waiting for a CajuCode thread",
+            other: "Waiting for a CajuCode thread",
           },
         )}`,
     },
@@ -734,18 +734,18 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\na CajuCode thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Interrupting a T3 thread",
-            completed: "Requested an interrupt of a T3 thread",
-            failed: "Failed to interrupt a T3 thread",
-            declined: "Declined to interrupt a T3 thread",
-            stopped: "Stopped interrupting a T3 thread",
-            other: "Interrupting a T3 thread",
+            inProgress: "Interrupting a CajuCode thread",
+            completed: "Requested an interrupt of a CajuCode thread",
+            failed: "Failed to interrupt a CajuCode thread",
+            declined: "Declined to interrupt a CajuCode thread",
+            stopped: "Stopped interrupting a CajuCode thread",
+            other: "Interrupting a CajuCode thread",
           },
         )}`,
     },
@@ -1539,12 +1539,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Updating T3 thread metadata",
-            completed: "Updated T3 thread metadata",
-            failed: "Failed to update T3 thread metadata",
-            declined: "Declined to update T3 thread metadata",
-            stopped: "Stopped updating T3 thread metadata",
-            other: "Updating T3 thread metadata",
+            inProgress: "Updating CajuCode thread metadata",
+            completed: "Updated CajuCode thread metadata",
+            failed: "Failed to update CajuCode thread metadata",
+            declined: "Declined to update CajuCode thread metadata",
+            stopped: "Stopped updating CajuCode thread metadata",
+            other: "Updating CajuCode thread metadata",
           },
         )}`,
     },

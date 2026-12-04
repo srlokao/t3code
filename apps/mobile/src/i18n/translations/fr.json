@@ -3077,7 +3077,7 @@
   "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
   "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
   "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "6f99299bcc321604": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
+  "1b078702393cc698": "Le serveur CajuCode de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "80f2e896f90df81a": "L’environnement n’est pas connecté.",
@@ -4341,87 +4341,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "494e7700ad61fcd9": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 créés",
-        "declined": "Refus de créer des fils T3",
-        "failed": "Impossible de créer des fils T3",
-        "inProgress": "Création de fils T3",
-        "other": "Création de fils T3",
-        "stopped": "Arrêt de la création de fils T3"
+        "completed": "Fils CajuCode créés",
+        "declined": "Refus de créer des fils CajuCode",
+        "failed": "Impossible de créer des fils CajuCode",
+        "inProgress": "Création de fils CajuCode",
+        "other": "Création de fils CajuCode",
+        "stopped": "Arrêt de la création de fils CajuCode"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "56f238d422e1a12d": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 démarré",
-        "declined": "Refus de démarrer un fil T3",
-        "failed": "Impossible de démarrer un fil T3",
-        "inProgress": "Démarrage d’un fil T3",
-        "other": "Démarrage d’un fil T3",
-        "stopped": "Arrêt du démarrage d’un fil T3"
+        "completed": "Fil CajuCode démarré",
+        "declined": "Refus de démarrer un fil CajuCode",
+        "failed": "Impossible de démarrer un fil CajuCode",
+        "inProgress": "Démarrage d’un fil CajuCode",
+        "other": "Démarrage d’un fil CajuCode",
+        "stopped": "Arrêt du démarrage d’un fil CajuCode"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "50d7a6088a9b08d8": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 listés",
-        "declined": "Refus de lister les fils T3",
-        "failed": "Impossible de lister les fils T3",
-        "inProgress": "Liste des fils T3",
-        "other": "Liste des fils T3",
-        "stopped": "Arrêt de la liste des fils T3"
+        "completed": "Fils CajuCode listés",
+        "declined": "Refus de lister les fils CajuCode",
+        "failed": "Impossible de lister les fils CajuCode",
+        "inProgress": "Liste des fils CajuCode",
+        "other": "Liste des fils CajuCode",
+        "stopped": "Arrêt de la liste des fils CajuCode"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "df53048a48df301a": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 lu",
-        "declined": "Refus de lire un fil T3",
-        "failed": "Impossible de lire un fil T3",
-        "inProgress": "Lecture d’un fil T3",
-        "other": "Lecture d’un fil T3",
-        "stopped": "Arrêt de la lecture d’un fil T3"
+        "completed": "Fil CajuCode lu",
+        "declined": "Refus de lire un fil CajuCode",
+        "failed": "Impossible de lire un fil CajuCode",
+        "inProgress": "Lecture d’un fil CajuCode",
+        "other": "Lecture d’un fil CajuCode",
+        "stopped": "Arrêt de la lecture d’un fil CajuCode"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "b595ba8ed2472fa4": [
     [
       "status",
       "select",
       {
-        "completed": "Envoyé vers un fil T3",
-        "declined": "Refus d’envoyer vers un fil T3",
-        "failed": "Impossible d’envoyer vers un fil T3",
-        "inProgress": "Envoi vers un fil T3",
-        "other": "Envoi vers un fil T3",
-        "stopped": "Arrêt de l’envoi vers un fil T3"
+        "completed": "Envoyé vers un fil CajuCode",
+        "declined": "Refus d’envoyer vers un fil CajuCode",
+        "failed": "Impossible d’envoyer vers un fil CajuCode",
+        "inProgress": "Envoi vers un fil CajuCode",
+        "other": "Envoi vers un fil CajuCode",
+        "stopped": "Arrêt de l’envoi vers un fil CajuCode"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "8f499b78f7b85a5f": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 attendu",
-        "declined": "Refus d’attendre un fil T3",
-        "failed": "Impossible d’attendre un fil T3",
-        "inProgress": "Attente d’un fil T3",
-        "other": "Attente d’un fil T3",
-        "stopped": "Arrêt de l’attente d’un fil T3"
+        "completed": "Fil CajuCode attendu",
+        "declined": "Refus d’attendre un fil CajuCode",
+        "failed": "Impossible d’attendre un fil CajuCode",
+        "inProgress": "Attente d’un fil CajuCode",
+        "other": "Attente d’un fil CajuCode",
+        "stopped": "Arrêt de l’attente d’un fil CajuCode"
       }
     ]
   ],
@@ -4453,17 +4453,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "b155cd7e34fcd4ba": [
     [
       "status",
       "select",
       {
-        "completed": "Interruption d’un fil T3 demandée",
-        "declined": "Refus d’interrompre un fil T3",
-        "failed": "Impossible d’interrompre un fil T3",
-        "inProgress": "Interruption d’un fil T3",
-        "other": "Interruption d’un fil T3",
-        "stopped": "Arrêt de l’interruption d’un fil T3"
+        "completed": "Interruption d’un fil CajuCode demandée",
+        "declined": "Refus d’interrompre un fil CajuCode",
+        "failed": "Impossible d’interrompre un fil CajuCode",
+        "inProgress": "Interruption d’un fil CajuCode",
+        "other": "Interruption d’un fil CajuCode",
+        "stopped": "Arrêt de l’interruption d’un fil CajuCode"
       }
     ]
   ],
@@ -5111,17 +5111,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "78800661bbbd8523": [
     [
       "status",
       "select",
       {
-        "completed": "Métadonnées du fil T3 mises à jour",
-        "declined": "Refus de mettre à jour les métadonnées d’un fil T3",
-        "failed": "Impossible de mettre à jour les métadonnées d’un fil T3",
-        "inProgress": "Mise à jour des métadonnées d’un fil T3",
-        "other": "Mise à jour des métadonnées d’un fil T3",
-        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil T3"
+        "completed": "Métadonnées du fil CajuCode mises à jour",
+        "declined": "Refus de mettre à jour les métadonnées d’un fil CajuCode",
+        "failed": "Impossible de mettre à jour les métadonnées d’un fil CajuCode",
+        "inProgress": "Mise à jour des métadonnées d’un fil CajuCode",
+        "other": "Mise à jour des métadonnées d’un fil CajuCode",
+        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil CajuCode"
       }
     ]
   ],
@@ -5526,10 +5526,10 @@
   "7c299a7ec747a7e5": "Ce lien désigne une pull request que CajuCode ne peut pas lire.",
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
   "47049d0bfe2c9875": "Ce lien désigne un dépôt que CajuCode ne peut pas lire.",
-  "f6dd82054d2c8b75": [
+  "ad8954df507bdaf7": [
     "Une fois l’enregistrement arrêté, ",
     ["environment"],
-    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. T3 demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
+    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. CajuCode demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
   ],
   "3dddfb8a85fbfab9": [
     "Une fois l’enregistrement arrêté, ",
@@ -5574,15 +5574,15 @@
   "40c8e225eed10ca7": "Mettre à jour une tâche planifiée",
   "0e50139ae52e8574": "Supprimer une tâche planifiée",
   "426e688beafeafb5": "Demander un secret",
-  "65c6ae1b8c479bd9": "Créer des fils T3",
-  "0bf893cf81f4d690": "Démarrer un fil T3",
-  "991645bf3b64de7e": "Lister les fils T3",
-  "fd3ad10da61be23e": "Lire un fil T3",
-  "a4ec28193a956093": "Envoyer vers un fil T3",
-  "aff5dac41c1f2c66": "Attendre un fil T3",
+  "56f6f3ec41b3529b": "Créer des fils CajuCode",
+  "a69dc49d524ed1c3": "Démarrer un fil CajuCode",
+  "4aae35866948b86b": "Lister les fils CajuCode",
+  "01ecd6580932edac": "Lire un fil CajuCode",
+  "3ff721e54fb29104": "Envoyer vers un fil CajuCode",
+  "18efd153b1426af9": "Attendre un fil CajuCode",
   "6c0f36e93d8e8707": "Arrêter un workflow",
   "ad9eee7524568002": "Mettre à jour les attentes en arrière-plan",
-  "19b48fcc52328f1a": "Interrompre un fil T3",
+  "3bda91cbe130dbf2": "Interrompre un fil CajuCode",
   "c2df5bdda884d8bc": "Transférer le fil vers un worktree git",
   "d27ed5407327d529": "Récupérer le statut du worktree du fil",
   "fc504215ae399b8d": "Récupérer le statut du navigateur d’aperçu",
@@ -5629,7 +5629,7 @@
   "b8f026420851a65e": "Rechercher dans le contenu des fils",
   "5f92fd5ae0997594": "Lire les transferts de fil",
   "51dba0dc3fafe4af": "Organiser un fil",
-  "aabc7679b1936396": "Mettre à jour les métadonnées d’un fil T3",
+  "067c65dbef437bba": "Mettre à jour les métadonnées d’un fil CajuCode",
   "bfe15d7f26aa7012": "Lister les branches de l’espace de travail",
   "509b376752a0aaac": "Lister les onglets d’aperçu",
   "289a225a6b746ff3": "Fermer un onglet d’aperçu",
@@ -10119,7 +10119,7 @@
   "1c1929d5704758d3": "Environnements associés",
   "c7bf5f50c9f01bd4": "Permet aux agents d’une machine de travailler sur vos autres machines, et aux leurs de travailler sur celle-ci. Activez l’option sur chaque machine. Tant qu’elle est désactivée, rien de nouveau ne démarre via une association ; les tâches en cours se terminent.",
   "eaa192350a5a77de": "Checkout rapide des worktrees",
-  "852caba091be79ab": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier T3 home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
+  "496c6856dc9de589": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier CajuCode home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
   "053874d81eaeaa89": "Limites d’utilisation",
   "0b9bf3c26e587da8": "Reprendre après les limites d’utilisation",
   "537b13fd9a0e132a": "Reprend automatiquement les fils quand leurs limites d’utilisation sont réinitialisées. Vous pouvez annuler la reprise automatique dans chaque fil.",

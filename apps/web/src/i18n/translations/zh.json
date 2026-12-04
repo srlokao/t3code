@@ -2588,7 +2588,7 @@
   "805d4132c9755233": "尚未检查版本。请重新连接主机并检查版本。",
   "ee8f10f9673d9aa2": "有待处理的更新。所需工具将在下次使用时自动安装。主机需要网络访问；不会回退使用旧版安装。",
   "97ecf466ac79272d": "所需工具会在需要时自动安装。检查版本不会安装或启动任何内容。",
-  "6f99299bcc321604": "此环境的 T3 服务器为自身及其 SSH 主机选择设备工具版本。更新该服务器才能获得更新的工具版本；仅更新浏览器或移动应用不会更新远程服务器。",
+  "1b078702393cc698": "此环境的 CajuCode 服务器为自身及其 SSH 主机选择设备工具版本。更新该服务器才能获得更新的工具版本；仅更新浏览器或移动应用不会更新远程服务器。",
   "eb6ece736b73c30b": "没有可用于授权环境请求的 DPoP 签名器。",
   "1cc3606699b32265": "无法创建环境请求授权证明。",
   "80f2e896f90df81a": "环境未连接。",
@@ -3777,87 +3777,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "494e7700ad61fcd9": [
     [
       "status",
       "select",
       {
-        "completed": "已创建 T3 会话",
-        "declined": "已拒绝创建 T3 会话",
-        "failed": "创建 T3 会话失败",
-        "inProgress": "正在创建 T3 会话",
-        "other": "正在创建 T3 会话",
-        "stopped": "已停止创建 T3 会话"
+        "completed": "已创建 CajuCode 会话",
+        "declined": "已拒绝创建 CajuCode 会话",
+        "failed": "创建 CajuCode 会话失败",
+        "inProgress": "正在创建 CajuCode 会话",
+        "other": "正在创建 CajuCode 会话",
+        "stopped": "已停止创建 CajuCode 会话"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "56f238d422e1a12d": [
     [
       "status",
       "select",
       {
-        "completed": "已启动 T3 会话",
-        "declined": "已拒绝启动 T3 会话",
-        "failed": "启动 T3 会话失败",
-        "inProgress": "正在启动 T3 会话",
-        "other": "正在启动 T3 会话",
-        "stopped": "已停止启动 T3 会话"
+        "completed": "已启动 CajuCode 会话",
+        "declined": "已拒绝启动 CajuCode 会话",
+        "failed": "启动 CajuCode 会话失败",
+        "inProgress": "正在启动 CajuCode 会话",
+        "other": "正在启动 CajuCode 会话",
+        "stopped": "已停止启动 CajuCode 会话"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "50d7a6088a9b08d8": [
     [
       "status",
       "select",
       {
-        "completed": "已列出 T3 会话",
-        "declined": "已拒绝列出 T3 会话",
-        "failed": "列出 T3 会话失败",
-        "inProgress": "正在列出 T3 会话",
-        "other": "正在列出 T3 会话",
-        "stopped": "已停止列出 T3 会话"
+        "completed": "已列出 CajuCode 会话",
+        "declined": "已拒绝列出 CajuCode 会话",
+        "failed": "列出 CajuCode 会话失败",
+        "inProgress": "正在列出 CajuCode 会话",
+        "other": "正在列出 CajuCode 会话",
+        "stopped": "已停止列出 CajuCode 会话"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "df53048a48df301a": [
     [
       "status",
       "select",
       {
-        "completed": "已读取 T3 会话",
-        "declined": "已拒绝读取 T3 会话",
-        "failed": "读取 T3 会话失败",
-        "inProgress": "正在读取 T3 会话",
-        "other": "正在读取 T3 会话",
-        "stopped": "已停止读取 T3 会话"
+        "completed": "已读取 CajuCode 会话",
+        "declined": "已拒绝读取 CajuCode 会话",
+        "failed": "读取 CajuCode 会话失败",
+        "inProgress": "正在读取 CajuCode 会话",
+        "other": "正在读取 CajuCode 会话",
+        "stopped": "已停止读取 CajuCode 会话"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "b595ba8ed2472fa4": [
     [
       "status",
       "select",
       {
-        "completed": "已发送到 T3 会话",
-        "declined": "已拒绝发送到 T3 会话",
-        "failed": "发送到 T3 会话失败",
-        "inProgress": "正在发送到 T3 会话",
-        "other": "正在发送到 T3 会话",
-        "stopped": "已停止发送到 T3 会话"
+        "completed": "已发送到 CajuCode 会话",
+        "declined": "已拒绝发送到 CajuCode 会话",
+        "failed": "发送到 CajuCode 会话失败",
+        "inProgress": "正在发送到 CajuCode 会话",
+        "other": "正在发送到 CajuCode 会话",
+        "stopped": "已停止发送到 CajuCode 会话"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "8f499b78f7b85a5f": [
     [
       "status",
       "select",
       {
-        "completed": "已等待 T3 会话",
-        "declined": "已拒绝等待 T3 会话",
-        "failed": "等待 T3 会话失败",
-        "inProgress": "正在等待 T3 会话",
-        "other": "正在等待 T3 会话",
-        "stopped": "已停止等待 T3 会话"
+        "completed": "已等待 CajuCode 会话",
+        "declined": "已拒绝等待 CajuCode 会话",
+        "failed": "等待 CajuCode 会话失败",
+        "inProgress": "正在等待 CajuCode 会话",
+        "other": "正在等待 CajuCode 会话",
+        "stopped": "已停止等待 CajuCode 会话"
       }
     ]
   ],
@@ -3889,17 +3889,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "b155cd7e34fcd4ba": [
     [
       "status",
       "select",
       {
-        "completed": "已请求中断 T3 会话",
-        "declined": "已拒绝中断 T3 会话",
-        "failed": "中断 T3 会话失败",
-        "inProgress": "正在中断 T3 会话",
-        "other": "正在中断 T3 会话",
-        "stopped": "已停止中断 T3 会话"
+        "completed": "已请求中断 CajuCode 会话",
+        "declined": "已拒绝中断 CajuCode 会话",
+        "failed": "中断 CajuCode 会话失败",
+        "inProgress": "正在中断 CajuCode 会话",
+        "other": "正在中断 CajuCode 会话",
+        "stopped": "已停止中断 CajuCode 会话"
       }
     ]
   ],
@@ -4547,17 +4547,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "78800661bbbd8523": [
     [
       "status",
       "select",
       {
-        "completed": "已更新 T3 会话元数据",
-        "declined": "已拒绝更新 T3 会话元数据",
-        "failed": "更新 T3 会话元数据失败",
-        "inProgress": "正在更新 T3 会话元数据",
-        "other": "正在更新 T3 会话元数据",
-        "stopped": "已停止更新 T3 会话元数据"
+        "completed": "已更新 CajuCode 会话元数据",
+        "declined": "已拒绝更新 CajuCode 会话元数据",
+        "failed": "更新 CajuCode 会话元数据失败",
+        "inProgress": "正在更新 CajuCode 会话元数据",
+        "other": "正在更新 CajuCode 会话元数据",
+        "stopped": "已停止更新 CajuCode 会话元数据"
       }
     ]
   ],
@@ -4958,10 +4958,10 @@
   "7c299a7ec747a7e5": "此链接指向 CajuCode 无法读取的 pull request。",
   "7e2a2a42f64ae9aa": "此链接不包含提示词。",
   "47049d0bfe2c9875": "此链接指向 CajuCode 无法读取的仓库。",
-  "f6dd82054d2c8b75": [
+  "ad8954df507bdaf7": [
     "停止录音后，",
     ["environment"],
-    " 会将录音发送至 OpenRouter。OpenRouter 决定由谁运行模型。T3 会请求不保留数据；你的 OpenRouter 账户可能允许出于安全目的保留数据。"
+    " 会将录音发送至 OpenRouter。OpenRouter 决定由谁运行模型。CajuCode 会请求不保留数据；你的 OpenRouter 账户可能允许出于安全目的保留数据。"
   ],
   "3dddfb8a85fbfab9": [
     "停止后，",
@@ -5006,15 +5006,15 @@
   "40c8e225eed10ca7": "更新定时任务",
   "0e50139ae52e8574": "删除定时任务",
   "426e688beafeafb5": "请求凭据",
-  "65c6ae1b8c479bd9": "创建 T3 会话",
-  "0bf893cf81f4d690": "启动 T3 会话",
-  "991645bf3b64de7e": "列出 T3 会话",
-  "fd3ad10da61be23e": "读取 T3 会话",
-  "a4ec28193a956093": "发送到 T3 会话",
-  "aff5dac41c1f2c66": "等待 T3 会话",
+  "56f6f3ec41b3529b": "创建 CajuCode 会话",
+  "a69dc49d524ed1c3": "启动 CajuCode 会话",
+  "4aae35866948b86b": "列出 CajuCode 会话",
+  "01ecd6580932edac": "读取 CajuCode 会话",
+  "3ff721e54fb29104": "发送到 CajuCode 会话",
+  "18efd153b1426af9": "等待 CajuCode 会话",
   "6c0f36e93d8e8707": "停止工作流",
   "ad9eee7524568002": "更新后台等待",
-  "19b48fcc52328f1a": "中断 T3 会话",
+  "3bda91cbe130dbf2": "中断 CajuCode 会话",
   "c2df5bdda884d8bc": "将会话移交给 Git 工作树",
   "d27ed5407327d529": "获取会话工作树状态",
   "fc504215ae399b8d": "获取预览浏览器状态",
@@ -5061,7 +5061,7 @@
   "b8f026420851a65e": "搜索会话内容",
   "5f92fd5ae0997594": "读取会话传输",
   "51dba0dc3fafe4af": "整理会话",
-  "aabc7679b1936396": "更新 T3 会话元数据",
+  "067c65dbef437bba": "更新 CajuCode 会话元数据",
   "bfe15d7f26aa7012": "列出工作区分支",
   "509b376752a0aaac": "列出预览标签页",
   "289a225a6b746ff3": "关闭预览标签页",
@@ -7654,7 +7654,7 @@
   "5bbacca51fb6de81": ["无法准备 SSH 环境：", ["message"]],
   "7961921fa0027283": "SSH 环境没有签发配对凭据。",
   "5f186df546f1f73c": ["该主机连接到的是另一台机器 ", ["label"], "。请将其作为单独的环境添加。"],
-  "186bde8b19db986f": [
+  "1ff91a4caa166534": [
     ["label"],
     " 运行的是 CajuCode ",
     ["serverVersion"],
@@ -7662,7 +7662,7 @@
     ["appVersion"],
     "，该服务器无法接受其配对。请重启 ",
     ["label"],
-    " 上的 T3 服务器使其运行 ",
+    " 上的 CajuCode 服务器使其运行 ",
     ["appVersion"],
     "，然后重试。"
   ],
@@ -14153,7 +14153,7 @@
   "20f3cb39c1f669d7": "无法停用 ACP 提供方",
   "47d6ece51d3ebbb2": "无法退出 ACP 智能体登录",
   "d625821545e3ae43": "原生运行实例",
-  "d92270ccb20ba9fd": "将智能体的原生运行实例导入 T3 会话并继续。",
+  "1c47ce420d36e266": "将智能体的原生运行实例导入 CajuCode 会话并继续。",
   "e516960215bf709e": "请先添加项目，再导入运行实例。",
   "8b3cdd5bc557db66": "正在退出登录",
   "5271f62a8c9e39ef": "退出登录",
@@ -14882,7 +14882,7 @@
   "90f46dbf8782cfde": "连接",
   "2c2103f711ffceb5": "尝试在浏览器中登录",
   "f2400365e53495c3": "其他连接方式",
-  "90ad13e5c4703e22": "使用 T3 桌面版自动返回",
+  "824d2ddd9102e2c5": "使用 CajuCode 桌面版自动返回",
   "ee07cdc25d1562d0": "更新 Codex",
   "c4e68ca143d1cb28": "切换账户",
   "d356add77d113720": "断开连接",
@@ -15265,7 +15265,7 @@
   "d489f6ab9a0ef0cd": "资源历史",
   "2f19f17367b3ab23": "刷新资源历史",
   "cb4cf9fd738f6d4d": "CPU 时间",
-  "4721d7f4ca1f7953": "所选时段内，T3 服务器根进程及其后代进程实际使用 CPU 的估算时长。仅在采样进程使用 CPU 时累加，旧样本会随时段移动而移出。",
+  "e56ebc5778a456ca": "所选时段内，CajuCode 服务器根进程及其后代进程实际使用 CPU 的估算时长。仅在采样进程使用 CPU 时累加，旧样本会随时段移动而移出。",
   "683c45c1912cd9de": "样本数",
   "c3b9d0afcb711282": "服务器保存在内存中的进程样本。仅在诊断页面打开时采样，服务器重启后清空。",
   "6fc1033f8bf7f4ed": "间隔",
@@ -15942,7 +15942,7 @@
   "7649181bd2173f19": "自动",
   "a0027242afc82925": "智能体不会向 T3 团队发送反馈。",
   "3aba6cf46a630a0b": "当你要求时，智能体会向你展示一份关于 CajuCode 的简短报告，经你批准后发送给 T3 团队。",
-  "48340ee2bc9437c1": "智能体还会主动报告自己遇到的 CajuCode 问题，例如 T3 工具运行失败。",
+  "94d5b26715f8423c": "智能体还会主动报告自己遇到的 CajuCode 问题，例如 CajuCode 工具运行失败。",
   "9d32746c0e493ffb": "测试版",
   "305873990baf4738": "将侧边栏会话按项目文件夹分组。置顶会话保留在顶部，已暂缓和已收尾会话显示在文件夹下方。",
   "ccc1e5c173b087a2": "简洁侧边栏（按项目分组）",
@@ -15951,7 +15951,7 @@
   "53d1365efb943e75": "与访客共享会话，访客可在浏览器中实时查看，并发送需要你批准的消息。登录 T3 Connect 后即可使用访客链接。",
   "8d64869059ad6f90": "访客链接",
   "1c1929d5704758d3": "关联环境",
-  "612cd1682e2c6ea7": "从此服务器 T3 主目录下 workflows 文件夹中的文件运行多步骤工作流。可从命令面板打开。关闭期间，该文件夹中的内容都不会运行；运行会等到重新开启后继续。",
+  "6cb1dc287704c0e4": "从此服务器 CajuCode 主目录下 workflows 文件夹中的文件运行多步骤工作流。可从命令面板打开。关闭期间，该文件夹中的内容都不会运行；运行会等到重新开启后继续。",
   "b43641ed4dc3539a": "工作流",
   "1740c3938dd7faa9": "每个工作流在历史中保留的已跳过运行数量。较早的已跳过运行会被删除；执行过操作的运行始终保留。",
   "a8db80235fa5f820": "将保留的已跳过运行数重置为默认值",
@@ -15960,7 +15960,7 @@
   "1fdf38562bbcf86e": "Claude 或 Codex 完成一轮回复后，在空输入框中预测下一条消息。按 Tab 使用它。每次预测都会在你的套餐上产生一次额外的缓存请求。需要 Codex 0.165+。Claude 会话在重启后更新。",
   "ab8c13ed56c1c28b": "建议下一条提示词",
   "a9a30551ce8c448f": "Simlock 设备主机",
-  "852caba091be79ab": "在 Mac 上，从缓存在 T3 主目录中的工作副本克隆新的工作树，无需逐个写入每个文件。无法使用时改为 Git 的常规检出。关闭后会删除缓存。",
+  "496c6856dc9de589": "在 Mac 上，从缓存在 CajuCode 主目录中的工作副本克隆新的工作树，无需逐个写入每个文件。无法使用时改为 Git 的常规检出。关闭后会删除缓存。",
   "eaa192350a5a77de": "快速创建工作树",
   "c883c4e2a030429c": "所选机器使用的智能体反馈模式不同。",
   "81db114dcfa23e26": "智能体反馈",
@@ -16927,7 +16927,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": [["label"], " 服务器"],
+  "1da51f2212203ec1": [["label"], " 服务器"],
   "7c16da895b8f6c2a": "更新",
   "b0c86b3130480d20": ["关闭 ", ["label"]],
   "84cc62623bcaa084": ["开启 ", ["label"]],
@@ -18394,7 +18394,7 @@
   "4d6851557ad60082": "未提交的改动",
   "768b9a26068535b1": "已编辑的跟踪文件",
   "80efb3b748eec039": ["每台机器均为 ", ["counts"]],
-  "a075d846d0c9faef": "新工作树的创建位置，可选择任意磁盘，例如 D:\\worktrees 或 ~/worktrees。现有工作树的位置不变。留空时使用 T3 主目录。",
+  "ebe8a1dfc032de87": "新工作树的创建位置，可选择任意磁盘，例如 D:\\worktrees 或 ~/worktrees。现有工作树的位置不变。留空时使用 CajuCode 主目录。",
   "d8db23c37e3b4683": "重置工作树位置为默认值",
   "06488e13efb35ebc": "工作树位置",
   "95e2dbc011342486": ["减少 ", ["label"]],

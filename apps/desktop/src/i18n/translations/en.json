@@ -1,6 +1,6 @@
 {
   "ee487b4c7d3619e7": "CajuCode failed to start",
-  "eb7a98801da6a8d7": "This T3 home is unavailable",
+  "7a1b4911a1452553": "This CajuCode home is unavailable",
   "0d4569fb5cff90e0": "Checking for a newer version…",
   "be924a534cb8ecc5": ["Version ", ["version"], " is available. It can contain a fix."],
   "72dea87608e4858d": ["Update to ", ["version"]],
@@ -39,25 +39,25 @@
   "13c7261bd86a9fc9": "CajuCode will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
   "b2af6fb83790265f": "Falling back to the Windows backend so CajuCode can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "ccfd6284ae547b9d": "Another CajuCode server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server.",
-  "c4494b971b420eb1": [
-    "The CajuCode background service is using this T3 home (PID ",
+  "6e67f04a5f257754": "Another CajuCode server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's CajuCode home to each command. Then reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "21693a0c9837f1a5": [
+    "The CajuCode background service is using this CajuCode home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this CajuCode home, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "4d5d68bd4e7aced7": [
-    "The CajuCode background service is using this T3 home (PID ",
+  "f36607cd573db264": [
+    "The CajuCode background service is using this CajuCode home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this T3 home, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
+    "). Stop it with `t3 service uninstall`, passing `--base-dir` with this CajuCode home, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "e4a56c484d9214f6": [
-    "Another CajuCode server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "cf3af59f2a51f820": [
+    "Another CajuCode server (for example `t3 serve`, or one started over SSH) is using this CajuCode home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -65,8 +65,8 @@
     ["version"],
     "). If a CajuCode app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen CajuCode. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "a369258c3c4c4cc7": [
-    "Another CajuCode server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "9edfb6f87c0d893f": [
+    "Another CajuCode server (for example `t3 serve`, or one started over SSH) is using this CajuCode home (PID ",
     ["pid"],
     ", port ",
     ["port"],
