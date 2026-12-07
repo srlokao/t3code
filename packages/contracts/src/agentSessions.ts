@@ -74,9 +74,11 @@ export class AgentSessionImportProjectChangedError extends Schema.TaggedError<Ag
   }
 }
 
-export const AgentSessionListInput = Schema.Struct({
-  projectId: ProjectId,
-});
+/** A project's sessions, or those of a folder that has no project yet. */
+export const AgentSessionListInput = Schema.Union([
+  Schema.Struct({ projectId: ProjectId }),
+  Schema.Struct({ workspaceRoot: TrimmedNonEmptyString }),
+]);
 export type AgentSessionListInput = typeof AgentSessionListInput.Type;
 
 export const AgentSessionSummary = Schema.Struct({
@@ -100,6 +102,28 @@ export const AgentSessionImportResult = Schema.Struct({
   skippedCount: NonNegativeInt,
 });
 export type AgentSessionImportResult = typeof AgentSessionImportResult.Type;
+
+export const AgentSessionImportAllInput = Schema.Struct({
+  projects: Schema.Array(
+    Schema.Struct({
+      /** A scanned folder; it becomes a project when there is none for it yet. */
+      workspaceRoot: TrimmedNonEmptyString,
+      title: TrimmedNonEmptyString,
+      /** Imports only these sessions; omitted imports every session of the folder. */
+      providerSessionIds: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
+    }),
+  ),
+});
+export type AgentSessionImportAllInput = typeof AgentSessionImportAllInput.Type;
+
+export const AgentSessionImportAllResult = Schema.Struct({
+  importedCount: NonNegativeInt,
+  skippedCount: NonNegativeInt,
+  createdProjectCount: NonNegativeInt,
+  /** Folders that could not become a project. */
+  failedProjectCount: NonNegativeInt,
+});
+export type AgentSessionImportAllResult = typeof AgentSessionImportAllResult.Type;
 
 export class AgentSessionScanError extends Schema.TaggedError<AgentSessionScanError>()(
   "AgentSessionScanError",

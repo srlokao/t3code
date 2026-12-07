@@ -42,6 +42,7 @@ import {
   duplicateThread,
   forkSideChat,
   forkThreadFromRun,
+  setThreadFolder,
   setThreadTag,
   markThreadUnread,
   mergeThreadBack,
@@ -496,6 +497,12 @@ export function createThreadEnvironmentAtoms<R, E>(
     setTag: createEnvironmentCommand(runtime, {
       label: "environment-data:commands:thread:set-tag",
       execute: withShellReceipt(setThreadTag),
+      scheduler,
+      concurrency,
+    }),
+    setFolder: createEnvironmentCommand(runtime, {
+      label: "environment-data:commands:thread:set-folder",
+      execute: withShellReceipt(setThreadFolder),
       scheduler,
       concurrency,
     }),

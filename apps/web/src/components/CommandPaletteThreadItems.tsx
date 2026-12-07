@@ -23,6 +23,7 @@ import {
   applyProviderInstanceSettings,
   deriveProviderInstanceEntries,
   type ProviderInstanceEntry,
+  resolvePickerInstanceId,
 } from "../providerInstances";
 import { useDelegatedUnderParent, useVisibleThreadShells } from "../state/entities";
 import {
@@ -55,16 +56,20 @@ function useProviderEntryByEnvironmentAndInstanceId() {
   return new Map<string, ProviderInstanceEntry>(
     environments.flatMap((environment) => {
       const serverConfig = environment.serverConfig;
-      const derived = deriveProviderInstanceEntries(
+      const environmentProviders =
         providersByEnvironment.get(environment.environmentId) ??
-          (environment.environmentId === primaryEnvironmentId ? providers : []),
-      );
+        (environment.environmentId === primaryEnvironmentId ? providers : []);
+      const derived = deriveProviderInstanceEntries(environmentProviders);
       const entries = serverConfig
         ? applyProviderInstanceSettings(derived, serverConfig.settings, null)
         : derived;
-      return entries.map(
-        (entry) => [`${environment.environmentId}:${entry.instanceId}`, entry] as const,
-      );
+      const entryById = new Map(entries.map((entry) => [entry.instanceId, entry]));
+      // A thread that ran on an extra account shows its pool's primary, as the picker does.
+      return entries.map((entry) => {
+        const primaryId = resolvePickerInstanceId(environmentProviders, entry.instanceId);
+        const shown = (primaryId && entryById.get(primaryId)) ?? entry;
+        return [`${environment.environmentId}:${entry.instanceId}`, shown] as const;
+      });
     }),
   );
 }

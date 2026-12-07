@@ -53,11 +53,10 @@ import { useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";
 import {
   canTurnThreadIntoProject,
-  readThreadCategories,
+  readThreadFolderMenu,
   useThreadActions,
 } from "./useThreadActions";
-import { requestThreadCategoryName } from "../components/ThreadCategoryDialog";
-import { threadCategory } from "@t3tools/client-runtime/state/thread-categories";
+import { requestThreadFolderName } from "../components/ThreadFolderNameDialog";
 
 function failureToast(title: string, error: unknown) {
   toastManager.add(
@@ -100,7 +99,8 @@ export function useThreadActionMenu(input: {
     markThreadUnread,
     turnThreadIntoProject,
     duplicateThread,
-    setThreadCategory,
+    setThreadFolder,
+    moveThreadToNewFolder,
   } = useThreadActions();
   const regenerateThreadTitle = useOrchestrationCommand(threadEnvironment.regenerateTitle, {
     reportFailure: false,
@@ -166,7 +166,8 @@ export function useThreadActionMenu(input: {
       canContinueElsewhere:
         threadCanStartHandoff(thread.handoff) && readCanMoveThreads(threadRef.environmentId),
       canTurnIntoProject: canTurnThreadIntoProject(threadRef),
-      category: { current: threadCategory(thread.source.tags), available: readThreadCategories() },
+      // The sidebar groups by project thread folders, which hide categories, so it offers folders.
+      folder: readThreadFolderMenu(threadRef),
     });
     const run = async (action: ThreadActionMenuId) => {
       const api = readLocalApi();
@@ -209,9 +210,9 @@ export function useThreadActionMenu(input: {
           failureToast(title, squashAtomCommandFailure(result));
         }
       };
-      if (action.startsWith("category-set:")) {
-        await reportFailure(m(msg("Failed to update category")), () =>
-          setThreadCategory(threadRef, action.slice("category-set:".length)),
+      if (action.startsWith("folder-set:")) {
+        await reportFailure(m(msg("Failed to move thread")), () =>
+          setThreadFolder(threadRef, action.slice("folder-set:".length)),
         );
         return;
       }
@@ -224,17 +225,17 @@ export function useThreadActionMenu(input: {
             duplicateThread(threadRef),
           );
           return;
-        case "category-new": {
-          const name = await requestThreadCategoryName();
+        case "folder-new": {
+          const name = await requestThreadFolderName("create");
           if (name === null) return;
-          await reportFailure(m(msg("Failed to update category")), () =>
-            setThreadCategory(threadRef, name),
+          await reportFailure(m(msg("Failed to move thread")), () =>
+            moveThreadToNewFolder(threadRef, name),
           );
           return;
         }
-        case "category-clear":
-          await reportFailure(m(msg("Failed to update category")), () =>
-            setThreadCategory(threadRef, null),
+        case "folder-clear":
+          await reportFailure(m(msg("Failed to move thread")), () =>
+            setThreadFolder(threadRef, null),
           );
           return;
         case "project-settings": {

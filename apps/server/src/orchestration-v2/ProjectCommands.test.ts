@@ -1,5 +1,11 @@
 import { assert, describe, it } from "@effect/vitest";
-import { CommandId, EventId, ProjectId, type ProjectScript } from "@t3tools/contracts";
+import {
+  CommandId,
+  EventId,
+  ProjectId,
+  type ProjectScript,
+  type ProjectThreadFolder,
+} from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 
@@ -25,6 +31,7 @@ const row = (overrides: Partial<ProjectRow> = {}): ProjectRow => ({
   projectIcon: null,
   scripts: [],
   trackedFolders: [],
+  threadFolders: [],
   pinnedAt: null,
   archivedAt: null,
   createdAt: "2026-01-01T00:00:00.000Z",
@@ -111,6 +118,40 @@ describe("planProjectCommand", () => {
     const untouched = update(organized, {});
     assert.notProperty(untouched, "pinnedAt");
     assert.notProperty(untouched, "archivedAt");
+  });
+
+  it("stores nested thread folders and rejects repeated ids and cycles", () => {
+    const update = (threadFolders: ReadonlyArray<ProjectThreadFolder>) =>
+      plan(
+        {
+          type: "project.meta.update",
+          commandId: CommandId.make("cmd-thread-folders"),
+          projectId,
+          threadFolders,
+        },
+        { project: row() },
+      );
+    const nested = [
+      { id: "work", name: "Work", parentId: null },
+      { id: "bugs", name: "Bugs", parentId: "work" },
+      // A parent that is gone means the root.
+      { id: "orphan", name: "Orphan", parentId: "deleted" },
+    ];
+    assert.deepEqual(payloadOf(update(nested)).threadFolders, nested);
+    assert.deepEqual(payloadOf(update([])).threadFolders, []);
+    assert.equal(
+      failureOf(update([nested[0]!, { ...nested[0]!, name: "Again" }]))._tag,
+      "ProjectCommandInvariantError",
+    );
+    assert.equal(
+      failureOf(
+        update([
+          { id: "a", name: "A", parentId: "b" },
+          { id: "b", name: "B", parentId: "a" },
+        ]),
+      )._tag,
+      "ProjectCommandInvariantError",
+    );
   });
 
   it("records tracked folders on create and replaces them on update", () => {

@@ -1,14 +1,12 @@
 import { useEffect, useId, useState } from "react";
 import { T, useGT } from "gt-react";
 import { create } from "zustand";
-import { normalizeThreadCategory } from "@t3tools/client-runtime/state/thread-categories";
 
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import {
   Dialog,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogPanel,
@@ -16,13 +14,22 @@ import {
   DialogTitle,
 } from "./ui/dialog";
 
-type Request = { readonly resolve: (name: string | null) => void };
+const MAX_FOLDER_NAME_LENGTH = 80;
+
+type Request = {
+  readonly mode: "create" | "rename";
+  readonly initialName: string;
+  readonly resolve: (name: string | null) => void;
+};
 const useRequest = create<{ request: Request | null }>(() => ({ request: null }));
 
-/** Asks for a new category name; null when the user cancels. */
-export function requestThreadCategoryName(): Promise<string | null> {
+/** Asks for a thread folder's name; null when the user cancels. */
+export function requestThreadFolderName(
+  mode: Request["mode"],
+  initialName = "",
+): Promise<string | null> {
   useRequest.getState().request?.resolve(null);
-  return new Promise((resolve) => useRequest.setState({ request: { resolve } }));
+  return new Promise((resolve) => useRequest.setState({ request: { mode, initialName, resolve } }));
 }
 
 function finish(name: string | null) {
@@ -31,17 +38,17 @@ function finish(name: string | null) {
   request?.resolve(name);
 }
 
-export function ThreadCategoryDialogHost() {
+export function ThreadFolderNameDialogHost() {
   const request = useRequest((state) => state.request);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- resolves a pending category request with null when the dialog host unmounts
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- resolves a pending folder name request with null when the dialog host unmounts
   useEffect(() => () => finish(null), []);
-  return request ? <ThreadCategoryDialog /> : null;
+  return request ? <ThreadFolderNameDialog request={request} /> : null;
 }
 
-function ThreadCategoryDialog() {
+function ThreadFolderNameDialog({ request }: { readonly request: Request }) {
   const gt = useGT();
   const id = useId();
-  const [name, setName] = useState("");
+  const [name, setName] = useState(request.initialName);
   const [error, setError] = useState<string | null>(null);
   return (
     <Dialog
@@ -55,21 +62,18 @@ function ThreadCategoryDialog() {
           className="flex min-h-0 flex-col"
           onSubmit={(event) => {
             event.preventDefault();
-            const category = normalizeThreadCategory(name);
-            if (category === null) {
-              setError(gt`Enter a name of up to 55 characters.`);
+            const trimmed = name.trim();
+            if (trimmed.length === 0 || trimmed.length > MAX_FOLDER_NAME_LENGTH) {
+              setError(gt`Enter a name of up to ${{ count: MAX_FOLDER_NAME_LENGTH }} characters.`);
               return;
             }
-            finish(category);
+            finish(trimmed);
           }}
         >
           <DialogHeader>
             <DialogTitle>
-              <T>New category</T>
+              {request.mode === "create" ? <T>New folder</T> : <T>Rename folder</T>}
             </DialogTitle>
-            <DialogDescription>
-              <T>Threads in a category are grouped together in the sidebar.</T>
-            </DialogDescription>
           </DialogHeader>
           <DialogPanel>
             <div className="flex flex-col gap-2">
@@ -94,7 +98,7 @@ function ThreadCategoryDialog() {
               <T>Cancel</T>
             </Button>
             <Button type="submit">
-              <T>Add to category</T>
+              {request.mode === "create" ? <T>Create folder</T> : <T>Rename</T>}
             </Button>
           </DialogFooter>
         </form>

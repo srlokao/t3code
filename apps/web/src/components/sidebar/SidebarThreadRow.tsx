@@ -658,6 +658,8 @@ type SidebarThreadRowProps = {
   // "folder" is a one-line row inside a boring sidebar project folder;
   // "folder-multiline" adds the card's top and bottom line items under it.
   variant: "card" | "slim" | "folder" | "folder-multiline";
+  /** Nesting depth under thread folders inside a project folder. */
+  indent?: number | undefined;
   layout: SidebarRowLayout;
   navigationParent?: string | undefined;
   variantAction: SidebarSweepAction;
@@ -1725,6 +1727,11 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         data-thread-item={threadKey}
         {...sortableRootProps}
         {...(fileDropHandlers ?? {})}
+        style={
+          props.indent
+            ? { ...sortableRootProps.style, paddingInlineStart: `${props.indent * 0.75}rem` }
+            : sortableRootProps.style
+        }
         className={cn(
           "list-none [content-visibility:auto] [contain-intrinsic-size:auto_--spacing(9)]",
           metaLine !== null && multiline && "[contain-intrinsic-size:auto_--spacing(13.5)]",

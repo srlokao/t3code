@@ -1,3 +1,4 @@
+import { useDroppable } from "@dnd-kit/core";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
 import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { groupIconFallbacks } from "@t3tools/client-runtime/state/project-grouping";
@@ -14,6 +15,7 @@ import { resolveSidebarFolderDot, resolveThreadLastVisitedAt } from "../Sidebar.
 import { ProjectFavicon } from "../ProjectFavicon";
 import { Button } from "../ui/button";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { threadFolderDropId, type ThreadFolderDropData } from "./SidebarThreadFolderRow";
 
 const FOLDER_DOT_CLASS_NAME = {
   attention: "bg-warning",
@@ -71,10 +73,23 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
       )
     : null;
   const hasCount = collapsed && hiddenThreads.length > 0;
+  // Dropping a thread on the project takes it out of its thread folder.
+  const { setNodeRef, isOver } = useDroppable({
+    id: threadFolderDropId(group.projectKey, null),
+    data: {
+      threadFolderDrop: true,
+      projectKey: group.projectKey,
+      folder: null,
+    } satisfies ThreadFolderDropData,
+  });
   return (
     <li
+      ref={setNodeRef}
       data-testid="sidebar-project-folder"
-      className="group/project-folder relative mt-2 list-none first:mt-0"
+      className={cn(
+        "group/project-folder relative mt-2 list-none rounded-(--control-radius) first:mt-0",
+        isOver && "bg-sidebar-row-hover ring-1 ring-inset ring-ring",
+      )}
     >
       <button
         type="button"

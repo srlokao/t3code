@@ -19,6 +19,7 @@ import {
   type ProjectId,
   type ProjectIconOverride,
   type ProjectScript,
+  type ProjectThreadFolder,
   type ProjectTrackedFolder,
   type ProviderApprovalDecision,
   type ProviderInteractionMode,
@@ -85,6 +86,8 @@ export interface UpdateProjectInput extends CommandMetadata {
   /** Added to, and removed by path from, the list as the server has it. */
   readonly trackFolders?: ReadonlyArray<ProjectTrackedFolder>;
   readonly untrackFolders?: ReadonlyArray<string>;
+  /** Replaces the whole list of the project's thread folders. */
+  readonly threadFolders?: ReadonlyArray<ProjectThreadFolder>;
   readonly pinned?: boolean;
   readonly archived?: boolean;
 }
@@ -523,6 +526,7 @@ export const updateProject = Effect.fn("EnvironmentCommands.updateProject")(func
     ...(input.trackedFolders === undefined ? {} : { trackedFolders: input.trackedFolders }),
     ...(input.trackFolders === undefined ? {} : { trackFolders: input.trackFolders }),
     ...(input.untrackFolders === undefined ? {} : { untrackFolders: input.untrackFolders }),
+    ...(input.threadFolders === undefined ? {} : { threadFolders: input.threadFolders }),
     ...(input.pinned === undefined ? {} : { pinned: input.pinned }),
     ...(input.archived === undefined ? {} : { archived: input.archived }),
   });
@@ -1233,6 +1237,23 @@ export const setThreadTag = Effect.fn("EnvironmentCommands.setThreadTag")(functi
     threadId: input.threadId,
     tag: input.tag,
     tagged: input.tagged,
+  });
+});
+
+export interface SetThreadFolderInput extends CommandMetadata {
+  readonly threadId: ThreadId;
+  /** A thread folder of the thread's project, or null for the project root. */
+  readonly folderId: string | null;
+}
+
+export const setThreadFolder = Effect.fn("EnvironmentCommands.setThreadFolder")(function* (
+  input: SetThreadFolderInput,
+) {
+  return yield* dispatch({
+    type: "thread.folder.set",
+    commandId: yield* allocateCommandId(input),
+    threadId: input.threadId,
+    folderId: input.folderId,
   });
 });
 

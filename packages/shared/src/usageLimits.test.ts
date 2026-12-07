@@ -114,6 +114,25 @@ describe("new thread model fallback", () => {
       }).selection,
     ).toEqual(selection);
   });
+  it("keeps the default while another account in its pool has room", () => {
+    const extra = provider({
+      instanceId: ProviderInstanceId.make("codex_2"),
+      accountOf: selection.instanceId,
+    });
+    const providers = [limited, extra, available];
+    expect(resolveNewThreadModelSelection({ ...defaults, providers }).selection).toEqual(selection);
+    const laterReset = { ...window, usedPercent: 100, resetsAt: "2026-09-03T18:00:00.000Z" };
+    const exhaustedExtra = {
+      ...extra,
+      usageLimits: { checkedAt: limited.checkedAt, windows: [laterReset] },
+    };
+    const resolved = resolveNewThreadModelSelection({
+      ...defaults,
+      providers: [limited, exhaustedExtra, available],
+    });
+    expect(resolved.selection).toEqual(fallback);
+    expect(resolved.fallback?.resetsAt).toBe(window.resetsAt);
+  });
   it.each([undefined, "invalid"])("treats an unknown reset as exhausted: %s", (resetsAt) => {
     expect(
       exhaustedUsageWindow(

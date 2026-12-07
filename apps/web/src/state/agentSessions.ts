@@ -22,3 +22,8 @@ export const agentSessionList = createEnvironmentRpcCommand(connectionAtomRuntim
   label: "environment-data:agent-sessions:list",
   tag: WS_METHODS.agentSessionsList,
 });
+
+export const agentSessionImportAll = createEnvironmentRpcCommand(connectionAtomRuntime, {
+  label: "environment-data:agent-sessions:import-all",
+  tag: WS_METHODS.agentSessionsImportAll,
+});

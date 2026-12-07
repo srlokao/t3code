@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { accountPoolInstanceIds, isAccountPoolMember } from "./accountPool.ts";
+import {
+  accountPoolInstanceIds,
+  claudeExtraAccountInstance,
+  isAccountPoolMember,
+  nextClaudeAccountNumber,
+  standaloneClaudeAccountInstance,
+} from "./accountPool.ts";
 import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 
 const account = (
@@ -91,5 +97,56 @@ describe("account pools", () => {
       account("claude_home", { accountOf: "claude" }),
     ];
     expect(accountPoolInstanceIds(providers, id("claude"))).toEqual(["claude", "claude_home"]);
+  });
+});
+
+describe("Claude extra accounts", () => {
+  it("numbers a new extra account after the taken ones", () => {
+    expect(nextClaudeAccountNumber(new Set())).toBe(2);
+    expect(
+      nextClaudeAccountNumber(new Set(["claudeAgent", "claudeAgent_2", "claudeAgent_3"])),
+    ).toBe(4);
+  });
+
+  it("keeps a separate Claude home as the extra account's home", () => {
+    expect(
+      claudeExtraAccountInstance({
+        instanceId: ProviderInstanceId.make("claudeAgent_work"),
+        instance: {
+          driver: ProviderDriverKind.make("claudeAgent"),
+          config: { homePath: "~/.claude-work" },
+        },
+        primaryInstanceId: ProviderInstanceId.make("claudeAgent"),
+      }),
+    ).toEqual({
+      driver: "claudeAgent",
+      accountOf: "claudeAgent",
+      config: { homePath: "", accountHomePath: "~/.claude-work" },
+    });
+  });
+
+  it("defaults the extra account's home to its own folder", () => {
+    expect(
+      claudeExtraAccountInstance({
+        instanceId: ProviderInstanceId.make("claudeAgent_work"),
+        instance: { driver: ProviderDriverKind.make("claudeAgent") },
+        primaryInstanceId: ProviderInstanceId.make("claudeAgent"),
+      }).config,
+    ).toEqual({ homePath: "", accountHomePath: "~/.cajucode/claude-accounts/claudeAgent_work" });
+  });
+
+  it("makes an extra account a separate provider on its own home", () => {
+    expect(
+      standaloneClaudeAccountInstance({
+        driver: ProviderDriverKind.make("claudeAgent"),
+        displayName: "Claude 2",
+        accountOf: ProviderInstanceId.make("claudeAgent"),
+        config: { homePath: "", accountHomePath: "~/.cajucode/claude-accounts/claudeAgent_2" },
+      }),
+    ).toEqual({
+      driver: "claudeAgent",
+      displayName: "Claude 2",
+      config: { homePath: "~/.cajucode/claude-accounts/claudeAgent_2" },
+    });
   });
 });

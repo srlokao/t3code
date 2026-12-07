@@ -35,8 +35,13 @@ import { ListActionRow as SettingsActionRow } from "../../components/ui/ListActi
 import { useSettingsEnvironmentMenu } from "./components/SettingsEnvironmentFilterHeader";
 import { SettingsScreen } from "./components/SettingsScreen";
 import { SettingsSection } from "./components/SettingsSection";
-import { AddClaudeAccount, ClaudeAccount } from "./ClaudeAccounts";
-import { CLAUDE_DRIVER } from "./claude-accounts";
+import { AddClaudeAccount, ClaudeAccount, useProviderInstanceMutation } from "./ClaudeAccounts";
+import {
+  CLAUDE_DRIVER,
+  DEFAULT_CLAUDE_INSTANCE_ID,
+  groupAccountPools,
+  planClaudePoolMembership,
+} from "./claude-accounts";
 import { useSettingsEnvironmentFilter, type SettingsTarget } from "./settings-environment-filter";
 
 export function SettingsProviderAccountsRouteScreen() {
@@ -91,7 +96,9 @@ function EnvironmentProviders({
   readonly environment: SettingsTarget;
   readonly providers: ReadonlyArray<ServerProvider>;
 }) {
-  const accounts = providers.filter(canManageProvider);
+  const accounts = groupAccountPools(providers).filter(({ provider }) =>
+    canManageProvider(provider),
+  );
   // Claude has no in-app sign-in; each account is its own instance on a signed-in config folder.
   const claudeAccounts = providers.filter(
     (provider) => provider.driver === CLAUDE_DRIVER && !canManageProvider(provider),
@@ -102,11 +109,19 @@ function EnvironmentProviders({
   );
   return (
     <>
-      {accounts.map((provider, index) => (
+      {accounts.map(({ provider, accountOf }, index) => (
         <ProviderAccount
           key={provider.instanceId}
           environment={environment}
           provider={provider}
+          accountOf={accountOf}
+          canJoinPool={
+            canAddClaude &&
+            provider.driver === CLAUDE_DRIVER &&
+            accountOf === null &&
+            provider.instanceId !== DEFAULT_CLAUDE_INSTANCE_ID &&
+            providers.some((candidate) => candidate.instanceId === DEFAULT_CLAUDE_INSTANCE_ID)
+          }
           divider={index > 0}
         />
       ))}
@@ -118,7 +133,7 @@ function EnvironmentProviders({
       {claudeAccounts.map((provider) => (
         <ClaudeAccount key={provider.instanceId} environment={environment} provider={provider} />
       ))}
-      {canAddClaude ? <AddClaudeAccount environment={environment} /> : null}
+      {canAddClaude ? <AddClaudeAccount environment={environment} providers={providers} /> : null}
     </>
   );
 }
@@ -142,10 +157,15 @@ function canManageProvider(provider: ServerProvider) {
 function ProviderAccount({
   environment,
   provider,
+  accountOf,
+  canJoinPool,
   divider,
 }: {
   readonly environment: SettingsTarget;
   readonly provider: ServerProvider;
+  /** The pool primary this provider is an extra account of. */
+  readonly accountOf: ServerProvider | null;
+  readonly canJoinPool: boolean;
   readonly divider: boolean;
 }) {
   const gt = useGT();
@@ -160,6 +180,7 @@ function ProviderAccount({
   const cancel = useAtomCommand(serverEnvironment.cancelProviderAuth, options);
   const logout = useAtomCommand(serverEnvironment.logoutProviderAuth, options);
   const removeMethod = useAtomCommand(serverEnvironment.removeProviderAuthMethod, options);
+  const pool = useProviderInstanceMutation(environment);
   const canRemoveMethod = useAtomValue(
     serverEnvironment.removeProviderAuthMethod.permissionAtom(environmentId),
   );
@@ -273,6 +294,43 @@ function ProviderAccount({
                 : usesCredentials
                   ? gt`Connect to load models`
                   : gt`Not signed in`;
+  const shownStatus =
+    accountOf === null
+      ? status
+      : [gt`Extra account of ${{ provider: accountOf.displayName ?? "Claude" }}`, status]
+          .filter(Boolean)
+          .join(" · ");
+  const providerInstances = environment.serverConfig.settings.providerInstances;
+  const poolActions: MenuAction[] =
+    accountOf !== null
+      ? [
+          { id: "leavePool", title: gt`Use as a separate provider` },
+          {
+            id: "removeAccount",
+            title: gt`Remove account`,
+            image: "trash",
+            attributes: { destructive: true },
+          },
+        ]
+      : canJoinPool
+        ? [{ id: "joinPool", title: gt`Use as an extra ${{ provider: "Claude" }} account` }]
+        : [];
+  function removeAccount() {
+    Dialog.alert(
+      gt`Remove ${{ account: name }}?`,
+      gt`Threads stop using this account. Its sign-in stays on the server.`,
+      [
+        { text: gt`Cancel`, style: "cancel" },
+        {
+          text: gt`Remove`,
+          style: "destructive",
+          onPress: () => {
+            void pool.run({ operation: "remove", instanceId });
+          },
+        },
+      ],
+    );
+  }
   // A provider with several sign-in methods picks one from a menu on the same control.
   const methodActions: MenuAction[] = methods.map((method) => ({
     id: `method:${method.id}`,
@@ -314,6 +372,11 @@ function ProviderAccount({
   }
   function onMenuAction(id: string) {
     if (id === "signOut") signOut();
+    else if (id === "joinPool" || id === "leavePool") {
+      void pool.run(
+        planClaudePoolMembership({ providerInstances, instanceId, join: id === "joinPool" }),
+      );
+    } else if (id === "removeAccount") removeAccount();
     // iOS keeps a disabled submenu's children selectable, so sign-in guards here too.
     else if (signInDisabled) return;
     else if (id.startsWith("remove:")) {
@@ -330,7 +393,7 @@ function ProviderAccount({
       ? [
           {
             id: "change",
-            title: gt`Change account`,
+            title: signedIn ? gt`Change account` : gt`Sign in`,
             image: "person.crop.circle",
             attributes: { disabled: signInDisabled },
             ...(methodActions.length > 1
@@ -354,80 +417,86 @@ function ProviderAccount({
           },
         ]
       : []),
+    ...poolActions,
   ];
-  const trailing = pending ? (
-    <View className="h-11 w-11 items-center justify-center">
-      <AppActivityIndicator colorClassName="accent-icon" />
-    </View>
-  ) : needsExternalSetup && provider.setup?.documentationUrl ? (
-    <ControlPill
-      variant="pill"
-      label={gt`Docs`}
-      onPress={() => {
-        void tryOpenExternalUrl(provider.setup!.documentationUrl!).then((opened) => {
-          if (!opened) setError(gt`Could not open the provider docs.`);
-        });
-      }}
-    />
-  ) : active && state?.flowId ? (
-    <ControlPill
-      variant="pill"
-      label={gt`Cancel`}
-      accessibilityLabel={gt`Cancel ${{ provider: name }} sign-in`}
-      disabled={disabled}
-      onPress={() => {
-        void run(() => cancel({ environmentId, input: { instanceId, flowId: state.flowId! } }));
-      }}
-    />
-  ) : signedIn && !active && accountActions.length > 0 ? (
-    <Menu
-      accessible
-      accessibilityRole="button"
-      accessibilityLabel={gt`${{ provider: name }} account options`}
-      title={name}
-      actions={accountActions}
-      onPressAction={({ nativeEvent }) => onMenuAction(nativeEvent.event)}
-    >
-      <ControlPill icon="ellipsis" accessibilityLabel={gt`${{ provider: name }} account options`} />
-    </Menu>
-  ) : canSignIn && !signedIn && methodActions.length > 1 && !signInDisabled ? (
-    <Menu
-      accessible
-      accessibilityRole="button"
-      accessibilityLabel={gt`Sign in to ${{ provider: name }}`}
-      title={gt`Sign in with`}
-      actions={[...methodActions, ...removeActions]}
-      onPressAction={({ nativeEvent }) => onMenuAction(nativeEvent.event)}
-    >
+  const trailing =
+    pending || pool.pending ? (
+      <View className="h-11 w-11 items-center justify-center">
+        <AppActivityIndicator colorClassName="accent-icon" />
+      </View>
+    ) : needsExternalSetup && provider.setup?.documentationUrl ? (
+      <ControlPill
+        variant="pill"
+        label={gt`Docs`}
+        onPress={() => {
+          void tryOpenExternalUrl(provider.setup!.documentationUrl!).then((opened) => {
+            if (!opened) setError(gt`Could not open the provider docs.`);
+          });
+        }}
+      />
+    ) : active && state?.flowId ? (
+      <ControlPill
+        variant="pill"
+        label={gt`Cancel`}
+        accessibilityLabel={gt`Cancel ${{ provider: name }} sign-in`}
+        disabled={disabled}
+        onPress={() => {
+          void run(() => cancel({ environmentId, input: { instanceId, flowId: state.flowId! } }));
+        }}
+      />
+    ) : (signedIn || poolActions.length > 0) && !active && accountActions.length > 0 ? (
+      <Menu
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={gt`${{ provider: name }} account options`}
+        title={name}
+        actions={accountActions}
+        onPressAction={({ nativeEvent }) => onMenuAction(nativeEvent.event)}
+      >
+        <ControlPill
+          icon="ellipsis"
+          accessibilityLabel={gt`${{ provider: name }} account options`}
+        />
+      </Menu>
+    ) : canSignIn && !signedIn && methodActions.length > 1 && !signInDisabled ? (
+      <Menu
+        accessible
+        accessibilityRole="button"
+        accessibilityLabel={gt`Sign in to ${{ provider: name }}`}
+        title={gt`Sign in with`}
+        actions={[...methodActions, ...removeActions]}
+        onPressAction={({ nativeEvent }) => onMenuAction(nativeEvent.event)}
+      >
+        <ControlPill
+          variant="primary"
+          label={gt`Sign in`}
+          accessibilityLabel={gt`Sign in to ${{ provider: name }}`}
+        />
+      </Menu>
+    ) : canSignIn && !signedIn ? (
       <ControlPill
         variant="primary"
-        label={gt`Sign in`}
-        accessibilityLabel={gt`Sign in to ${{ provider: name }}`}
+        label={usesCredentials ? gt`Connect` : gt`Sign in`}
+        accessibilityLabel={
+          usesCredentials
+            ? gt`Connect to ${{ provider: name }}`
+            : gt`Sign in to ${{ provider: name }}`
+        }
+        disabled={signInDisabled}
+        onPress={() => startSignIn()}
       />
-    </Menu>
-  ) : canSignIn && !signedIn ? (
-    <ControlPill
-      variant="primary"
-      label={usesCredentials ? gt`Connect` : gt`Sign in`}
-      accessibilityLabel={
-        usesCredentials
-          ? gt`Connect to ${{ provider: name }}`
-          : gt`Sign in to ${{ provider: name }}`
-      }
-      disabled={signInDisabled}
-      onPress={() => startSignIn()}
-    />
-  ) : null;
+    ) : null;
   return (
     <View className={divider ? "border-t border-border-subtle" : undefined}>
       <View
-        className={
+        className={[
           stacked
-            ? "min-h-16 items-start gap-3 px-4 py-3"
-            : "min-h-16 flex-row items-center gap-3 px-4 py-3"
-        }
+            ? "min-h-16 items-start gap-3 py-3 pe-4"
+            : "min-h-16 flex-row items-center gap-3 py-3 pe-4",
+          accountOf === null ? "ps-4" : "ps-8",
+        ].join(" ")}
       >
-        <ProviderAccountSummary key={email} name={name} status={status} email={email} />
+        <ProviderAccountSummary key={email} name={name} status={shownStatus} email={email} />
         {trailing}
       </View>
       {interaction?.type === "deviceCode" ||
@@ -435,6 +504,7 @@ function ProviderAccount({
       interaction?.type === "credentials" ||
       showCallback ||
       error ||
+      pool.error ||
       auth.error ? (
         <View className="gap-2 px-4 pb-3">
           {interaction?.type === "deviceCode" ? (
@@ -502,9 +572,9 @@ function ProviderAccount({
               />
             </>
           ) : null}
-          {error || auth.error ? (
+          {error || pool.error || auth.error ? (
             <Text accessibilityRole="alert" className="text-danger-foreground">
-              {error ?? auth.error}
+              {error ?? pool.error ?? auth.error}
             </Text>
           ) : null}
         </View>

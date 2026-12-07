@@ -93,13 +93,15 @@ const ProjectCreateTool = Tool.make("cajucode_project_create", {
   success: Schema.Struct({ ...Project.fields, commitError: Schema.optional(Schema.String) }),
   dependencies: [...shared.dependencies, ManagedProjectFolders.ManagedProjectFolders],
 }).annotate(Tool.Destructive, true);
+// Sidebar thread folders are a client layout; keeping them out of the tool keeps agent context unchanged.
+const { threadFolders: _threadFolders, ...projectUpdateToolFields } = ProjectUpdatePayload.fields;
 const ProjectUpdateTool = Tool.make("cajucode_project_update", {
   ...shared,
   description: "Update one project's settings. Omitted fields are unchanged.",
   parameters: Schema.Struct({
     environmentId: OrchestratorMcpEnvironmentTarget,
     projectId: ProjectId,
-    ...ProjectUpdatePayload.fields,
+    ...projectUpdateToolFields,
   }),
 }).annotate(Tool.Destructive, true);
 const ProjectDeleteTool = Tool.make("cajucode_project_delete", {

@@ -4,13 +4,19 @@ import {
   deriveInstanceId,
 } from "@t3tools/client-runtime/provider-instance-ids";
 import {
+  claudeExtraAccountInstance,
   defaultInstanceIdForDriver,
+  isAccountPoolMember,
+  nextClaudeAccountNumber,
+  resolveAccountPoolPrimaryId,
+  standaloneClaudeAccountInstance,
   isManagedSettingPath,
   ProviderDriverKind,
   ProviderInstanceId,
   type ManagedPolicySummary,
   type ProviderInstanceConfig,
   type ProviderInstanceMutation,
+  type ServerProvider,
   type ServerSettings,
 } from "@t3tools/contracts";
 
@@ -80,5 +86,72 @@ export function planClaudeAccountSave(input: {
   };
   return {
     mutation: { operation: adding ? "create" : "upsert", instanceId, instance },
+  };
+}
+
+/** Providers with each pool's extra accounts right after their primary, as one group. */
+export function groupAccountPools(
+  providers: ReadonlyArray<ServerProvider>,
+): ReadonlyArray<{ readonly provider: ServerProvider; readonly accountOf: ServerProvider | null }> {
+  const byId = new Map(providers.map((provider) => [provider.instanceId, provider]));
+  return providers
+    .filter((provider) => !isAccountPoolMember(providers, provider.instanceId))
+    .flatMap((primary) => [
+      { provider: primary, accountOf: null },
+      ...providers
+        .filter(
+          (provider) =>
+            provider !== primary &&
+            resolveAccountPoolPrimaryId(providers, provider.instanceId) === primary.instanceId,
+        )
+        .map((provider) => ({ provider, accountOf: byId.get(primary.instanceId) ?? null })),
+    ]);
+}
+
+/** A new extra account of `primaryInstanceId`, on its own home; it signs in from the account row. */
+export function planClaudePoolAccount(input: {
+  readonly providerInstances: ServerSettings["providerInstances"];
+  readonly providers: ReadonlyArray<Pick<ServerProvider, "instanceId">>;
+  readonly primaryInstanceId: ProviderInstanceId;
+}): ProviderInstanceMutation {
+  const accountNumber = nextClaudeAccountNumber(
+    new Set([
+      ...Object.keys(input.providerInstances),
+      ...input.providers.map((provider) => provider.instanceId),
+    ]),
+  );
+  const instanceId = ProviderInstanceId.make(`claudeAgent_${accountNumber}`);
+  return {
+    operation: "create",
+    instanceId,
+    instance: {
+      driver: CLAUDE_DRIVER,
+      enabled: true,
+      displayName: `Claude ${accountNumber}`,
+      accountOf: input.primaryInstanceId,
+      config: { accountHomePath: `~/.cajucode/claude-accounts/${instanceId}` },
+    },
+  };
+}
+
+/** Moves a Claude instance into the default Claude's pool (`join`) or out of its pool. */
+export function planClaudePoolMembership(input: {
+  readonly providerInstances: ServerSettings["providerInstances"];
+  readonly instanceId: ProviderInstanceId;
+  readonly join: boolean;
+}): ProviderInstanceMutation {
+  const current: ProviderInstanceConfig = Object.hasOwn(input.providerInstances, input.instanceId)
+    ? input.providerInstances[input.instanceId]!
+    : { driver: CLAUDE_DRIVER };
+  return {
+    operation: "upsert",
+    instanceId: input.instanceId,
+    instance: input.join
+      ? claudeExtraAccountInstance({
+          instanceId: input.instanceId,
+          instance: current,
+          primaryInstanceId: DEFAULT_CLAUDE_INSTANCE_ID,
+        })
+      : standaloneClaudeAccountInstance(current),
   };
 }

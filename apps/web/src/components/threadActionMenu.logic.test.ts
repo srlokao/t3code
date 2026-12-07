@@ -114,6 +114,26 @@ describe("buildThreadActionMenuItems", () => {
     ).toEqual(["category-new"]);
   });
 
+  it("offers the project's folders, a new one, and removal only when filed", () => {
+    const items = buildThreadActionMenuItems({
+      ...baseState,
+      folder: {
+        current: "f2",
+        available: [
+          { id: "f1", label: "Bugs" },
+          { id: "f2", label: "Work" },
+        ],
+      },
+    });
+    const children = items.find((item) => item.id === "folder")?.children ?? [];
+    expect(children.map((child) => [child.id, child.label, child.checked ?? false])).toEqual([
+      ["folder-set:f1", "Bugs", false],
+      ["folder-set:f2", "Work", true],
+      ["folder-new", "New folder…", false],
+      ["folder-clear", "Remove from folder", false],
+    ]);
+  });
+
   it("duplicates only a thread with a completed turn", () => {
     const duplicate = (hasCompletedRun: boolean) =>
       buildThreadActionMenuItems({ ...baseState, hasCompletedRun }).find(

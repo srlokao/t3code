@@ -26,11 +26,12 @@ import {
   claudeConfigDir,
   DEFAULT_CLAUDE_INSTANCE_ID,
   planClaudeAccountSave,
+  planClaudePoolAccount,
   type ClaudeAccountDraft,
 } from "./claude-accounts";
 import type { SettingsTarget } from "./settings-environment-filter";
 
-function useProviderInstanceMutation(environment: SettingsTarget) {
+export function useProviderInstanceMutation(environment: SettingsTarget) {
   const gt = useGT();
   const mutate = useAtomCommand(serverEnvironment.mutateProviderInstance, {
     reportFailure: false,
@@ -169,9 +170,44 @@ export function ClaudeAccount({
   );
 }
 
-export function AddClaudeAccount({ environment }: { readonly environment: SettingsTarget }) {
+export function AddClaudeAccount({
+  environment,
+  providers,
+}: {
+  readonly environment: SettingsTarget;
+  readonly providers: ReadonlyArray<ServerProvider>;
+}) {
   const gt = useGT();
   const [adding, setAdding] = useState(false);
+  const { run, pending, error } = useProviderInstanceMutation(environment);
+  const primary = providers.find((provider) => provider.instanceId === DEFAULT_CLAUDE_INSTANCE_ID);
+  if (primary !== undefined) {
+    // With a Claude to pool into, a new account joins it and signs in from its own row.
+    return (
+      <View className="border-t border-border-subtle">
+        <ListActionRow
+          icon="plus"
+          label={gt`Add ${{ provider: "Claude" }} account`}
+          description={gt`Threads use whichever account has room left.`}
+          disabled={pending}
+          onPress={() => {
+            void run(
+              planClaudePoolAccount({
+                providerInstances: environment.serverConfig.settings.providerInstances,
+                providers,
+                primaryInstanceId: primary.instanceId,
+              }),
+            );
+          }}
+        />
+        {error ? (
+          <Text accessibilityRole="alert" className="px-4 pb-3 text-danger-foreground">
+            {error}
+          </Text>
+        ) : null}
+      </View>
+    );
+  }
   return (
     <View className="border-t border-border-subtle">
       {adding ? (

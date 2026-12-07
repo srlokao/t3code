@@ -13,6 +13,7 @@ import { CustomSnoozeSheet } from "./CustomSnoozeSheet";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { threadArrangementOpenAtom } from "../../state/thread-order";
 import { threadEnvironment } from "../../state/threads";
+import { projectEnvironment } from "../../state/projects";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useVisibleSecondClock } from "./use-visible-second-clock";
 import type { ThreadMoveDestination } from "./threadOrder";
@@ -1065,6 +1066,8 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   const markThreadUnread = useAtomCommand(threadEnvironment.markUnread, { reportFailure: false });
   const duplicateThread = useAtomCommand(threadEnvironment.duplicate);
   const setThreadTag = useAtomCommand(threadEnvironment.setTag);
+  const setThreadFolder = useAtomCommand(threadEnvironment.setFolder);
+  const updateProject = useAtomCommand(projectEnvironment.update);
   const handleAcknowledgeWoke = useCallback(() => {
     if (props.wokeAt === null) return;
     void visitThread({
@@ -1222,6 +1225,13 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     [gt, props.autoSettleOptOutSupported, thread.autoSettleDisabledAt],
   );
   const canTurnIntoProject = canTurnThreadIntoProject(thread);
+  const projectThreadFolders = props.project?.threadFolders;
+  const threadFolders = useMemo(
+    () => [...(projectThreadFolders ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
+    [projectThreadFolders],
+  );
+  const currentFolderId =
+    threadFolders.find((folder) => folder.id === thread.source.folderId)?.id ?? null;
   const titleMenuItems = useMemo<MenuAction[]>(
     () => [
       {
@@ -1242,7 +1252,22 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
       ...(thread.latestRun?.completedAt != null
         ? [{ id: "duplicate", title: gt`Duplicate thread`, image: "plus.square.on.square" }]
         : []),
-      { id: "category", title: gt`Category…`, image: "tag" },
+      {
+        id: "folder",
+        title: gt({ context: "submenu to move the thread into a folder" })`Folder`,
+        image: "folder",
+        subactions: [
+          ...threadFolders.map((folder) => ({
+            id: `folder-set:${folder.id}`,
+            title: folder.name,
+            state: folder.id === currentFolderId ? ("on" as const) : ("off" as const),
+          })),
+          { id: "folder-new", title: gt`New folder…` },
+          ...(currentFolderId === null
+            ? []
+            : [{ id: "folder-clear", title: gt`Remove from folder` }]),
+        ],
+      },
       ...(canTurnIntoProject
         ? [
             {
@@ -1256,9 +1281,11 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
     ],
     [
       canTurnIntoProject,
+      currentFolderId,
       gt,
       m,
       props.titleRegenerationSupported,
+      threadFolders,
       thread.latestRun,
       thread.runtime,
       isRegeneratingTitle,
@@ -1435,6 +1462,48 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
           },
         });
       }
+      if (nativeEvent.event.startsWith("folder-set:") || nativeEvent.event === "folder-clear") {
+        void setThreadFolder({
+          environmentId: thread.environmentId,
+          input: {
+            threadId: thread.id,
+            folderId:
+              nativeEvent.event === "folder-clear"
+                ? null
+                : nativeEvent.event.slice("folder-set:".length),
+          },
+        });
+      }
+      if (nativeEvent.event === "folder-new" && props.project) {
+        const project = props.project;
+        Dialog.prompt({
+          title: gt`New folder`,
+          initialValue: "",
+          confirmText: gt`Create folder`,
+          onConfirm: (value) => {
+            const name = value.trim();
+            if (name === "") return;
+            const folderId = uuidv4();
+            void (async () => {
+              const created = await updateProject({
+                environmentId: thread.environmentId,
+                input: {
+                  projectId: project.id,
+                  threadFolders: [
+                    ...(project.threadFolders ?? []),
+                    { id: folderId, name, parentId: null },
+                  ],
+                },
+              });
+              if (created._tag === "Failure") return;
+              await setThreadFolder({
+                environmentId: thread.environmentId,
+                input: { threadId: thread.id, folderId },
+              });
+            })();
+          },
+        });
+      }
       if (nativeEvent.event === "category") {
         Dialog.prompt({
           title: gt`Category`,
@@ -1534,6 +1603,9 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
       markThreadUnread,
       duplicateThread,
       setThreadTag,
+      setThreadFolder,
+      updateProject,
+      props.project,
       setCustomSnoozeOpen,
       snoozePresets,
       props.snoozePresets,

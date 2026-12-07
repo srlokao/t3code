@@ -48,6 +48,7 @@ export const projectMutationOperation = Effect.fn("projectMutationOperation")(fu
         ...(mutation.trackedFolders === undefined
           ? {}
           : { trackedFolders: mutation.trackedFolders }),
+        ...(mutation.threadFolders === undefined ? {} : { threadFolders: mutation.threadFolders }),
         ...(mutation.trackFolders === undefined ? {} : { trackFolders: mutation.trackFolders }),
         ...(mutation.untrackFolders === undefined
           ? {}

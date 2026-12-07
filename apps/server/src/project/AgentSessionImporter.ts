@@ -16,7 +16,10 @@ import {
   type AgentSessionImportInput,
   type AgentSessionImportResult,
   defaultInstanceIdForDriver,
+  type AgentSessionImportAllInput,
+  type AgentSessionImportAllResult,
   type AgentSessionListInput,
+  CommandId,
   type AgentSessionListResult,
   type AgentSessionSummary,
   type OrchestrationV2AppThread,
@@ -26,6 +29,7 @@ import {
 import { normalizeProjectPathForComparison } from "@t3tools/shared/path";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import * as Context from "effect/Context";
+import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -92,6 +96,9 @@ class AgentSessionThreadModifiedError extends Schema.TaggedError<AgentSessionThr
     return `Imported thread '${this.threadId}' already contains non-imported activity.`;
   }
 }
+
+// Folders with more sessions than this many read budgets finish on a later import.
+const MAX_IMPORT_ALL_PASSES = 50;
 
 // ACP imports read the history while holding the session-mutation lock, and an agent can
 // leave session/resume or initialize unanswered. Longer than session/load's own deadline.
@@ -162,28 +169,48 @@ const make = Effect.gen(function* () {
   const threadCommands = yield* ThreadCommandExecutor.ThreadCommandExecutor;
   const maintenance = yield* ProjectionMaintenance.ProjectionMaintenanceV2;
   const settingsService = yield* ServerSettings.ServerSettingsService;
+  const random = yield* SecureRandom.SecureRandom;
   const ceiling = settingsService.managedPolicy?.limits?.maxRuntimeMode;
-  /** The project's recent agent sessions, with those it already imported marked. */
+  const readProjectsError = (cause: unknown) =>
+    new AgentSessionScanError({ operation: "read-projects", cause });
+  /**
+   * The agent sessions of a project, with those it already imported marked, or of a folder that
+   * has no project yet. Sessions in `preferredSessionIds` are read first.
+   */
   const recentOutcomes = Effect.fn("AgentSessionImporter.recentOutcomes")(function* (
-    projectId: ProjectId,
+    target: AgentSessionListInput,
+    preferredSessionIds?: ReadonlySet<string>,
   ) {
-    const project = yield* projects.getById(projectId).pipe(
-      Effect.mapError((cause) => new AgentSessionScanError({ operation: "read-projects", cause })),
-      Effect.flatMap(
-        Option.match({
-          onNone: () =>
-            Effect.fail(new AgentSessionImportProjectNotFoundError({ projectId: projectId })),
-          onSome: Effect.succeed,
-        }),
-      ),
-    );
-    const runtimeRows = yield* runtimes
-      .list()
-      .pipe(
-        Effect.mapError(
-          (cause) => new AgentSessionScanError({ operation: "read-projects", cause }),
-        ),
-      );
+    const project =
+      "projectId" in target
+        ? yield* projects.getById(target.projectId).pipe(
+            Effect.mapError(readProjectsError),
+            Effect.flatMap(
+              Option.match({
+                onNone: () =>
+                  Effect.fail(
+                    new AgentSessionImportProjectNotFoundError({ projectId: target.projectId }),
+                  ),
+                onSome: Effect.succeed,
+              }),
+            ),
+          )
+        : Option.getOrNull(
+            yield* projects
+              .getByWorkspaceRoot(target.workspaceRoot)
+              .pipe(Effect.mapError(readProjectsError)),
+          );
+    const workspaceRoot =
+      project?.workspaceRoot ?? ("workspaceRoot" in target ? target.workspaceRoot : "");
+    if (project === null) {
+      return {
+        project,
+        workspaceRoot,
+        outcomes: scanner.recentThreads(workspaceRoot, [], preferredSessionIds),
+      };
+    }
+    const projectId = project.id;
+    const runtimeRows = yield* runtimes.list().pipe(Effect.mapError(readProjectsError));
     // The thread's project owns its transcripts: a linked worktree import records the worktree as cwd.
     // A deleted thread's transcripts are not imported any more, so the scan reads them again.
     const completedSources = (yield* Effect.forEach(runtimeRows, (runtime) => {
@@ -198,11 +225,15 @@ const make = Effect.gen(function* () {
         Effect.catch((cause) =>
           isProjectionStoreThreadNotFoundError(cause.cause)
             ? Effect.succeed([])
-            : Effect.fail(new AgentSessionScanError({ operation: "read-projects", cause })),
+            : Effect.fail(readProjectsError(cause)),
         ),
       );
     })).flat();
-    return { project, outcomes: scanner.recentThreads(project.workspaceRoot, completedSources) };
+    return {
+      project,
+      workspaceRoot,
+      outcomes: scanner.recentThreads(workspaceRoot, completedSources, preferredSessionIds),
+    };
   });
 
   const homeDir = yield* HostProcess.HomeDirectory;
@@ -302,8 +333,8 @@ const make = Effect.gen(function* () {
   const listRecentSessions = Effect.fn("AgentSessionImporter.listRecentSessions")(function* (
     input: AgentSessionListInput,
   ) {
-    const { project, outcomes } = yield* recentOutcomes(input.projectId);
-    const gemini = yield* unimportedGeminiSessions(project.workspaceRoot);
+    const { workspaceRoot, outcomes } = yield* recentOutcomes(input);
+    const gemini = yield* unimportedGeminiSessions(workspaceRoot);
     const sessions = yield* Stream.runCollect(
       outcomes.pipe(
         Stream.filterMap((outcome) =>
@@ -336,7 +367,13 @@ const make = Effect.gen(function* () {
   const importRecentAgentThreads = Effect.fn("importRecentAgentThreadsV2")(function* (
     input: AgentSessionImportInput,
   ) {
-    const { project, outcomes } = yield* recentOutcomes(input.projectId);
+    const wanted =
+      input.providerSessionIds === undefined ? null : new Set(input.providerSessionIds);
+    const resolved = yield* recentOutcomes({ projectId: input.projectId }, wanted ?? undefined);
+    const { outcomes, project } = resolved;
+    if (project === null) {
+      return yield* new AgentSessionImportProjectNotFoundError({ projectId: input.projectId });
+    }
     if (
       input.expectedWorkspaceRoot !== undefined &&
       normalizeProjectPathForComparison(project.workspaceRoot) !==
@@ -359,8 +396,6 @@ const make = Effect.gen(function* () {
               return isRuntimeModeAbove(mode, ceiling) ? ceiling : mode;
             }),
           );
-    const wanted =
-      input.providerSessionIds === undefined ? null : new Set(input.providerSessionIds);
     const importedThreadIds = new Set<ThreadId>();
     let importedCount = 0;
     let skippedCount = 0;
@@ -660,6 +695,75 @@ const make = Effect.gen(function* () {
   });
 
   /**
+   * Imports scanned folders' sessions, each folder into its project, creating the projects that
+   * are missing. A folder with no picks imports all its sessions, a read budget at a time.
+   */
+  const importAllAgentSessions = Effect.fn("AgentSessionImporter.importAll")(function* (
+    input: AgentSessionImportAllInput,
+  ) {
+    let importedCount = 0;
+    let skippedCount = 0;
+    let createdProjectCount = 0;
+    let failedProjectCount = 0;
+    for (const entry of input.projects) {
+      const projectId = ProjectId.make(yield* random.uuidV4());
+      const bootstrapped = yield* projects
+        .bootstrap({
+          projectId,
+          commandId: CommandId.make(`agent-session-import:project:${projectId}`),
+          title: entry.title,
+          workspaceRoot: entry.workspaceRoot,
+          createWorkspaceRootIfMissing: false,
+          defaultModelSelection: null,
+        })
+        .pipe(Effect.option);
+      if (Option.isNone(bootstrapped)) {
+        failedProjectCount += 1;
+        continue;
+      }
+      const { project, created } = bootstrapped.value;
+      if (created) createdProjectCount += 1;
+      const importInto = (providerSessionIds?: ReadonlyArray<string>) =>
+        importRecentAgentThreads({
+          projectId: project.id,
+          expectedWorkspaceRoot: project.workspaceRoot,
+          ...(providerSessionIds === undefined ? {} : { providerSessionIds }),
+        }).pipe(
+          Effect.catchTags({
+            AgentSessionImportProjectChangedError: () => Effect.succeed(null),
+            AgentSessionImportProjectNotFoundError: () => Effect.succeed(null),
+          }),
+        );
+      if (entry.providerSessionIds !== undefined) {
+        const result = yield* importInto(entry.providerSessionIds);
+        if (result === null) failedProjectCount += 1;
+        importedCount += result?.importedCount ?? 0;
+        skippedCount += result?.skippedCount ?? 0;
+        continue;
+      }
+      // Each pass reads a bounded batch; imported sessions free their slots for the next one.
+      for (let pass = 0; pass < MAX_IMPORT_ALL_PASSES; pass++) {
+        const result = yield* importInto();
+        if (result === null) {
+          failedProjectCount += 1;
+          break;
+        }
+        importedCount += result.importedCount;
+        if (result.importedCount === 0) {
+          skippedCount += result.skippedCount;
+          break;
+        }
+      }
+    }
+    return {
+      importedCount,
+      skippedCount,
+      createdProjectCount,
+      failedProjectCount,
+    } satisfies AgentSessionImportAllResult;
+  });
+
+  /**
    * Loading a native session replays its history only into the adapter's own
    * snapshot, so copy that snapshot into the thread as run-less history. The
    * `v1_import` origin keeps it in forks and marks the import done, so a call
@@ -757,7 +861,12 @@ const make = Effect.gen(function* () {
     return yield* commit(messages);
   });
 
-  return { importRecentAgentThreads, listRecentSessions, importNativeHistory };
+  return {
+    importRecentAgentThreads,
+    importAllAgentSessions,
+    listRecentSessions,
+    importNativeHistory,
+  };
 });
 
 type AgentSessionImporterShape = Effect.Success<typeof make>;

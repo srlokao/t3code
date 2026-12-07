@@ -4,6 +4,9 @@ import {
   AuthSettingsWriteScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
+  claudeExtraAccountInstance,
+  nextClaudeAccountNumber,
+  standaloneClaudeAccountInstance,
 } from "@t3tools/contracts";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
@@ -129,9 +132,7 @@ import {
   buildProviderEnvironmentOptions,
   buildProviderInstanceOverridePatch,
   classifyProviderEnvironmentAccess,
-  claudeExtraAccountInstance,
   isProviderSettingsEnvironmentAvailable,
-  nextClaudeAccountNumber,
   type ProviderEnvironmentAccess,
   type ProviderOperateAccess,
   resolveRemoteOperateAccess,
@@ -1429,10 +1430,13 @@ function ProviderInstanceRow({
           <Button
             size="xs"
             variant="outline"
-            onClick={() => {
-              const { accountOf: _omit, ...standalone } = instance;
-              void actions.updateInstance(instanceId, instance, standalone);
-            }}
+            onClick={() =>
+              void actions.updateInstance(
+                instanceId,
+                instance,
+                standaloneClaudeAccountInstance(instance),
+              )
+            }
           >
             <T>Use as a separate provider</T>
           </Button>

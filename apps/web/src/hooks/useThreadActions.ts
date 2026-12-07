@@ -50,11 +50,8 @@ import {
   readThreadShells,
   waitForThreadShell,
 } from "../state/entities";
-import { newThreadId } from "../lib/utils";
-import {
-  listThreadCategories,
-  threadCategoryTagChanges,
-} from "@t3tools/client-runtime/state/thread-categories";
+import { newThreadId, randomUUID } from "../lib/utils";
+import { threadFolderPath } from "../components/sidebar/projectThreadFolders.logic";
 import { useUiStateStore } from "../uiStateStore";
 import { useDiffPanelStore } from "../diffPanelStore";
 import { usePreviewMiniPlayerStore } from "../previewMiniPlayerStore";
@@ -306,9 +303,23 @@ function threadOperationFailure(target: ScopedThreadRef) {
       );
 }
 
-/** Categories in use across loaded threads, for the thread menu. */
-export function readThreadCategories(): string[] {
-  return listThreadCategories(readThreadShells().map((thread) => thread.source.tags));
+/** The folders of the thread's project, for the thread menu. */
+export function readThreadFolderMenu(threadRef: ScopedThreadRef) {
+  const thread = readThreadShell(threadRef);
+  if (!thread) return undefined;
+  const project = readProject({
+    environmentId: threadRef.environmentId,
+    projectId: thread.projectId,
+  });
+  if (!project) return undefined;
+  const folders = project.threadFolders ?? [];
+  const current = thread.source.folderId ?? null;
+  return {
+    current: folders.some((folder) => folder.id === current) ? current : null,
+    available: folders
+      .map((folder) => ({ id: folder.id, label: threadFolderPath(folders, folder) }))
+      .toSorted((a, b) => a.label.localeCompare(b.label)),
+  };
 }
 
 export function useThreadActions() {
@@ -360,7 +371,10 @@ export function useThreadActions() {
   const duplicateThreadMutation = useOrchestrationCommand(threadEnvironment.duplicate, {
     reportFailure: false,
   });
-  const setThreadTagMutation = useOrchestrationCommand(threadEnvironment.setTag, {
+  const setThreadFolderMutation = useOrchestrationCommand(threadEnvironment.setFolder, {
+    reportFailure: false,
+  });
+  const updateProjectMutation = useOrchestrationCommand(projectEnvironment.update, {
     reportFailure: false,
   });
   const createProjectFromThread = useAtomCommand(projectEnvironment.createFromThread, {
@@ -1097,22 +1111,36 @@ export function useThreadActions() {
     );
   };
 
-  /** Files the thread under `category`, or under none when null. */
-  const setThreadCategory = async (target: ScopedThreadRef, category: string | null) => {
-    const changes = threadCategoryTagChanges(readThreadShell(target)?.source.tags, category);
-    for (const change of changes) {
-      const result = await setThreadTagMutation({
-        environmentId: target.environmentId,
-        input: { threadId: target.threadId, ...change },
-      });
-      if (result._tag === "Failure") return result;
-    }
-    return AsyncResult.success(undefined);
+  /** Moves the thread into one of its project's folders, or to the project root when null. */
+  const setThreadFolder = (target: ScopedThreadRef, folderId: string | null) =>
+    setThreadFolderMutation({
+      environmentId: target.environmentId,
+      input: { threadId: target.threadId, folderId },
+    });
+
+  /** Adds a top-level folder to the thread's project and moves the thread into it. */
+  const moveThreadToNewFolder = async (target: ScopedThreadRef, name: string) => {
+    const thread = readThreadShell(target);
+    const project = thread
+      ? readProject({ environmentId: target.environmentId, projectId: thread.projectId })
+      : null;
+    if (!project) return AsyncResult.success(undefined);
+    const folderId = randomUUID();
+    const created = await updateProjectMutation({
+      environmentId: target.environmentId,
+      input: {
+        projectId: project.id,
+        threadFolders: [...(project.threadFolders ?? []), { id: folderId, name, parentId: null }],
+      },
+    });
+    if (created._tag === "Failure") return created;
+    return setThreadFolder(target, folderId);
   };
 
   return {
     duplicateThread,
-    setThreadCategory,
+    setThreadFolder,
+    moveThreadToNewFolder,
     archiveThread,
     unarchiveThread,
     deleteThread,

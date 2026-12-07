@@ -4020,8 +4020,25 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           step,
         );
       }
+      for (const [step, folderId] of [
+        ["file", "work"],
+        ["move", "bugs"],
+        ["root", null],
+      ] as const) {
+        yield* orchestrator.dispatch({
+          type: "thread.folder.set",
+          commandId: CommandId.make(`runtime-layer-lifecycle-folder-${step}`),
+          threadId,
+          folderId,
+        });
+        assert.equal(
+          shellOf(yield* orchestrator.getShellSnapshot()).folderId ?? null,
+          folderId,
+          step,
+        );
+      }
       const taggedShell = shellOf(yield* orchestrator.getShellSnapshot());
-      // Tags are not activity, so the thread keeps its place in thread lists.
+      // Tags and folders are not activity, so the thread keeps its place in thread lists.
       assert.equal(
         DateTime.toEpochMillis(taggedShell.updatedAt),
         DateTime.toEpochMillis(untaggedShell.updatedAt),

@@ -2,11 +2,17 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ManagedPolicySummary,
+  type ServerProvider,
   type ServerSettings,
 } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
-import { planClaudeAccountSave } from "./claude-accounts";
+import {
+  groupAccountPools,
+  planClaudeAccountSave,
+  planClaudePoolAccount,
+  planClaudePoolMembership,
+} from "./claude-accounts";
 
 const claude = ProviderDriverKind.make("claudeAgent");
 const work = ProviderInstanceId.make("claudeAgent_work");
@@ -113,5 +119,81 @@ describe("planClaudeAccountSave", () => {
         draft: { name: "Work", configDir: "~/.claude-other" },
       }),
     ).toEqual({ error: "Managed by Example Corp." });
+  });
+});
+
+describe("Claude account pools", () => {
+  const provider = (instanceId: string, accountOf?: string) =>
+    ({
+      instanceId: ProviderInstanceId.make(instanceId),
+      driver: claude,
+      enabled: true,
+      ...(accountOf === undefined ? {} : { accountOf: ProviderInstanceId.make(accountOf) }),
+    }) as unknown as ServerProvider;
+
+  it("lists each extra account right after its primary", () => {
+    const grouped = groupAccountPools([
+      provider("claudeAgent_2", "claudeAgent"),
+      provider("codex"),
+      provider("claudeAgent"),
+      provider("claudeAgent_3", "claudeAgent"),
+    ]);
+    expect(
+      grouped.map(({ provider, accountOf }) => [provider.instanceId, accountOf?.instanceId]),
+    ).toEqual([
+      ["codex", undefined],
+      ["claudeAgent", undefined],
+      ["claudeAgent_2", "claudeAgent"],
+      ["claudeAgent_3", "claudeAgent"],
+    ]);
+  });
+
+  it("adds a new extra account on its own home", () => {
+    expect(
+      planClaudePoolAccount({
+        providerInstances: {},
+        providers: [provider("claudeAgent"), provider("claudeAgent_2", "claudeAgent")],
+        primaryInstanceId: ProviderInstanceId.make("claudeAgent"),
+      }),
+    ).toEqual({
+      operation: "create",
+      instanceId: "claudeAgent_3",
+      instance: {
+        driver: "claudeAgent",
+        enabled: true,
+        displayName: "Claude 3",
+        accountOf: "claudeAgent",
+        config: { accountHomePath: "~/.cajucode/claude-accounts/claudeAgent_3" },
+      },
+    });
+  });
+
+  it("moves a separate Claude into the pool and back onto the same home", () => {
+    const joined = planClaudePoolMembership({
+      providerInstances: { [work]: { driver: claude, config: { homePath: "~/.claude-work" } } },
+      instanceId: work,
+      join: true,
+    });
+    expect(joined).toEqual({
+      operation: "upsert",
+      instanceId: work,
+      instance: {
+        driver: "claudeAgent",
+        accountOf: "claudeAgent",
+        config: { homePath: "", accountHomePath: "~/.claude-work" },
+      },
+    });
+    const left = planClaudePoolMembership({
+      providerInstances: {
+        [work]: joined.operation === "upsert" ? joined.instance : { driver: claude },
+      },
+      instanceId: work,
+      join: false,
+    });
+    expect(left).toEqual({
+      operation: "upsert",
+      instanceId: work,
+      instance: { driver: "claudeAgent", config: { homePath: "~/.claude-work" } },
+    });
   });
 });

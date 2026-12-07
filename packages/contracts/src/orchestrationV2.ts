@@ -616,6 +616,8 @@ export const OrchestrationV2AppThread = Schema.Struct({
   activeOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   /** Absent on threads written before tags existed; read as empty. */
   tags: Schema.optional(StoredThreadTags),
+  /** The project thread folder the thread sits in; absent, null or an unknown id is the root. */
+  folderId: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   /** MCP servers and skills this thread switches on or off. Absent: tools follow settings. */
   toolOverrides: Schema.optional(ThreadToolOverrides),
   lastVisitedAt: Schema.NullOr(Schema.DateTimeUtc).pipe(
@@ -2320,6 +2322,7 @@ export const OrchestrationV2DomainEvent = Schema.Union([
       "thread.pin-reordered",
       "thread.active-reordered",
       "thread.tags-updated",
+      "thread.folder-set",
       "thread.tool-overrides-updated",
       "thread.visited",
       "thread.marked-unread",
@@ -2594,6 +2597,8 @@ export const OrchestrationV2ThreadShell = Schema.Struct({
   activeOrderKey: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   /** Absent on threads written before tags existed; read as empty. */
   tags: Schema.optional(StoredThreadTags),
+  /** The project thread folder the thread sits in; absent, null or an unknown id is the root. */
+  folderId: Schema.optional(Schema.NullOr(TrimmedNonEmptyString)),
   /** MCP servers and skills this thread switches on or off. Absent: tools follow settings. */
   toolOverrides: Schema.optional(ThreadToolOverrides),
   lastVisitedAt: Schema.optional(Schema.NullOr(Schema.DateTimeUtc)),
@@ -3295,6 +3300,7 @@ export const OrchestrationV2DomainEventJson = Schema.Union([
       "thread.pin-reordered",
       "thread.active-reordered",
       "thread.tags-updated",
+      "thread.folder-set",
       "thread.tool-overrides-updated",
       "thread.visited",
       "thread.marked-unread",
@@ -3578,6 +3584,13 @@ export const OrchestrationV2Command = Schema.Union([
     threadId: ThreadId,
     tag: ThreadTag,
     tagged: Schema.Boolean,
+  }),
+  Schema.Struct({
+    /** Moves the thread into one of its project's thread folders, or to the root with null. */
+    type: Schema.Literal("thread.folder.set"),
+    commandId: CommandId,
+    threadId: ThreadId,
+    folderId: Schema.NullOr(TrimmedNonEmptyString),
   }),
   Schema.Struct({
     /** Replaces the thread's tool switches; the next turn starts a session with them. */

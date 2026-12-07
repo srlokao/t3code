@@ -204,6 +204,17 @@ const makeImporter = Effect.fn(function* (
 ) {
   const sql = yield* SqlClient.SqlClient;
   const events = yield* EventStore.EventStoreV2;
+  const testProject = {
+    id: projectId,
+    title: "Project",
+    workspaceRoot: realScan?.workspaceRoot ?? "/workspace/project",
+    defaultModelSelection: null,
+    scripts: [],
+    createdAt: timestamp,
+    updatedAt: timestamp,
+    deletedAt: null,
+  };
+  const bootstrapped: Array<string> = [];
   const projections = yield* ProjectionStore.ProjectionStoreV2;
   const published: Array<ApplicationStoredEvent> = [];
   const withTransaction: typeof sql.withTransaction = (effect) =>
@@ -238,6 +249,7 @@ const makeImporter = Effect.fn(function* (
           sinkLayer,
           settings,
           NodeServices.layer,
+          NodeCrypto.layer,
           Layer.succeed(HostProcess.HomeDirectory, "/nonexistent-home-for-tests"),
           Layer.succeed(IdAllocator.IdAllocatorV2, yield* IdAllocator.IdAllocatorV2),
           Layer.succeed(
@@ -254,16 +266,18 @@ const makeImporter = Effect.fn(function* (
               })
             : Layer.succeed(AgentSessionScanner.AgentSessionScanner, realScan.scanner),
           Layer.mock(ProjectService.ProjectService)({
-            getById: () =>
-              Effect.succeedSome({
-                id: projectId,
-                title: "Project",
-                workspaceRoot: realScan?.workspaceRoot ?? "/workspace/project",
-                defaultModelSelection: null,
-                scripts: [],
-                createdAt: timestamp,
-                updatedAt: timestamp,
-                deletedAt: null,
+            getById: () => Effect.succeedSome(testProject),
+            getByWorkspaceRoot: (workspaceRoot) =>
+              Effect.succeed(
+                workspaceRoot === testProject.workspaceRoot
+                  ? Option.some(testProject)
+                  : Option.none(),
+              ),
+            bootstrap: (input) =>
+              Effect.sync(() => {
+                const created = input.workspaceRoot !== testProject.workspaceRoot;
+                if (created) bootstrapped.push(input.workspaceRoot);
+                return { project: testProject, created };
               }),
           }),
           Layer.mock(Orchestrator.OrchestratorV2)({
@@ -293,8 +307,11 @@ const makeImporter = Effect.fn(function* (
     importSessions: (providerSessionIds: ReadonlyArray<string>) =>
       importer.importRecentAgentThreads({ projectId, providerSessionIds }),
     list: importer.listRecentSessions({ projectId }),
+    listFolder: (workspaceRoot: string) => importer.listRecentSessions({ workspaceRoot }),
+    importAll: importer.importAllAgentSessions,
     importNativeHistory: importer.importNativeHistory,
     published,
+    bootstrapped,
   };
 });
 
@@ -539,6 +556,37 @@ it.effect("lists sessions not imported yet and imports only the chosen ones", ()
         importer.published.flatMap((stored) => ("event" in stored ? [stored.event.threadId] : [])),
       ),
     ).toEqual(new Set([importId(second)]));
+  }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
+it.effect("imports every session of a folder, creating its project when missing", () =>
+  Effect.gen(function* () {
+    const first = candidate(CODEX_MODEL_SELECTION, "first");
+    const second = candidate(CODEX_MODEL_SELECTION, "second");
+    const importer = yield* makeImporter([first, second, { _tag: "Skipped" }]);
+
+    expect(
+      (yield* importer.listFolder("/workspace/new")).sessions.map(
+        (session) => session.providerSessionId,
+      ),
+    ).toEqual(expect.arrayContaining(["first", "second"]));
+    expect(
+      yield* importer.importAll({
+        projects: [{ workspaceRoot: "/workspace/new", title: "new" }],
+      }),
+    ).toEqual({
+      importedCount: 2,
+      skippedCount: 1,
+      createdProjectCount: 1,
+      failedProjectCount: 0,
+    });
+    expect(importer.bootstrapped).toEqual(["/workspace/new"]);
+    // A second run finds the project and nothing left to import.
+    expect(
+      yield* importer.importAll({
+        projects: [{ workspaceRoot: "/workspace/project", title: "project" }],
+      }),
+    ).toMatchObject({ importedCount: 0, createdProjectCount: 0 });
   }).pipe(Effect.scoped, Effect.provide(persistence)),
 );
 

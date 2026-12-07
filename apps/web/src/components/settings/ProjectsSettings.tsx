@@ -4,6 +4,7 @@ import { T, useGT } from "gt-react";
 import { LayersIcon } from "lucide-react";
 
 import { Button } from "../ui/button";
+import { ImportAllConversationsButton } from "./ImportConversationsDialog";
 import { ProjectActionsSettings } from "./ProjectActionsSettings";
 import { ProjectSettingsPanel } from "./ProjectSettingsPanel";
 import { useSettingsScope } from "./SettingsScopeContext";
@@ -46,13 +47,16 @@ export function ProjectsSettings() {
             title={gt`Import projects and their threads`}
             description={environment.label}
             control={
-              <Button
-                size="sm"
-                variant="outline"
-                render={<Link to="/welcome" hash={`projects:${environment.environmentId}`} />}
-              >
-                <T context="verb, opens a page">Open</T>
-              </Button>
+              <div className="flex items-center gap-2">
+                <ImportAllConversationsButton environmentId={environment.environmentId} />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  render={<Link to="/welcome" hash={`projects:${environment.environmentId}`} />}
+                >
+                  <T context="verb, opens a page">Open</T>
+                </Button>
+              </div>
             }
           />
         </div>

@@ -26,6 +26,10 @@ export type ThreadActionMenuId =
   | "category-new"
   | "category-clear"
   | `category-set:${string}`
+  | "folder"
+  | "folder-new"
+  | "folder-clear"
+  | `folder-set:${string}`
   | "regenerate-title"
   | "mark-unread"
   | "share-guest"
@@ -142,6 +146,13 @@ export interface ThreadActionMenuState {
     readonly current: string | null;
     readonly available: ReadonlyArray<string>;
   };
+  /** Omitted where thread folders are not offered; `available` is the project's folders. */
+  readonly folder?:
+    | {
+        readonly current: string | null;
+        readonly available: ReadonlyArray<{ readonly id: string; readonly label: string }>;
+      }
+    | undefined;
 }
 
 /** Local navigation, read markers, and copying remain available to read-only clients. */
@@ -280,6 +291,30 @@ export function buildThreadActionMenuItems(
               ...(state.category.current === null
                 ? []
                 : [{ id: "category-clear" as const, label: resolve(msg("Remove from category")) }]),
+            ],
+          },
+        ]
+      : []),
+    ...(state.folder
+      ? [
+          {
+            id: "folder" as const,
+            label: resolve(msg({ context: "submenu to move the thread into a folder" })`Folder`),
+            icon: "folder",
+            children: [
+              ...state.folder.available.map((folder) => ({
+                id: `folder-set:${folder.id}` as const,
+                label: folder.label,
+                checked: state.folder?.current === folder.id,
+              })),
+              {
+                id: "folder-new" as const,
+                label: resolve(msg("New folder…")),
+                separatorBefore: state.folder.available.length > 0,
+              },
+              ...(state.folder.current === null
+                ? []
+                : [{ id: "folder-clear" as const, label: resolve(msg("Remove from folder")) }]),
             ],
           },
         ]

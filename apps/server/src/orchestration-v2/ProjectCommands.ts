@@ -6,6 +6,7 @@ import {
   type ProjectIconOverride,
   ProjectId,
   type ProjectScript,
+  type ProjectThreadFolder,
   type ProjectTrackedFolder,
   SCRIPT_RUN_COMMAND_PATTERN,
   type ThreadEnvMode,
@@ -41,8 +42,26 @@ export interface ProjectMetaUpdateCommand {
   readonly projectIcon?: ProjectIconOverride | null;
   readonly scripts?: ReadonlyArray<ProjectScript>;
   readonly trackedFolders?: ReadonlyArray<ProjectTrackedFolder>;
+  readonly threadFolders?: ReadonlyArray<ProjectThreadFolder>;
   readonly pinned?: boolean;
   readonly archived?: boolean;
+}
+
+/** Why a thread folder list cannot be stored: a repeated id or a folder nested in itself. */
+function threadFoldersProblem(folders: ReadonlyArray<ProjectThreadFolder>): string | null {
+  const parentById = new Map<string, string | null>();
+  for (const folder of folders) {
+    if (parentById.has(folder.id)) return `Thread folder '${folder.id}' appears twice.`;
+    parentById.set(folder.id, folder.parentId);
+  }
+  for (const folder of folders) {
+    const seen = new Set<string>([folder.id]);
+    for (let parent = folder.parentId; parent !== null; parent = parentById.get(parent) ?? null) {
+      if (seen.has(parent)) return `Thread folder '${folder.id}' is nested inside itself.`;
+      seen.add(parent);
+    }
+  }
+  return null;
 }
 
 export interface ProjectDeleteCommand {
@@ -196,6 +215,10 @@ export function planProjectCommand(input: {
           }
         }
       }
+      if (command.threadFolders !== undefined) {
+        const problem = threadFoldersProblem(command.threadFolders);
+        if (problem !== null) return invariant(problem);
+      }
       if (command.workspaceRoot !== undefined) {
         const conflict = requireWorkspaceAvailable(command.workspaceRoot);
         if (conflict !== undefined) return Result.fail(conflict);
@@ -220,6 +243,7 @@ export function planProjectCommand(input: {
           ...(command.trackedFolders === undefined
             ? {}
             : { trackedFolders: command.trackedFolders }),
+          ...(command.threadFolders === undefined ? {} : { threadFolders: command.threadFolders }),
           // Repeating a pin or archive keeps the original time.
           ...(command.pinned === undefined
             ? {}

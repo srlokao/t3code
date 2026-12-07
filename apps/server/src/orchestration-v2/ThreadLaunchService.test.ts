@@ -324,6 +324,7 @@ function makeHarness(options: HarnessOptions = {}) {
               projectIcon: null,
               scripts: project.scripts,
               trackedFolders: [],
+              threadFolders: [],
               pinnedAt: null,
               archivedAt: null,
               createdAt: project.createdAt,

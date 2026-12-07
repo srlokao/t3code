@@ -1,4 +1,5 @@
 import {
+  accountPoolInstanceIds,
   type EnvironmentId,
   type ModelSelection,
   type ServerSettings,
@@ -76,6 +77,31 @@ export function exhaustedUsageWindow(
   }
 }
 
+/**
+ * The exhausted window of a provider and every extra account pooled with it, the one that resets
+ * first; undefined while any account in the pool still has room, since the server routes there.
+ */
+function exhaustedPoolUsageWindow(
+  providers: readonly ServerProvider[],
+  instanceId: ProviderInstanceId,
+  now: number,
+  model?: string,
+) {
+  const windows = accountPoolInstanceIds(providers, instanceId).map((id) =>
+    exhaustedUsageWindow(
+      providers.find((provider) => provider.instanceId === id),
+      now,
+      model,
+    ),
+  );
+  if (windows.some((window) => window === undefined)) return undefined;
+  const resetTime = (window: ServerProviderUsageWindow | undefined) => {
+    const time = window?.resetsAt ? Date.parse(window.resetsAt) : Number.NaN;
+    return Number.isFinite(time) ? time : Number.POSITIVE_INFINITY;
+  };
+  return windows.reduce((first, window) => (resetTime(window) < resetTime(first) ? window : first));
+}
+
 export function resolveNewThreadModelSelection(input: {
   readonly defaultSelection: ModelSelection | null;
   readonly explicitSelection?: ModelSelection | null;
@@ -89,7 +115,12 @@ export function resolveNewThreadModelSelection(input: {
   const unchanged = { selection, fallback: null };
   if (input.explicitSelection || !selection || !input.fallbackSelection) return unchanged;
   const provider = input.providers.find((entry) => entry.instanceId === selection.instanceId);
-  const window = exhaustedUsageWindow(provider, input.now, selection.model);
+  const window = exhaustedPoolUsageWindow(
+    input.providers,
+    selection.instanceId,
+    input.now,
+    selection.model,
+  );
   const fallback = input.providers.find(
     (entry) => entry.instanceId === input.fallbackSelection?.instanceId,
   );

@@ -178,6 +178,15 @@ export const ReceivedProjectIcon = ForwardCompatibleUnion(projectIconMembers, "k
   ),
 );
 
+/** A folder that groups a project's threads in the sidebar; list order is display order. */
+export const ProjectThreadFolder = Schema.Struct({
+  id: TrimmedNonEmptyString,
+  name: TrimmedNonEmptyString,
+  /** The folder it nests in; null, or an id no longer in the list, is the project root. */
+  parentId: Schema.NullOr(TrimmedNonEmptyString),
+});
+export type ProjectThreadFolder = typeof ProjectThreadFolder.Type;
+
 export const Project = Schema.Struct({
   id: ProjectId,
   title: TrimmedNonEmptyString,
@@ -192,6 +201,7 @@ export const Project = Schema.Struct({
   scripts: Schema.Array(ProjectScript),
   // Absent from older servers; that means a single-folder project.
   trackedFolders: Schema.optional(ProjectTrackedFolders),
+  threadFolders: Schema.optional(Schema.Array(ProjectThreadFolder)),
   pinnedAt: Schema.optional(Schema.NullOr(IsoDateTime)),
   archivedAt: Schema.optional(Schema.NullOr(IsoDateTime)),
   createdAt: IsoDateTime,
@@ -228,6 +238,11 @@ export const ProjectUpdatePayload = Schema.Struct({
   trackedFolders: Schema.optional(
     ProjectAddedFolders.annotate({
       description: "Extra folders by absolute path. Replaces the whole list.",
+    }),
+  ),
+  threadFolders: Schema.optional(
+    Schema.Array(ProjectThreadFolder).annotate({
+      description: "Sidebar folders for the project's threads. Replaces the whole list.",
     }),
   ),
   pinned: Schema.optional(Schema.Boolean),
