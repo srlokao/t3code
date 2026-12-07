@@ -1,3 +1,4 @@
+import { DEFAULT_SELECTED_THEME_ID } from "@t3tools/shared/themePalettes";
 import { pipe } from "effect/Function";
 import type { DesktopBridge } from "@t3tools/contracts";
 import { safeErrorLogAttributes } from "@t3tools/client-runtime/errors";
@@ -150,6 +151,8 @@ function readStoredFollowSystem(theme: Theme): boolean {
     const raw = window.localStorage.getItem(THEME_FOLLOW_SYSTEM_STORAGE_KEY);
     if (raw === "true") return true;
     if (raw === "false") return false;
+    // The default theme follows the system until a theme is chosen.
+    if (window.localStorage.getItem(STORAGE_KEY) === null) return true;
   } catch {}
 
   return theme === "system";
@@ -196,7 +199,8 @@ export function readThemePreference(): Theme {
       cause,
     });
   }
-  if (raw !== null && isKnownThemePreference(raw)) {
+  if (raw === null) return DEFAULT_SELECTED_THEME_ID;
+  if (isKnownThemePreference(raw)) {
     return canonicalThemePreference(raw);
   }
   return DEFAULT_THEME_SNAPSHOT.theme;

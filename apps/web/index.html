@@ -19,6 +19,7 @@
         const THEME_FOLLOW_SYSTEM_STORAGE_KEY = "t3code:theme-follow-system";
         const THEME_APPEARANCE_MODE_STORAGE_KEY = "t3code:theme-appearance-mode";
         const THEME_HALVES_STORAGE_KEY = "t3code:theme-halves:v1";
+        const DEFAULT_THEME_ID = "caju";
         const SPLASH_COLORS = {
           light: {
             background: "#ffffff",
@@ -52,6 +53,20 @@
         // Keep this small boot-time copy in sync with the built-in palettes so
         // the selected theme is visible before the app has mounted.
         const BUILT_IN_THEME_PALETTES = {
+          caju: {
+            light: {
+              background: "#faf9f5",
+              foreground: "#1f1e1d",
+              accent: "#bd4c08",
+              chrome: "#f0eee6",
+            },
+            dark: {
+              background: "#262624",
+              foreground: "#f5f4ef",
+              accent: "#f2630a",
+              chrome: "#1f1e1d",
+            },
+          },
           "t3-chat": {
             light: {
               background: "oklch(0.982446 0.010114 325.653)",
@@ -133,6 +148,7 @@
           "system",
           "light",
           "dark",
+          "caju",
           "t3-chat",
           "grove",
           "ocean",
@@ -219,7 +235,9 @@
         };
 
         try {
-          const storedTheme = window.localStorage.getItem("t3code:theme");
+          // Until a theme is chosen, the default theme follows the system appearance.
+          const hasStoredTheme = window.localStorage.getItem("t3code:theme") !== null;
+          const storedTheme = window.localStorage.getItem("t3code:theme") ?? DEFAULT_THEME_ID;
           const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
           const LEGACY_THEME_IDS = {
             "t3-chat-dark": "t3-chat",
@@ -262,7 +280,7 @@
               ? "system"
               : storedFollowSystem === "false"
                 ? preferenceMode
-                : theme === "system"
+                : theme === "system" || !hasStoredTheme
                   ? "system"
                   : preferenceMode;
           // A valid mix half for the wanted appearance takes over: it decides

@@ -256,6 +256,13 @@ describe("index.html boot script", () => {
     expect(boot.isDark).toBe(runtimeResolvedAppearance(storage, prefersDark) === "dark");
   });
 
+  it.each([true, false])("paints the Caju theme before any choice (dark OS: %s)", (prefersDark) => {
+    const result = runBootScript({ prefersDark });
+    expect(result.themeId).toBe("caju");
+    expect(result.isDark).toBe(prefersDark);
+    expect(result.backgroundColor).toBe(prefersDark ? "#1f1e1d" : "#f0eee6");
+  });
+
   it("accepts exponent-form OKLCH before the runtime mounts", () => {
     const colors = {
       canvas: "oklch(9.5e-1 1e-2 2.8e2)",

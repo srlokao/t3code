@@ -5,6 +5,7 @@ import {
   CAJUCODE_CHAT_THEME,
   CAJUCODE_LIGHT_THEME_COLORS,
   CAJUCODE_DARK_THEME_COLORS,
+  DEFAULT_SELECTED_THEME_ID,
   MOBILE_THEME_IDS,
   getThemeColorsForAppearance,
 } from "@t3tools/shared/themePalettes";
@@ -233,8 +234,12 @@ describe("mobile themes", () => {
       resolveMobileThemeIds({ themeId: "grove", lightThemeId: "iris", darkThemeId: "ocean" }),
     ).toEqual({ light: "iris", dark: "ocean" });
     expect(resolveMobileThemeIds({ themeId: "grove", lightThemeId: "missing" })).toEqual({
-      light: DEFAULT_MOBILE_THEME_ID,
+      light: DEFAULT_SELECTED_THEME_ID,
       dark: "grove",
+    });
+    expect(resolveMobileThemeIds({})).toEqual({
+      light: DEFAULT_SELECTED_THEME_ID,
+      dark: DEFAULT_SELECTED_THEME_ID,
     });
   });
 
