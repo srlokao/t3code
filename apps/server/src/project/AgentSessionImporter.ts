@@ -180,6 +180,7 @@ const make = Effect.gen(function* () {
   const recentOutcomes = Effect.fn("AgentSessionImporter.recentOutcomes")(function* (
     target: AgentSessionListInput,
     preferredSessionIds?: ReadonlySet<string>,
+    ignoredSessionIds?: ReadonlySet<string>,
   ) {
     const project =
       "projectId" in target
@@ -206,7 +207,7 @@ const make = Effect.gen(function* () {
       return {
         project,
         workspaceRoot,
-        outcomes: scanner.recentThreads(workspaceRoot, [], preferredSessionIds),
+        outcomes: scanner.recentThreads(workspaceRoot, [], preferredSessionIds, ignoredSessionIds),
       };
     }
     const projectId = project.id;
@@ -232,7 +233,12 @@ const make = Effect.gen(function* () {
     return {
       project,
       workspaceRoot,
-      outcomes: scanner.recentThreads(workspaceRoot, completedSources, preferredSessionIds),
+      outcomes: scanner.recentThreads(
+        workspaceRoot,
+        completedSources,
+        preferredSessionIds,
+        ignoredSessionIds,
+      ),
     };
   });
 
@@ -369,7 +375,15 @@ const make = Effect.gen(function* () {
   ) {
     const wanted =
       input.providerSessionIds === undefined ? null : new Set(input.providerSessionIds);
-    const resolved = yield* recentOutcomes({ projectId: input.projectId }, wanted ?? undefined);
+    const excluded =
+      wanted === null && input.excludeProviderSessionIds !== undefined
+        ? new Set(input.excludeProviderSessionIds)
+        : null;
+    const resolved = yield* recentOutcomes(
+      { projectId: input.projectId },
+      wanted ?? undefined,
+      excluded ?? undefined,
+    );
     const { outcomes, project } = resolved;
     if (project === null) {
       return yield* new AgentSessionImportProjectNotFoundError({ projectId: input.projectId });
@@ -421,6 +435,7 @@ const make = Effect.gen(function* () {
           }
           return;
         }
+        if (excluded?.has(source.providerSessionId)) return;
 
         const imported = yield* Effect.gen(function* () {
           const thread = outcome.thread;
@@ -668,10 +683,16 @@ const make = Effect.gen(function* () {
       }),
     );
 
-    // Gemini conversations only import when the user picks them.
-    if (wanted !== null) {
+    // Gemini conversations only import when the user picks them, one by one or by leaving them
+    // checked while unchecking others.
+    if (wanted !== null || excluded !== null) {
       for (const session of yield* unimportedGeminiSessions(project.workspaceRoot)) {
-        if (!wanted.has(session.providerSessionId)) continue;
+        if (
+          wanted !== null
+            ? !wanted.has(session.providerSessionId)
+            : excluded?.has(session.providerSessionId)
+        )
+          continue;
         const imported = yield* importGeminiSession(
           session,
           project,
@@ -723,11 +744,15 @@ const make = Effect.gen(function* () {
       }
       const { project, created } = bootstrapped.value;
       if (created) createdProjectCount += 1;
-      const importInto = (providerSessionIds?: ReadonlyArray<string>) =>
+      const importInto = (
+        providerSessionIds?: ReadonlyArray<string>,
+        excludeProviderSessionIds?: ReadonlyArray<string>,
+      ) =>
         importRecentAgentThreads({
           projectId: project.id,
           expectedWorkspaceRoot: project.workspaceRoot,
           ...(providerSessionIds === undefined ? {} : { providerSessionIds }),
+          ...(excludeProviderSessionIds === undefined ? {} : { excludeProviderSessionIds }),
         }).pipe(
           Effect.catchTags({
             AgentSessionImportProjectChangedError: () => Effect.succeed(null),
@@ -743,7 +768,7 @@ const make = Effect.gen(function* () {
       }
       // Each pass reads a bounded batch; imported sessions free their slots for the next one.
       for (let pass = 0; pass < MAX_IMPORT_ALL_PASSES; pass++) {
-        const result = yield* importInto();
+        const result = yield* importInto(undefined, entry.excludeProviderSessionIds);
         if (result === null) {
           failedProjectCount += 1;
           break;

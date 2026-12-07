@@ -133,6 +133,21 @@ describe("new thread model fallback", () => {
     expect(resolved.selection).toEqual(fallback);
     expect(resolved.fallback?.resetsAt).toBe(window.resetsAt);
   });
+  it.each([
+    { auth: { status: "unauthenticated" as const } },
+    { installed: false },
+    { status: "error" as const },
+  ])("falls back when the only other pool account cannot run: %j", (overrides) => {
+    const extra = provider({
+      instanceId: ProviderInstanceId.make("codex_2"),
+      accountOf: selection.instanceId,
+      ...overrides,
+    });
+    expect(
+      resolveNewThreadModelSelection({ ...defaults, providers: [limited, extra, available] })
+        .selection,
+    ).toEqual(fallback);
+  });
   it.each([undefined, "invalid"])("treats an unknown reset as exhausted: %s", (resetsAt) => {
     expect(
       exhaustedUsageWindow(

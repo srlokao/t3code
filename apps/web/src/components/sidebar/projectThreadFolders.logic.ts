@@ -136,35 +136,6 @@ export function layoutThreadFolders<T extends FolderedThread>(input: {
   return { entries, rootThreads };
 }
 
-export function addThreadFolder(
-  folders: ReadonlyArray<ProjectThreadFolder>,
-  folder: ProjectThreadFolder,
-): ProjectThreadFolder[] {
-  return [...folders, folder];
-}
-
-export function renameThreadFolder(
-  folders: ReadonlyArray<ProjectThreadFolder>,
-  folderId: string,
-  name: string,
-): ProjectThreadFolder[] {
-  return folders.map((folder) => (folder.id === folderId ? { ...folder, name } : folder));
-}
-
-/** Its subfolders move up to its parent; its threads fall back to the project root. */
-export function deleteThreadFolder(
-  folders: ReadonlyArray<ProjectThreadFolder>,
-  folderId: string,
-): ProjectThreadFolder[] {
-  const removed = folders.find((folder) => folder.id === folderId);
-  if (removed === undefined) return [...folders];
-  return folders
-    .filter((folder) => folder.id !== folderId)
-    .map((folder) =>
-      folder.parentId === folderId ? { ...folder, parentId: removed.parentId } : folder,
-    );
-}
-
 /** Folders a folder can move under: none of its own descendants, nor itself. */
 export function threadFolderParentChoices(
   folders: ReadonlyArray<ProjectThreadFolder>,
@@ -182,14 +153,6 @@ export function threadFolderParentChoices(
     }
   }
   return folders.filter((folder) => !blocked.has(folder.id));
-}
-
-export function moveThreadFolder(
-  folders: ReadonlyArray<ProjectThreadFolder>,
-  folderId: string,
-  parentId: string | null,
-): ProjectThreadFolder[] {
-  return folders.map((folder) => (folder.id === folderId ? { ...folder, parentId } : folder));
 }
 
 /** A folder's name with its parents', for flat pickers. */

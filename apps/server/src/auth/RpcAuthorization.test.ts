@@ -915,6 +915,40 @@ it.effect("separates host file URLs from readable attachment URLs", () =>
   }),
 );
 
+it.effect("needs file access to list the sessions of a folder that is not a project", () =>
+  Effect.gen(function* () {
+    const group = WsRpcGroup.omit(
+      ...[...WsRpcGroup.requests.keys()].filter(
+        (
+          tag,
+        ): tag is Exclude<keyof typeof RPC_REQUIRED_SCOPES, typeof WS_METHODS.agentSessionsList> =>
+          tag !== WS_METHODS.agentSessionsList,
+      ),
+    );
+    let handled = 0;
+    const client = yield* RpcTest.makeClient(group).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          group.toLayerHandler(WS_METHODS.agentSessionsList, () =>
+            Effect.sync(() => {
+              handled++;
+              return { sessions: [] };
+            }),
+          ),
+          RpcAuthorization.layer([AuthOrchestrationReadScope]),
+        ),
+      ),
+    );
+    yield* client[WS_METHODS.agentSessionsList]({ projectId: ProjectId.make("project") });
+    expect(
+      yield* client[WS_METHODS.agentSessionsList]({ workspaceRoot: "/home/me/notes" }).pipe(
+        Effect.flip,
+      ),
+    ).toMatchObject({ requiredPermission: AuthFilesystemReadScope });
+    expect(handled).toBe(1);
+  }),
+);
+
 it.effect("denies manual cleanup before the handler without settings permission", () =>
   Effect.gen(function* () {
     const group = WsRpcGroup.omit(

@@ -287,7 +287,42 @@ function readCustomThemeLibrarySnapshot(): CustomThemeLibrarySnapshot {
   }
   if (!Array.isArray(parsed)) return { status: "unavailable", reason: "malformed" };
 
-  return { status: "ready", storedThemes: parsed, themes: parseStoredThemes(parsed) };
+  const storedThemes = renameLaterBuiltInThemeIds(parsed);
+  if (storedThemes !== parsed) {
+    try {
+      window.localStorage.setItem(CUSTOM_THEMES_STORAGE_KEY, JSON.stringify(storedThemes));
+    } catch {
+      // The renamed ids are kept in memory and written with the next change.
+    }
+  }
+  return { status: "ready", storedThemes, themes: parseStoredThemes(storedThemes) };
+}
+
+// Built-in ids added after users could save themes; a saved theme with one moves to a new id.
+const LATER_BUILT_IN_THEME_IDS: ReadonlySet<string> = new Set(["caju"]);
+
+function renameLaterBuiltInThemeIds(storedThemes: unknown[]): unknown[] {
+  if (
+    !storedThemes.some(
+      (value) =>
+        isRecord(value) && typeof value.id === "string" && LATER_BUILT_IN_THEME_IDS.has(value.id),
+    )
+  ) {
+    return storedThemes;
+  }
+  const taken = new Set(
+    storedThemes.flatMap((value) =>
+      isRecord(value) && typeof value.id === "string" ? [value.id] : [],
+    ),
+  );
+  return storedThemes.map((value) => {
+    if (!isRecord(value) || typeof value.id !== "string") return value;
+    if (!LATER_BUILT_IN_THEME_IDS.has(value.id)) return value;
+    let id = `${value.id}-custom`;
+    for (let suffix = 2; taken.has(id); suffix++) id = `${value.id}-custom-${suffix}`;
+    taken.add(id);
+    return { ...value, id };
+  });
 }
 
 function getCustomThemeLibrarySnapshot(): CustomThemeLibrarySnapshot {

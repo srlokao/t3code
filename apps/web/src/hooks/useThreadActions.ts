@@ -1130,7 +1130,7 @@ export function useThreadActions() {
       environmentId: target.environmentId,
       input: {
         projectId: project.id,
-        threadFolders: [...(project.threadFolders ?? []), { id: folderId, name, parentId: null }],
+        threadFolderEdits: [{ type: "create", folder: { id: folderId, name, parentId: null } }],
       },
     });
     if (created._tag === "Failure") return created;

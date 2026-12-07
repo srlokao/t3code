@@ -208,7 +208,9 @@ function ImportConversationsDialog(props: {
   );
 }
 
-type FolderPick = "all" | ReadonlySet<string>;
+type FolderPick =
+  | { readonly kind: "all"; readonly except: ReadonlySet<string> }
+  | { readonly kind: "some"; readonly picked: ReadonlySet<string> };
 
 /** Imports agent conversations from every scanned folder, creating the projects that are missing. */
 export function ImportAllConversationsButton(props: { environmentId: EnvironmentId }) {
@@ -243,7 +245,7 @@ function ImportAllConversationsDialog(props: {
 
   const setPick = (path: string, pick: FolderPick | null) => {
     const next = new Map(picks);
-    if (pick === null || (pick !== "all" && pick.size === 0)) next.delete(path);
+    if (pick === null || (pick.kind === "some" && pick.picked.size === 0)) next.delete(path);
     else next.set(path, pick);
     setPicks(next);
   };
@@ -260,7 +262,11 @@ function ImportAllConversationsDialog(props: {
             {
               workspaceRoot: candidate.path,
               title: candidate.title,
-              ...(pick === "all" ? {} : { providerSessionIds: [...pick] }),
+              ...(pick.kind === "some"
+                ? { providerSessionIds: [...pick.picked] }
+                : pick.except.size > 0
+                  ? { excludeProviderSessionIds: [...pick.except] }
+                  : {}),
             },
           ];
         }),
@@ -384,15 +390,24 @@ function ImportFolderRow(props: {
     );
   };
   const sessions = list?.tag === "ready" ? list.sessions : [];
-  const picked = (sessionId: string) => pick === "all" || (pick?.has(sessionId) ?? false);
+  const allPicked = pick?.kind === "all" && pick.except.size === 0;
+  const picked = (sessionId: string) => {
+    if (pick === null) return false;
+    return pick.kind === "all" ? !pick.except.has(sessionId) : pick.picked.has(sessionId);
+  };
   const toggleSession = (sessionId: string, checked: boolean) => {
-    const current =
-      pick === "all"
-        ? new Set(sessions.map((session) => session.providerSessionId))
-        : new Set(pick ?? []);
-    if (checked) current.add(sessionId);
-    else current.delete(sessionId);
-    props.onPick(current);
+    if (pick?.kind === "all") {
+      const except = new Set(pick.except);
+      if (checked) except.delete(sessionId);
+      else except.add(sessionId);
+      const noneLeft = sessions.every((session) => except.has(session.providerSessionId));
+      props.onPick(noneLeft ? null : { kind: "all", except });
+      return;
+    }
+    const next = new Set(pick?.picked);
+    if (checked) next.add(sessionId);
+    else next.delete(sessionId);
+    props.onPick({ kind: "some", picked: next });
   };
   return (
     <li className="rounded-md">
@@ -400,9 +415,11 @@ function ImportFolderRow(props: {
         <Checkbox
           className="mt-0.5"
           aria-label={gt`Import all conversations from ${{ folder: candidate.title }}`}
-          checked={pick === "all"}
-          indeterminate={pick !== null && pick !== "all"}
-          onCheckedChange={(checked) => props.onPick(checked === true ? "all" : null)}
+          checked={allPicked}
+          indeterminate={pick !== null && !allPicked}
+          onCheckedChange={(checked) =>
+            props.onPick(checked === true ? { kind: "all", except: new Set<string>() } : null)
+          }
         />
         <button
           type="button"

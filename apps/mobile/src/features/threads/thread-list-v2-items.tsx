@@ -31,11 +31,6 @@ import { toServerClock } from "@t3tools/client-runtime/clock";
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
 import { canSnooze, type SnoozePreset } from "@t3tools/client-runtime/state/thread-settled";
 import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
-import {
-  normalizeThreadCategory,
-  threadCategory,
-  threadCategoryTagChanges,
-} from "@t3tools/client-runtime/state/thread-categories";
 import { uuidv4 } from "../../lib/uuid";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useNavigation } from "@react-navigation/native";
@@ -1065,7 +1060,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
   const visitThread = useAtomCommand(threadEnvironment.visit, { reportFailure: false });
   const markThreadUnread = useAtomCommand(threadEnvironment.markUnread, { reportFailure: false });
   const duplicateThread = useAtomCommand(threadEnvironment.duplicate);
-  const setThreadTag = useAtomCommand(threadEnvironment.setTag);
   const setThreadFolder = useAtomCommand(threadEnvironment.setFolder);
   const updateProject = useAtomCommand(projectEnvironment.update);
   const handleAcknowledgeWoke = useCallback(() => {
@@ -1489,9 +1483,8 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
                 environmentId: thread.environmentId,
                 input: {
                   projectId: project.id,
-                  threadFolders: [
-                    ...(project.threadFolders ?? []),
-                    { id: folderId, name, parentId: null },
+                  threadFolderEdits: [
+                    { type: "create", folder: { id: folderId, name, parentId: null } },
                   ],
                 },
               });
@@ -1500,30 +1493,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
                 environmentId: thread.environmentId,
                 input: { threadId: thread.id, folderId },
               });
-            })();
-          },
-        });
-      }
-      if (nativeEvent.event === "category") {
-        Dialog.prompt({
-          title: gt`Category`,
-          message: gt`Threads in a category are grouped together. Leave empty to remove.`,
-          initialValue: threadCategory(thread.source.tags) ?? "",
-          confirmText: gt`Save`,
-          onConfirm: (value) => {
-            const category = value.trim() === "" ? null : normalizeThreadCategory(value);
-            if (value.trim() !== "" && category === null) {
-              Dialog.alert(gt`Could not update category`, gt`Enter a name of up to 55 characters.`);
-              return;
-            }
-            void (async () => {
-              for (const change of threadCategoryTagChanges(thread.source.tags, category)) {
-                const result = await setThreadTag({
-                  environmentId: thread.environmentId,
-                  input: { threadId: thread.id, ...change },
-                });
-                if (result._tag === "Failure") return;
-              }
             })();
           },
         });
@@ -1602,7 +1571,6 @@ export const ThreadListV2Row = memo(function ThreadListV2Row(props: {
       handleUnsnooze,
       markThreadUnread,
       duplicateThread,
-      setThreadTag,
       setThreadFolder,
       updateProject,
       props.project,

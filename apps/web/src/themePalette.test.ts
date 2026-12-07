@@ -347,6 +347,32 @@ describe("theme files", () => {
     invalidateCustomThemes();
   });
 
+  it("moves a saved theme whose id later became a built-in one to a new id", () => {
+    const stored = new Map<string, string>([
+      [
+        CUSTOM_THEMES_STORAGE_KEY,
+        JSON.stringify([
+          { id: "caju", label: "Caju", appearance: "dark", colors: { canvas: "#2a1a10" } },
+        ]),
+      ],
+    ]);
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => stored.get(key) ?? null,
+        setItem: (key: string, value: string) => stored.set(key, value),
+      },
+    });
+
+    invalidateCustomThemes();
+    expect(getCustomThemes()).toMatchObject([{ id: "caju-custom", label: "Caju" }]);
+    expect(JSON.parse(stored.get(CUSTOM_THEMES_STORAGE_KEY) ?? "[]")).toMatchObject([
+      { id: "caju-custom" },
+    ]);
+
+    vi.unstubAllGlobals();
+    invalidateCustomThemes();
+  });
+
   it("atomically replaces an imported collection and removes stale variants", () => {
     const collection = { id: "open-vsx:demo.theme", label: "Demo Theme" };
     const personalTheme = {

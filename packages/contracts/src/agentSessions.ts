@@ -53,6 +53,8 @@ export const AgentSessionImportInput = Schema.Struct({
   expectedWorkspaceRoot: Schema.optional(TrimmedNonEmptyString),
   /** Imports only these sessions (by provider session id); omitted imports every recent one. */
   providerSessionIds: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
+  /** Imports every session of the folder except these, when providerSessionIds is omitted. */
+  excludeProviderSessionIds: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
 });
 export type AgentSessionImportInput = typeof AgentSessionImportInput.Type;
 
@@ -111,6 +113,8 @@ export const AgentSessionImportAllInput = Schema.Struct({
       title: TrimmedNonEmptyString,
       /** Imports only these sessions; omitted imports every session of the folder. */
       providerSessionIds: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
+      /** Imports every session of the folder except these, when providerSessionIds is omitted. */
+      excludeProviderSessionIds: Schema.optionalKey(Schema.Array(TrimmedNonEmptyString)),
     }),
   ),
 });

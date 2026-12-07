@@ -437,6 +437,23 @@ it.layer(layerTest)("ProjectService", (it) => {
       );
       assert.deepEqual((yield* update("clear", { trackedFolders: [] })).trackedFolders, []);
 
+      // Thread folder edits also apply to the folders the project has, so neither undoes the other.
+      const createFolder = (id: string) =>
+        update(`folder:${id}`, {
+          threadFolderEdits: [{ type: "create", folder: { id, name: id, parentId: null } }],
+        });
+      yield* createFolder("a");
+      yield* createFolder("b");
+      assert.deepEqual(
+        (yield* update("folder:rename", {
+          threadFolderEdits: [{ type: "rename", folderId: "a", name: "Renamed" }],
+        })).threadFolders,
+        [
+          { id: "a", name: "Renamed", parentId: null },
+          { id: "b", name: "b", parentId: null },
+        ],
+      );
+
       // A moved project lists the repositories of the folder it moved to, without being told.
       const moved = yield* fileSystem.realPath(
         yield* fileSystem.makeTempDirectoryScoped({ prefix: "project-moved-" }),

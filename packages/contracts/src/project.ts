@@ -187,6 +187,76 @@ export const ProjectThreadFolder = Schema.Struct({
 });
 export type ProjectThreadFolder = typeof ProjectThreadFolder.Type;
 
+/** One change to a project's thread folders, applied to the list the server has. */
+export const ProjectThreadFolderEdit = Schema.Union([
+  Schema.Struct({ type: Schema.Literal("create"), folder: ProjectThreadFolder }),
+  Schema.Struct({
+    type: Schema.Literal("rename"),
+    folderId: TrimmedNonEmptyString,
+    name: TrimmedNonEmptyString,
+  }),
+  Schema.Struct({
+    type: Schema.Literal("move"),
+    folderId: TrimmedNonEmptyString,
+    parentId: Schema.NullOr(TrimmedNonEmptyString),
+  }),
+  Schema.Struct({ type: Schema.Literal("delete"), folderId: TrimmedNonEmptyString }),
+]);
+export type ProjectThreadFolderEdit = typeof ProjectThreadFolderEdit.Type;
+
+// Another client may have moved the target under this folder since this move was chosen.
+function wouldNestUnderItself(
+  folders: ReadonlyArray<ProjectThreadFolder>,
+  folderId: string,
+  parentId: string | null,
+): boolean {
+  const seen = new Set<string>();
+  for (let id = parentId; id !== null && !seen.has(id);) {
+    if (id === folderId) return true;
+    seen.add(id);
+    id = folders.find((folder) => folder.id === id)?.parentId ?? null;
+  }
+  return false;
+}
+
+/** Edits on folders that are gone, and moves into their own subtree, do nothing; a deleted folder's subfolders move up to its parent. */
+export function applyThreadFolderEdits(
+  folders: ReadonlyArray<ProjectThreadFolder>,
+  edits: ReadonlyArray<ProjectThreadFolderEdit>,
+): ProjectThreadFolder[] {
+  let next = [...folders];
+  for (const edit of edits) {
+    switch (edit.type) {
+      case "create":
+        if (!next.some((folder) => folder.id === edit.folder.id)) next.push(edit.folder);
+        break;
+      case "rename":
+        next = next.map((folder) =>
+          folder.id === edit.folderId ? { ...folder, name: edit.name } : folder,
+        );
+        break;
+      case "move":
+        if (!wouldNestUnderItself(next, edit.folderId, edit.parentId)) {
+          next = next.map((folder) =>
+            folder.id === edit.folderId ? { ...folder, parentId: edit.parentId } : folder,
+          );
+        }
+        break;
+      case "delete": {
+        const removed = next.find((folder) => folder.id === edit.folderId);
+        if (removed === undefined) break;
+        next = next
+          .filter((folder) => folder.id !== edit.folderId)
+          .map((folder) =>
+            folder.parentId === edit.folderId ? { ...folder, parentId: removed.parentId } : folder,
+          );
+        break;
+      }
+    }
+  }
+  return next;
+}
+
 export const Project = Schema.Struct({
   id: ProjectId,
   title: TrimmedNonEmptyString,
@@ -269,6 +339,7 @@ export const ProjectMutation = Schema.Union([
     // Applied to the list as the server has it, so two clients' edits do not undo each other.
     trackFolders: Schema.optional(ProjectAddedFolders),
     untrackFolders: Schema.optional(Schema.Array(NonBlankString)),
+    threadFolderEdits: Schema.optional(Schema.Array(ProjectThreadFolderEdit)),
   }),
   Schema.Struct({
     type: Schema.Literal("project.delete"),

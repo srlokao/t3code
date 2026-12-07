@@ -254,6 +254,8 @@ export class AgentSessionScanner extends Context.Service<
       workspaceRoot: string,
       completedSources?: ReadonlyArray<AgentSessionImportSource>,
       preferredSessionIds?: ReadonlySet<string>,
+      /** Sessions left out; they cost no read slot, so older sessions stay reachable. */
+      ignoredSessionIds?: ReadonlySet<string>,
     ) => Stream.Stream<AgentSessionRecentThread, AgentSessionScanError>;
   }
 >()("cajucode/project/AgentSessionScanner") {}
@@ -2192,6 +2194,7 @@ export const make = Effect.gen(function* () {
     workspaceRoot: string,
     completedSources: ReadonlyArray<AgentSessionImportSource>,
     preferredSessionIds: ReadonlySet<string>,
+    ignoredSessionIds: ReadonlySet<string>,
   ) {
     const root = path.resolve(expandHomePath(workspaceRoot, homeDir));
     const realRoot = yield* fileSystem.realPath(root).pipe(Effect.orElseSucceed(() => root));
@@ -2457,6 +2460,9 @@ export const make = Effect.gen(function* () {
           if (parsedThread === null) {
             return Option.some<AgentSessionRecentThread>({ _tag: "Skipped" });
           }
+          if (ignoredSessionIds.has(parsedThread.providerSessionId)) {
+            return Option.none<AgentSessionRecentThread>();
+          }
           // Unusable transcripts still cost bytes, but charging a slot would block older
           // sessions on every retry because those files are never recorded as imported.
           transcriptsRemaining -= 1;
@@ -2498,7 +2504,11 @@ export const make = Effect.gen(function* () {
     workspaceRoot,
     completedSources = [],
     preferredSessionIds = new Set(),
-  ) => Stream.unwrap(prepareRecentThreads(workspaceRoot, completedSources, preferredSessionIds));
+    ignoredSessionIds = new Set(),
+  ) =>
+    Stream.unwrap(
+      prepareRecentThreads(workspaceRoot, completedSources, preferredSessionIds, ignoredSessionIds),
+    );
 
   return AgentSessionScanner.of({ scan, recentThreads });
 });

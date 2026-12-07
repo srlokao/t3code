@@ -19,7 +19,7 @@ import {
   type ProjectId,
   type ProjectIconOverride,
   type ProjectScript,
-  type ProjectThreadFolder,
+  type ProjectThreadFolderEdit,
   type ProjectTrackedFolder,
   type ProviderApprovalDecision,
   type ProviderInteractionMode,
@@ -86,8 +86,8 @@ export interface UpdateProjectInput extends CommandMetadata {
   /** Added to, and removed by path from, the list as the server has it. */
   readonly trackFolders?: ReadonlyArray<ProjectTrackedFolder>;
   readonly untrackFolders?: ReadonlyArray<string>;
-  /** Replaces the whole list of the project's thread folders. */
-  readonly threadFolders?: ReadonlyArray<ProjectThreadFolder>;
+  /** Applied to the project's thread folders as the server has them. */
+  readonly threadFolderEdits?: ReadonlyArray<ProjectThreadFolderEdit>;
   readonly pinned?: boolean;
   readonly archived?: boolean;
 }
@@ -526,7 +526,9 @@ export const updateProject = Effect.fn("EnvironmentCommands.updateProject")(func
     ...(input.trackedFolders === undefined ? {} : { trackedFolders: input.trackedFolders }),
     ...(input.trackFolders === undefined ? {} : { trackFolders: input.trackFolders }),
     ...(input.untrackFolders === undefined ? {} : { untrackFolders: input.untrackFolders }),
-    ...(input.threadFolders === undefined ? {} : { threadFolders: input.threadFolders }),
+    ...(input.threadFolderEdits === undefined
+      ? {}
+      : { threadFolderEdits: input.threadFolderEdits }),
     ...(input.pinned === undefined ? {} : { pinned: input.pinned }),
     ...(input.archived === undefined ? {} : { archived: input.archived }),
   });

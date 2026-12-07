@@ -590,6 +590,28 @@ it.effect("imports every session of a folder, creating its project when missing"
   }).pipe(Effect.scoped, Effect.provide(persistence)),
 );
 
+it.effect("imports every session of a folder except the excluded ones", () =>
+  Effect.gen(function* () {
+    const first = candidate(CODEX_MODEL_SELECTION, "first");
+    const second = candidate(CODEX_MODEL_SELECTION, "second");
+    const third = candidate(CODEX_MODEL_SELECTION, "third");
+    const importer = yield* makeImporter([first, second, third]);
+
+    expect(
+      yield* importer.importAll({
+        projects: [
+          { workspaceRoot: "/workspace/new", title: "new", excludeProviderSessionIds: ["second"] },
+        ],
+      }),
+    ).toEqual({ importedCount: 2, skippedCount: 0, createdProjectCount: 1, failedProjectCount: 0 });
+    expect(
+      new Set(
+        importer.published.flatMap((stored) => ("event" in stored ? [stored.event.threadId] : [])),
+      ),
+    ).toEqual(new Set([importId(first), importId(third)]));
+  }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
 it.effect("counts only new threads when re-importing cached and recovered transcripts", () =>
   Effect.gen(function* () {
     const events = yield* EventStore.EventStoreV2;
@@ -1397,5 +1419,107 @@ it.effect("repeated imports reach linked-worktree sessions behind the scan budge
       ),
     );
     expect(oldest.worktreePath).toBe(worktree);
+  }).pipe(Effect.scoped, Effect.provide(Layer.merge(persistence, NodeServices.layer))),
+);
+
+it.effect("imports every session of a folder except the excluded ones, past the scan budget", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "t3-import-exclude-budget-" });
+    const repo = path.join(root, "repo");
+    yield* fs.makeDirectory(repo);
+
+    const claudeHome = path.join(root, "claude");
+    const codexHome = path.join(root, "codex");
+    const sessions = path.join(codexHome, "sessions", "2026", "09", "01");
+    yield* fs.makeDirectory(sessions, { recursive: true });
+    const nowMs = DateTime.toEpochMillis(now);
+    yield* TestClock.setTime(nowMs);
+    // One more session than the 100-transcript scan budget; the 100 newest are excluded, so only
+    // the oldest is imported, which a budget spent on excluded sessions would never reach.
+    for (let index = 0; index < 101; index++) {
+      const file = path.join(sessions, `rollout-${String(index).padStart(3, "0")}.jsonl`);
+      const records = [
+        { type: "session_meta", payload: { id: `session-${index}`, cwd: repo } },
+        { type: "event_msg", payload: { type: "user_message", message: `Request ${index}` } },
+        {
+          type: "response_item",
+          payload: {
+            type: "message",
+            role: "assistant",
+            content: [{ type: "output_text", text: "Done" }],
+          },
+        },
+      ];
+      yield* fs.writeFileString(
+        file,
+        records.map((record) => JSON.stringify(record) + "\n").join(""),
+      );
+      const modifiedAtSeconds = nowMs / 1000 - (index + 1);
+      yield* fs.utimes(file, modifiedAtSeconds, modifiedAtSeconds);
+    }
+
+    const scannerContext = yield* Layer.build(
+      AgentSessionScanner.layer.pipe(
+        Layer.provide(
+          Layer.mergeAll(
+            ServerConfig.layerTest(claudeHome, { prefix: "t3-import-exclude-config-" }),
+            ServerSettings.layerTest({
+              providerInstances: {
+                [ProviderInstanceId.make("claudeAgent")]: {
+                  driver: ProviderDriverKind.make("claudeAgent"),
+                  config: { homePath: claudeHome },
+                },
+                [ProviderInstanceId.make("codex")]: {
+                  driver: ProviderDriverKind.make("codex"),
+                  config: { homePath: codexHome },
+                },
+                // Keeps the default Pi instance off the developer's real ~/.pi.
+                [ProviderInstanceId.make("pi")]: {
+                  driver: ProviderDriverKind.make("pi"),
+                  enabled: false,
+                  config: {},
+                },
+              },
+            }),
+            Layer.mock(ProjectStore.ProjectStoreV2)({ listShells: () => Effect.succeed([]) }),
+            Layer.succeed(
+              ProviderSessionRuntime.ProviderSessionRuntimeRepository,
+              yield* ProviderSessionRuntime.ProviderSessionRuntimeRepository,
+            ),
+          ),
+        ),
+      ),
+    );
+    const importer = yield* makeImporter([], Effect.void, undefined, undefined, undefined, {
+      workspaceRoot: repo,
+      scanner: Context.get(scannerContext, AgentSessionScanner.AgentSessionScanner),
+    });
+
+    expect(
+      yield* importer.importAll({
+        projects: [
+          {
+            workspaceRoot: repo,
+            title: "repo",
+            excludeProviderSessionIds: Array.from(
+              { length: 100 },
+              (_, index) => `session-${index}`,
+            ),
+          },
+        ],
+      }),
+    ).toEqual({
+      importedCount: 1,
+      skippedCount: 0,
+      createdProjectCount: 0,
+      failedProjectCount: 0,
+    });
+    expect(
+      new Set(
+        importer.published.flatMap((stored) => ("event" in stored ? [stored.event.threadId] : [])),
+      ),
+    ).toEqual(new Set([ThreadId.make("import:codex:session-100")]));
   }).pipe(Effect.scoped, Effect.provide(Layer.merge(persistence, NodeServices.layer))),
 );

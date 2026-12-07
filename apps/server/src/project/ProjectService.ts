@@ -1,10 +1,12 @@
 import {
+  applyThreadFolderEdits,
   CommandId,
   type OrchestrationProjectShell,
   PROJECT_TRACKED_FOLDERS_MAX,
   ProjectId,
   type Project,
   type ProjectCreatePayload,
+  type ProjectThreadFolderEdit,
   type ProjectTrackedFolder,
   type ProjectUpdatePayload,
   type ProjectSnapshot,
@@ -66,6 +68,7 @@ export interface ProjectUpdateInput extends ProjectUpdatePayload {
   /** Added to, and removed by path from, the list the project has when the update commits. */
   readonly trackFolders?: ReadonlyArray<ProjectTrackedFolder> | undefined;
   readonly untrackFolders?: ReadonlyArray<string> | undefined;
+  readonly threadFolderEdits?: ReadonlyArray<ProjectThreadFolderEdit> | undefined;
 }
 
 export interface ProjectBootstrapInput extends ProjectCreateInput {}
@@ -228,6 +231,7 @@ export const make = Effect.gen(function* () {
     projectIcon: row.projectIcon,
     scripts: row.scripts,
     trackedFolders: row.trackedFolders,
+    ...(row.threadFolders.length === 0 ? {} : { threadFolders: row.threadFolders }),
     pinnedAt: row.pinnedAt,
     archivedAt: row.archivedAt,
     createdAt: row.createdAt,
@@ -675,6 +679,16 @@ export const make = Effect.gen(function* () {
         command,
         Effect.fnUntraced(function* (current) {
           if (current === undefined || current.deletedAt !== null) return command;
+          const edited =
+            input.threadFolderEdits === undefined
+              ? command
+              : {
+                  ...command,
+                  threadFolders: applyThreadFolderEdits(
+                    current.threadFolders,
+                    input.threadFolderEdits,
+                  ),
+                };
           if (input.expectedMissingWorkspaceRoot !== undefined) {
             const root = yield* fileSystem.stat(current.workspaceRoot).pipe(
               Effect.map((stat) => (stat.type === "Directory" ? "present" : "missing")),
@@ -710,7 +724,7 @@ export const make = Effect.gen(function* () {
             tracking.length === 0 &&
             root === current.workspaceRoot
           )
-            return command;
+            return edited;
           const listed: ReadonlyArray<ProjectTrackedFolder> =
             input.trackedFolders ?? current.trackedFolders;
           const kept = listed.filter(
@@ -728,7 +742,7 @@ export const make = Effect.gen(function* () {
             ],
             current.trackedFolders,
           );
-          return { ...command, trackedFolders };
+          return { ...edited, trackedFolders };
         }),
         saveProjectSettings(input.projectId, input),
       );

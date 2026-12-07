@@ -340,6 +340,15 @@ const requiredScopesForRpcCall = (
         : AuthOrchestrationReadScope,
     ];
   }
+  // A folder with no project yet can be anywhere on the host, and its sessions carry prompt text.
+  if (
+    method === WS_METHODS.agentSessionsList &&
+    typeof payload === "object" &&
+    payload !== null &&
+    "workspaceRoot" in payload
+  ) {
+    return [AuthFilesystemReadScope];
+  }
   if (method === WS_METHODS.serverUpdateSettings) return requiredScopesForSettingsUpdate(payload);
   // These send the credential they are given to a URL the caller names, as a saved setting would.
   if (

@@ -61,7 +61,7 @@ import {
   AuthOrchestrationOperateScope,
   type ContextMenuSource,
   ProjectId,
-  type ProjectThreadFolder,
+  type ProjectThreadFolderEdit,
   type ScopedThreadRef,
   type ThreadId,
 } from "@t3tools/contracts";
@@ -304,12 +304,8 @@ import {
   sidebarThreadFolderRowId,
 } from "./sidebar/SidebarThreadFolderRow";
 import {
-  addThreadFolder,
-  deleteThreadFolder,
   layoutThreadFolders,
-  moveThreadFolder,
   ownedThreadFolders,
-  renameThreadFolder,
   threadFolderOf,
   threadFolderParentChoices,
   threadFolderPath,
@@ -1418,13 +1414,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   });
   const writeThreadFolders = (
     owner: { readonly environmentId: EnvironmentId; readonly projectId: ProjectId },
-    edit: (folders: readonly ProjectThreadFolder[]) => ProjectThreadFolder[],
+    edit: ProjectThreadFolderEdit,
   ) => {
-    const project = projectByKey.get(`${owner.environmentId}:${owner.projectId}`);
-    if (project === undefined) return;
     void updateProjectFolders({
       environmentId: owner.environmentId,
-      input: { projectId: owner.projectId, threadFolders: edit(project.threadFolders ?? []) },
+      input: { projectId: owner.projectId, threadFolderEdits: [edit] },
     });
   };
   const createThreadFolder = async (
@@ -1433,9 +1427,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   ) => {
     const name = await requestThreadFolderName("create");
     if (name === null) return;
-    writeThreadFolders(owner, (folders) =>
-      addThreadFolder(folders, { id: randomUUID(), name, parentId }),
-    );
+    writeThreadFolders(owner, { type: "create", folder: { id: randomUUID(), name, parentId } });
   };
   const moveThreadToFolder = async (
     thread: Pick<EnvironmentThreadShell, "environmentId" | "id">,
@@ -1456,7 +1448,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const handleThreadFolderContextMenu = useStableCallback(
     (folder: OwnedThreadFolder, position: { x: number; y: number }, source: ContextMenuSource) => {
       const api = readLocalApi();
-      if (!api) return;
+      if (!api || !readEnvironmentScope(folder.environmentId, AuthOrchestrationOperateScope)) {
+        return;
+      }
       const siblings = ownedThreadFolders(
         [...projectByKey.values()].filter(
           (project) =>
@@ -1492,13 +1486,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         } else if (clicked.value === "rename") {
           const name = await requestThreadFolderName("rename", folder.name);
           if (name !== null) {
-            writeThreadFolders(owner, (folders) => renameThreadFolder(folders, folder.id, name));
+            writeThreadFolders(owner, { type: "rename", folderId: folder.id, name });
           }
         } else if (clicked.value === "delete") {
-          writeThreadFolders(owner, (folders) => deleteThreadFolder(folders, folder.id));
+          writeThreadFolders(owner, { type: "delete", folderId: folder.id });
         } else if (clicked.value.startsWith("move:")) {
           const parentId = clicked.value.slice("move:".length) || null;
-          writeThreadFolders(owner, (folders) => moveThreadFolder(folders, folder.id, parentId));
+          writeThreadFolders(owner, { type: "move", folderId: folder.id, parentId });
         }
       })();
     },
@@ -1516,7 +1510,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           api.contextMenu.show(
             [
               { id: "new-thread", label: gt`New thread` },
-              { id: "new-folder", label: gt`New folder` },
+              ...(readEnvironmentScope(group.environmentId, AuthOrchestrationOperateScope)
+                ? [{ id: "new-folder", label: gt`New folder` }]
+                : []),
               { id: "copy-path", label: gt`Copy path` },
               ...(canPinProject(group)
                 ? [
@@ -2431,7 +2427,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     if (!inGroup) return;
     const current = threadFolderOf(group?.threadFolders ?? [], thread);
     if (data.folder === null) {
-      if (current !== null) void moveThreadToFolder(thread, null);
+      if (current !== null && checkThreadOperations([thread]))
+        void moveThreadToFolder(thread, null);
       return;
     }
     // A folder only holds threads of the project that stores it.

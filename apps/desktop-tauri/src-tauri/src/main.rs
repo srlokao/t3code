@@ -48,11 +48,11 @@ mod windows_job {
     unsafe impl Send for KillOnCloseJob {}
 
     impl KillOnCloseJob {
-        pub fn assign(child: &Child) -> Option<Self> {
+        pub fn assign(child: &Child) -> std::io::Result<Self> {
             unsafe {
                 let handle = CreateJobObjectW(std::ptr::null(), std::ptr::null());
                 if handle.is_null() {
-                    return None;
+                    return Err(std::io::Error::last_os_error());
                 }
                 let job = Self(handle);
                 let mut info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
@@ -64,12 +64,12 @@ mod windows_job {
                     std::mem::size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>() as u32,
                 );
                 if configured == 0 {
-                    return None;
+                    return Err(std::io::Error::last_os_error());
                 }
                 if AssignProcessToJobObject(job.0, child.as_raw_handle() as HANDLE) == 0 {
-                    return None;
+                    return Err(std::io::Error::last_os_error());
                 }
-                Some(job)
+                Ok(job)
             }
         }
     }
@@ -83,7 +83,55 @@ mod windows_job {
     }
 }
 
-fn server_command() -> Command {
+/// Resumes the threads of a process started with `CREATE_SUSPENDED`. `Child` does not
+/// expose its primary thread, so the threads are found with a snapshot.
+#[cfg(windows)]
+fn resume_process(pid: u32) -> std::io::Result<()> {
+    use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, Thread32First, Thread32Next, TH32CS_SNAPTHREAD, THREADENTRY32,
+    };
+    use windows_sys::Win32::System::Threading::{OpenThread, ResumeThread, THREAD_SUSPEND_RESUME};
+
+    unsafe {
+        let snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
+        if snapshot == INVALID_HANDLE_VALUE {
+            return Err(std::io::Error::last_os_error());
+        }
+        let mut entry = THREADENTRY32 {
+            dwSize: std::mem::size_of::<THREADENTRY32>() as u32,
+            ..Default::default()
+        };
+        let mut resumed = 0;
+        let mut result: std::io::Result<()> = Ok(());
+        let mut more = Thread32First(snapshot, &mut entry) != 0;
+        while more && result.is_ok() {
+            if entry.th32OwnerProcessID == pid {
+                let thread = OpenThread(THREAD_SUSPEND_RESUME, 0, entry.th32ThreadID);
+                if thread.is_null() {
+                    result = Err(std::io::Error::last_os_error());
+                } else {
+                    if ResumeThread(thread) == u32::MAX {
+                        result = Err(std::io::Error::last_os_error());
+                    }
+                    CloseHandle(thread);
+                    resumed += 1;
+                }
+            }
+            more = Thread32Next(snapshot, &mut entry) != 0;
+        }
+        CloseHandle(snapshot);
+        result?;
+        if resumed == 0 {
+            return Err(std::io::Error::other(
+                "the server process has no thread to resume",
+            ));
+        }
+        Ok(())
+    }
+}
+
+fn server_command(suspended: bool) -> Command {
     let program = std::env::var("CAJUCODE_SERVER_BIN").unwrap_or_else(|_| {
         #[cfg(target_os = "windows")]
         {
@@ -112,8 +160,12 @@ fn server_command() -> Command {
     {
         use std::os::windows::process::CommandExt;
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        command.creation_flags(CREATE_NO_WINDOW);
+        const CREATE_SUSPENDED: u32 = 0x0000_0004;
+        let flags = CREATE_NO_WINDOW | if suspended { CREATE_SUSPENDED } else { 0 };
+        command.creation_flags(flags);
     }
+    #[cfg(not(target_os = "windows"))]
+    let _ = suspended;
     #[cfg(target_os = "linux")]
     {
         use std::os::unix::process::CommandExt;
@@ -198,7 +250,7 @@ fn open_app(window: &WebviewWindow, origin: &Arc<Mutex<Option<String>>>, url: Ur
 
 /// Asks a server that is already running here for a pairing URL.
 fn pair_with_running_server() -> Option<Url> {
-    let output = server_command()
+    let output = server_command(false)
         .arg("pair")
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
@@ -218,7 +270,8 @@ fn start_server(
     origin: &Arc<Mutex<Option<String>>>,
 ) -> Result<(), String> {
     let port = free_port().map_err(|error| error.to_string())?;
-    let mut child = server_command()
+    // On Windows it starts suspended, so the job object owns cmd.exe before it spawns Node.
+    let mut child = server_command(true)
         .args(["start", "--no-browser", "--port", &port.to_string()])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -226,6 +279,17 @@ fn start_server(
         .map_err(|error| {
             format!("Could not run the cajucode command ({error}). Install CajuCode's CLI or set CAJUCODE_SERVER_BIN.")
         })?;
+    #[cfg(windows)]
+    let job = windows_job::KillOnCloseJob::assign(&child)
+        .inspect_err(|error| {
+            eprintln!("[cajucode server] could not tie the server to the window: {error}");
+        })
+        .ok();
+    #[cfg(windows)]
+    if let Err(error) = resume_process(child.id()) {
+        let _ = child.kill();
+        return Err(format!("Could not start the cajucode command ({error})."));
+    }
     let stdout = child.stdout.take().ok_or("The server has no output.")?;
     if let Some(stderr) = child.stderr.take() {
         std::thread::spawn(move || {
@@ -234,8 +298,6 @@ fn start_server(
             }
         });
     }
-    #[cfg(windows)]
-    let job = windows_job::KillOnCloseJob::assign(&child);
     *app.state::<ServerProcess>().0.lock().unwrap() = Some(RunningServer {
         child,
         #[cfg(windows)]

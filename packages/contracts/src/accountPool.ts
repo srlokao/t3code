@@ -41,6 +41,24 @@ export function accountPoolInstanceIds(
   return [primaryId, ...members];
 }
 
+/** Whether an account can run a turn at all (for `model`, when given), whatever its limits. */
+export function canPoolAccountRun(
+  provider: Pick<
+    ServerProvider,
+    "enabled" | "installed" | "status" | "availability" | "auth" | "models"
+  >,
+  model?: string,
+): boolean {
+  return (
+    provider.enabled &&
+    provider.installed &&
+    provider.status === "ready" &&
+    provider.availability !== "unavailable" &&
+    provider.auth.status !== "unauthenticated" &&
+    (model === undefined || provider.models.some((candidate) => candidate.slug === model))
+  );
+}
+
 export function isAccountPoolMember(
   providers: ReadonlyArray<PoolProvider>,
   instanceId: ProviderInstanceId,

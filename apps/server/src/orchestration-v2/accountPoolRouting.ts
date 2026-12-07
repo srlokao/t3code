@@ -1,5 +1,6 @@
 import {
   accountPoolInstanceIds,
+  canPoolAccountRun,
   type ProviderInstanceId,
   type ServerProvider,
 } from "@t3tools/contracts";
@@ -13,16 +14,7 @@ export function accountUsageScore(
   model: string,
   nowMs: number,
 ): number | null {
-  if (
-    !provider.enabled ||
-    !provider.installed ||
-    provider.status !== "ready" ||
-    provider.availability === "unavailable" ||
-    provider.auth.status === "unauthenticated" ||
-    !provider.models.some((candidate) => candidate.slug === model)
-  ) {
-    return null;
-  }
+  if (!canPoolAccountRun(provider, model)) return null;
   let used = 0;
   for (const window of provider.usageLimits?.windows ?? []) {
     if (window.modelIds !== undefined && !window.modelIds.includes(model)) continue;

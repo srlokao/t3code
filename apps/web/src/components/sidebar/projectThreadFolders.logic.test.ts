@@ -1,8 +1,7 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts";
+import { applyThreadFolderEdits, EnvironmentId, ProjectId } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
-  deleteThreadFolder,
   layoutThreadFolders,
   ownedThreadFolders,
   threadFolderParentChoices,
@@ -75,9 +74,26 @@ describe("thread folder edits", () => {
   const plain = folders.map(({ id, name, parentId }) => ({ id, name, parentId }));
 
   it("moves subfolders up when their parent is deleted", () => {
-    expect(deleteThreadFolder(plain, "work")).toEqual([
+    expect(applyThreadFolderEdits(plain, [{ type: "delete", folderId: "work" }])).toEqual([
       { id: "bugs", name: "Bugs", parentId: null },
       { id: "archive", name: "Archive", parentId: null },
+    ]);
+  });
+
+  it("applies later edits to the list as it is, ignoring folders that are gone", () => {
+    expect(
+      applyThreadFolderEdits(plain, [
+        { type: "create", folder: { id: "new", name: "New", parentId: null } },
+        { type: "rename", folderId: "archive", name: "Old" },
+        { type: "move", folderId: "bugs", parentId: "new" },
+        { type: "rename", folderId: "missing", name: "Nothing" },
+        { type: "move", folderId: "new", parentId: "bugs" },
+      ]),
+    ).toEqual([
+      { id: "work", name: "Work", parentId: null },
+      { id: "bugs", name: "Bugs", parentId: "new" },
+      { id: "archive", name: "Old", parentId: null },
+      { id: "new", name: "New", parentId: null },
     ]);
   });
 

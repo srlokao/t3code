@@ -1,5 +1,6 @@
 import {
   accountPoolInstanceIds,
+  canPoolAccountRun,
   type EnvironmentId,
   type ModelSelection,
   type ServerSettings,
@@ -87,13 +88,14 @@ function exhaustedPoolUsageWindow(
   now: number,
   model?: string,
 ) {
-  const windows = accountPoolInstanceIds(providers, instanceId).map((id) =>
-    exhaustedUsageWindow(
-      providers.find((provider) => provider.instanceId === id),
-      now,
-      model,
-    ),
-  );
+  const windows = accountPoolInstanceIds(providers, instanceId).flatMap((id) => {
+    const provider = providers.find((candidate) => candidate.instanceId === id);
+    // The server never routes to an extra account that cannot run, so it leaves no room.
+    if (id !== instanceId && (provider === undefined || !canPoolAccountRun(provider))) {
+      return [];
+    }
+    return [exhaustedUsageWindow(provider, now, model)];
+  });
   if (windows.some((window) => window === undefined)) return undefined;
   const resetTime = (window: ServerProviderUsageWindow | undefined) => {
     const time = window?.resetsAt ? Date.parse(window.resetsAt) : Number.NaN;
