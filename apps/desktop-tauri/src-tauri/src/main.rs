@@ -10,16 +10,78 @@ use std::io::{BufRead, BufReader};
 use std::net::TcpListener;
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
 
 use tauri::{AppHandle, Manager, RunEvent, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 use tauri_plugin_opener::OpenerExt;
 use url::Url;
 
-const SERVER_STOP_GRACE: Duration = Duration::from_secs(10);
+#[cfg(unix)]
+const SERVER_STOP_GRACE: std::time::Duration = std::time::Duration::from_secs(10);
 
 #[derive(Default)]
-struct ServerProcess(Mutex<Option<Child>>);
+struct ServerProcess(Mutex<Option<RunningServer>>);
+
+struct RunningServer {
+    child: Child,
+    // Dropped last: closing it ends the server's whole process tree.
+    #[cfg(windows)]
+    _job: Option<windows_job::KillOnCloseJob>,
+}
+
+/// `cajucode.cmd` runs the server as a grandchild, so killing the child alone would
+/// orphan it. A job object that kills its processes when its last handle closes also
+/// stops the server when the window crashes.
+#[cfg(windows)]
+mod windows_job {
+    use std::os::windows::io::AsRawHandle;
+    use std::process::Child;
+    use windows_sys::Win32::Foundation::{CloseHandle, HANDLE};
+    use windows_sys::Win32::System::JobObjects::{
+        AssignProcessToJobObject, CreateJobObjectW, JobObjectExtendedLimitInformation,
+        SetInformationJobObject, JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
+        JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+    };
+
+    pub struct KillOnCloseJob(HANDLE);
+
+    // The handle is only closed, once, by its owner.
+    unsafe impl Send for KillOnCloseJob {}
+
+    impl KillOnCloseJob {
+        pub fn assign(child: &Child) -> Option<Self> {
+            unsafe {
+                let handle = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+                if handle.is_null() {
+                    return None;
+                }
+                let job = Self(handle);
+                let mut info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+                info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+                let configured = SetInformationJobObject(
+                    job.0,
+                    JobObjectExtendedLimitInformation,
+                    &info as *const _ as *const core::ffi::c_void,
+                    std::mem::size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>() as u32,
+                );
+                if configured == 0 {
+                    return None;
+                }
+                if AssignProcessToJobObject(job.0, child.as_raw_handle() as HANDLE) == 0 {
+                    return None;
+                }
+                Some(job)
+            }
+        }
+    }
+
+    impl Drop for KillOnCloseJob {
+        fn drop(&mut self) {
+            unsafe {
+                CloseHandle(self.0);
+            }
+        }
+    }
+}
 
 fn server_command() -> Command {
     let program = std::env::var("CAJUCODE_SERVER_BIN").unwrap_or_else(|_| {
@@ -168,15 +230,21 @@ fn start_server(
     if let Some(stderr) = child.stderr.take() {
         std::thread::spawn(move || {
             for line in BufReader::new(stderr).lines().map_while(Result::ok) {
-                eprintln!("[t3] {line}");
+                eprintln!("[cajucode server] {line}");
             }
         });
     }
-    *app.state::<ServerProcess>().0.lock().unwrap() = Some(child);
+    #[cfg(windows)]
+    let job = windows_job::KillOnCloseJob::assign(&child);
+    *app.state::<ServerProcess>().0.lock().unwrap() = Some(RunningServer {
+        child,
+        #[cfg(windows)]
+        _job: job,
+    });
 
     let mut opened = false;
     for line in BufReader::new(stdout).lines().map_while(Result::ok) {
-        println!("[t3] {line}");
+        println!("[cajucode server] {line}");
         if !opened {
             if let Some(url) = pairing_url(&line) {
                 open_app(window, origin, url);
@@ -211,21 +279,22 @@ fn connect(app: AppHandle, window: WebviewWindow, origin: Arc<Mutex<Option<Strin
 }
 
 fn stop_server(app: &AppHandle) {
-    let Some(mut child) = app.state::<ServerProcess>().0.lock().unwrap().take() else {
+    let Some(server) = app.state::<ServerProcess>().0.lock().unwrap().take() else {
         return;
     };
+    let mut child = server.child;
     #[cfg(unix)]
     {
         // SIGTERM lets the server close its database cleanly.
         unsafe {
             libc::kill(child.id() as libc::pid_t, libc::SIGTERM);
         }
-        let deadline = Instant::now() + SERVER_STOP_GRACE;
-        while Instant::now() < deadline {
+        let deadline = std::time::Instant::now() + SERVER_STOP_GRACE;
+        while std::time::Instant::now() < deadline {
             if matches!(child.try_wait(), Ok(Some(_))) {
                 return;
             }
-            std::thread::sleep(Duration::from_millis(100));
+            std::thread::sleep(std::time::Duration::from_millis(100));
         }
     }
     let _ = child.kill();
