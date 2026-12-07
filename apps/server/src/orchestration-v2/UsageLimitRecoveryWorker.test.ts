@@ -4,6 +4,7 @@ import {
   RunId,
   ThreadId,
   type OrchestrationV2DomainEvent,
+  type OrchestrationV2ServerCommand,
   type ServerProvider,
 } from "@t3tools/contracts";
 import * as Clock from "effect/Clock";
@@ -50,7 +51,10 @@ it.effect("idle sweeps skip SQL until the next wake time or a relevant event", (
               ),
           }),
           Layer.mock(ThreadManagement.ThreadManagementService)({}),
-          Layer.mock(ProviderRegistry.ProviderRegistry)({ streamChanges: Stream.never }),
+          Layer.mock(ProviderRegistry.ProviderRegistry)({
+            getProviders: Effect.succeed([]),
+            streamChanges: Stream.never,
+          }),
           Layer.mock(Orchestrator.OrchestratorV2)({
             streamDomainEvents: Stream.fromQueue(events),
           }),
@@ -164,7 +168,7 @@ describe("pickSwitchAccount", () => {
   const pick = (
     providers: ReadonlyArray<ServerProvider>,
     limitedUntil = new Map<ProviderInstanceId, number>(),
-  ) => pickSwitchAccount({ providers, thread, limitedUntil, nowMs });
+  ) => pickSwitchAccount({ providers, thread, limitedUntil, nowMs, onlyPool: false });
 
   it("picks the ready account of the same provider with the most room", () => {
     assert.equal(
@@ -212,4 +216,110 @@ describe("pickSwitchAccount", () => {
       modelSelection: { instanceId: ProviderInstanceId.make("next"), model: "claude-opus" },
     });
   });
+
+  it("only picks accounts of the thread's pool when asked to", () => {
+    const pooled = [
+      claudeAccount("claude", { usageLimits: usage(100) }),
+      claudeAccount("claude_work", {
+        accountOf: ProviderInstanceId.make("claude"),
+        usageLimits: usage(50),
+      }),
+      claudeAccount("claude_free", { usageLimits: usage(10) }),
+    ];
+    assert.equal(
+      pickSwitchAccount({
+        providers: pooled,
+        thread,
+        limitedUntil: new Map(),
+        nowMs,
+        onlyPool: true,
+      }),
+      "claude_work",
+    );
+  });
+});
+
+describe("account pool switching", () => {
+  const poolProviders = [
+    claudeAccount("claude", { usageLimits: usage(100) }),
+    claudeAccount("claude_work", {
+      accountOf: ProviderInstanceId.make("claude"),
+      usageLimits: usage(10),
+    }),
+  ];
+
+  const withWorker = (
+    providers: ReadonlyArray<ServerProvider>,
+    candidates: ReadonlyArray<ProjectionStore.ProjectionLimitRecoveryCandidate>,
+    body: (
+      dispatched: Queue.Queue<OrchestrationV2ServerCommand>,
+      swept: Queue.Queue<void>,
+    ) => Effect.Effect<void>,
+  ) =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(nowMs);
+      const dispatched = yield* Queue.unbounded<OrchestrationV2ServerCommand>();
+      const swept = yield* Queue.unbounded<void>();
+      const layer = UsageLimitRecoveryWorker.layer.pipe(
+        Layer.provide(
+          Layer.mergeAll(
+            Scheduler.layer,
+            Layer.mock(ProjectionStore.ProjectionStoreV2)({
+              getLimitRecoveryCandidates: () => Effect.succeed(candidates),
+              getLimitRecoveryWakeAt: () => Queue.offer(swept, undefined).pipe(Effect.as(null)),
+            }),
+            Layer.mock(ThreadManagement.ThreadManagementService)({
+              dispatch: (command) =>
+                Queue.offer(dispatched, command).pipe(
+                  Effect.as({ sequence: 1, storedEvents: [] } as never),
+                ),
+            }),
+            Layer.mock(ProviderRegistry.ProviderRegistry)({
+              getProviders: Effect.succeed(providers),
+              streamChanges: Stream.never,
+            }),
+            Layer.mock(Orchestrator.OrchestratorV2)({ streamDomainEvents: Stream.never }),
+            Layer.mock(ServerSettings.ServerSettingsService)({
+              getSettings: Effect.succeed({
+                autoResumeLimitedThreads: false,
+                snoozeLimitedThreads: false,
+                switchLimitedAccounts: false,
+              } as never),
+              streamChanges: Stream.never,
+            }),
+          ),
+        ),
+      );
+      yield* body(dispatched, swept).pipe(Effect.provide(layer));
+    });
+
+  it.effect("moves a limited thread to another account of its pool when switching is off", () =>
+    withWorker(poolProviders, [failedThread(0, -HOUR_MS)], (dispatched) =>
+      Effect.gen(function* () {
+        const command = yield* Queue.take(dispatched);
+        assert.deepInclude(command, {
+          type: "message.dispatch",
+          modelSelection: {
+            instanceId: ProviderInstanceId.make("claude_work"),
+            model: "claude-opus",
+          },
+        });
+      }),
+    ),
+  );
+
+  it.effect("leaves a limited thread outside any pool alone when switching is off", () =>
+    withWorker(
+      [
+        claudeAccount("claude", { usageLimits: usage(100) }),
+        claudeAccount("claude_spare", { usageLimits: usage(10) }),
+      ],
+      [failedThread(0, -HOUR_MS)],
+      (dispatched, swept) =>
+        Effect.gen(function* () {
+          yield* Queue.take(swept);
+          assert.equal(yield* Queue.size(dispatched), 0);
+        }),
+    ),
+  );
 });

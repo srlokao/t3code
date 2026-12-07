@@ -10353,9 +10353,8 @@ describe("ClaudeAdapterV2 background wake turns", () => {
       const terminal = yield* Queue.take(harness.terminalReceipts);
       assert.equal(terminal.status, "failed");
       if (terminal.status !== "failed") return;
-      assert.include(terminal.failure.message, "run `claude auth login`");
-      assert.include(terminal.failure.message, configDir);
-      assert.include(terminal.failure.message, JSON.stringify(cwd));
+      assert.include(terminal.failure.message, "claude auth login");
+      assert.include(terminal.failure.message, JSON.stringify(configDir));
       assert.notInclude(terminal.failure.message, "repeated API errors");
     }).pipe(
       Effect.provide(

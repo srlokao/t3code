@@ -13,6 +13,7 @@ export interface UnavailableProviderSnapshotInput {
   readonly instanceId: ProviderInstanceId;
   readonly displayName?: string | undefined;
   readonly accentColor?: string | undefined;
+  readonly accountOf?: ProviderInstanceId | undefined;
   readonly reason: string;
   readonly checkedAt?: string;
 }
@@ -45,6 +46,7 @@ export const buildUnavailableProviderSnapshot = Effect.fn(
     ...base,
     instanceId: input.instanceId,
     ...(input.accentColor ? { accentColor: input.accentColor } : {}),
+    ...(input.accountOf ? { accountOf: input.accountOf } : {}),
     driver:
       typeof input.driverKind === "string"
         ? ProviderDriverKind.make(input.driverKind)

@@ -6,6 +6,7 @@ import {
   type ServerProvider,
 } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
+import { resolveComposerProviderSelection } from "./components/ChatView.logic";
 import {
   applyProviderInstanceSettings,
   brandProviderInstanceEntries,
@@ -13,7 +14,9 @@ import {
   deriveProviderInstanceEntries,
   getDefaultProviderInstanceModel,
   isProviderInstancePickerReady,
+  providerInstanceEntriesFor,
   resolveDefaultProviderModelSelection,
+  resolvePickerInstanceId,
   resolveSelectableProviderInstance,
   shouldShowInstanceBadge,
 } from "./providerInstances";
@@ -56,6 +59,41 @@ const model = (slug: string, isCustom = false, isDefault = false) => ({
   isCustom,
   ...(isDefault ? { isDefault: true } : {}),
   capabilities: {},
+});
+
+describe("account pools in the picker", () => {
+  const settings: Parameters<typeof providerInstanceEntriesFor>[1] = {
+    providerInstances: {},
+    projectSettingsOverrides: {},
+  };
+  const claude = ProviderDriverKind.make("claudeAgent");
+  const providers: ReadonlyArray<ServerProvider> = [
+    provider({ provider: claude, instanceId: "claudeAgent" }),
+    {
+      ...provider({ provider: claude, instanceId: "claudeAgent_2" }),
+      accountOf: ProviderInstanceId.make("claudeAgent"),
+    },
+  ];
+
+  it("lists a pool once, under its primary", () => {
+    expect(
+      providerInstanceEntriesFor(providers, settings, null).map((entry) => entry.instanceId),
+    ).toEqual(["claudeAgent"]);
+  });
+
+  it("resolves a thread on an extra account to the primary entry", () => {
+    const member = ProviderInstanceId.make("claudeAgent_2");
+    const { requestedInstanceId, selectedProviderEntry } = resolveComposerProviderSelection({
+      entries: providerInstanceEntriesFor(providers, settings, null),
+      candidateInstanceIds: [member].map((instanceId) =>
+        resolvePickerInstanceId(providers, instanceId),
+      ),
+      lockedProvider: claude,
+      lockedInstanceId: resolvePickerInstanceId(providers, member),
+    });
+    expect(requestedInstanceId).toBe("claudeAgent");
+    expect(selectedProviderEntry?.instanceId).toBe("claudeAgent");
+  });
 });
 
 describe("isProviderInstancePickerReady", () => {

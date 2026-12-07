@@ -26,7 +26,7 @@ import {
   ProviderDriverKind,
   type ProjectId,
   type ProviderInstanceConfig,
-  type ProviderInstanceId,
+  ProviderInstanceId,
   type ServerProvider,
   resolveEnvironmentMachineKind,
   resolveProjectProviderInstanceEnabled,
@@ -129,7 +129,9 @@ import {
   buildProviderEnvironmentOptions,
   buildProviderInstanceOverridePatch,
   classifyProviderEnvironmentAccess,
+  claudeExtraAccountInstance,
   isProviderSettingsEnvironmentAvailable,
+  nextClaudeAccountNumber,
   type ProviderEnvironmentAccess,
   type ProviderOperateAccess,
   resolveRemoteOperateAccess,
@@ -942,6 +944,40 @@ export function EnvironmentProviderSettings({
     }
   });
 
+  const addClaudeAccount = useStableCallback(async (primaryInstanceId: ProviderInstanceId) => {
+    const takenInstanceIds = new Set<string>([
+      ...Object.keys(settings.providerInstances ?? {}),
+      ...serverProviders.map((provider) => provider.instanceId),
+    ]);
+    const accountNumber = nextClaudeAccountNumber(takenInstanceIds);
+    const instanceId = ProviderInstanceId.make(`claudeAgent_${accountNumber}`);
+    const result = await persistProviderInstance({
+      operation: "create",
+      instanceId,
+      instance: {
+        driver: ProviderDriverKind.make("claudeAgent"),
+        enabled: true,
+        displayName: `Claude ${accountNumber}`,
+        accountOf: primaryInstanceId,
+        config: { accountHomePath: `~/.cajucode/claude-accounts/${instanceId}` },
+      },
+    });
+    if (result._tag === "Failure") {
+      if (isAtomCommandInterrupted(result)) return;
+      const error = squashAtomCommandFailure(result);
+      toastManager.add({
+        type: "error",
+        title: gt`Could not add provider instance`,
+        description:
+          error instanceof Error
+            ? (thrownErrorMessage(error, resolveNow) ?? error.message)
+            : gt`The settings update failed.`,
+      });
+      return;
+    }
+    setSelectedInstanceId(instanceId);
+  });
+
   const writeProjectOverride = useStableCallback(
     (instanceId: ProviderInstanceId, next: boolean | undefined) => {
       updateSettings({
@@ -968,14 +1004,32 @@ export function EnvironmentProviderSettings({
     updateModelPreferences: stableUpdateModelPreferences,
     toggleModelFavorite: stableToggleModelFavorite,
     selectInstance: setSelectedInstanceId,
+    addClaudeAccount: canAddProvider ? addClaudeAccount : undefined,
   };
   // resolveModelPreferences falls back to a fresh `[]`; keep it stable for the rows.
   const favorites = settings.favorites.length > 0 ? settings.favorites : NO_FAVORITES;
 
   const representativeProjectId = projectIds[0];
+  const defaultClaudeInstanceId = defaultInstanceIdForDriver(
+    ProviderDriverKind.make("claudeAgent"),
+  );
+  const defaultClaudeProvider = serverProviders.find(
+    (provider) => provider.instanceId === defaultClaudeInstanceId,
+  );
+  const defaultClaudeName =
+    defaultClaudeProvider === undefined
+      ? undefined
+      : providerInstanceName(
+          settings.providerInstances?.[defaultClaudeInstanceId] ?? {
+            driver: ProviderDriverKind.make("claudeAgent"),
+          },
+        );
   const renderProviderInstance = (row: InstanceRow, mode: "list" | "editor") => {
     const showProjectOverride =
       representativeProjectId !== undefined && supportsProjectProviderOverrides;
+    const accountOfId =
+      row.explicitInstance?.accountOf ??
+      serverProviders.find((provider) => provider.instanceId === row.instanceId)?.accountOf;
     return (
       <ProviderInstanceRow
         key={row.instanceId}
@@ -985,6 +1039,14 @@ export function EnvironmentProviderSettings({
         driver={row.driver}
         explicitInstance={row.explicitInstance}
         isDefault={row.isDefault}
+        accountOfName={
+          accountOfId === undefined
+            ? undefined
+            : providerInstanceName(
+                settings.providerInstances?.[accountOfId] ?? { driver: row.driver },
+              )
+        }
+        defaultClaudeName={defaultClaudeName}
         isDirty={row.isDirty === true}
         mode={mode}
         selected={mode === "list" && selectedRow?.instanceId === row.instanceId}
@@ -1269,6 +1331,7 @@ interface ProviderInstanceRowActions {
   readonly updateModelPreferences: ReturnType<typeof useUpdateEnvironmentModelPreferences>;
   readonly toggleModelFavorite: ReturnType<typeof useToggleEnvironmentModelFavorite>;
   readonly selectInstance: (instanceId: ProviderInstanceId) => void;
+  readonly addClaudeAccount?: ((primaryInstanceId: ProviderInstanceId) => void) | undefined;
 }
 
 const NO_MODELS: ReadonlyArray<string> = [];
@@ -1281,6 +1344,8 @@ function ProviderInstanceRow({
   driver,
   explicitInstance,
   isDefault,
+  accountOfName,
+  defaultClaudeName,
   isDirty,
   mode,
   selected,
@@ -1301,6 +1366,9 @@ function ProviderInstanceRow({
   readonly driver: ProviderDriverKind;
   readonly explicitInstance: ProviderInstanceConfig | undefined;
   readonly isDefault: boolean;
+  /** Display name of the pool primary this instance is an extra account of; undefined otherwise. */
+  readonly accountOfName: string | undefined;
+  readonly defaultClaudeName: string | undefined;
   readonly isDirty: boolean;
   readonly mode: "list" | "editor";
   readonly selected: boolean;
@@ -1349,6 +1417,52 @@ function ProviderInstanceRow({
       }
     : undefined;
   const codexSetupMode = driver === "codex" ? readCodexSetupMode(instance.config) : null;
+  const claudeAccountActionable = mode === "editor" && !readOnly && driver === "claudeAgent";
+  const addClaudeAccount =
+    claudeAccountActionable && accountOfName === undefined ? actions.addClaudeAccount : undefined;
+  const accountSetup =
+    claudeAccountActionable && accountOfName !== undefined ? (
+      <SettingsRow
+        title={gt`Account`}
+        description={gt`Extra account of ${{ provider: accountOfName }}. Threads use whichever account has room; models and preferences come from ${{ provider: accountOfName }}.`}
+        control={
+          <Button
+            size="xs"
+            variant="outline"
+            onClick={() => {
+              const { accountOf: _omit, ...standalone } = instance;
+              void actions.updateInstance(instanceId, instance, standalone);
+            }}
+          >
+            <T>Use as a separate provider</T>
+          </Button>
+        }
+      />
+    ) : claudeAccountActionable && !isDefault && defaultClaudeName !== undefined ? (
+      <SettingsRow
+        title={gt`Account`}
+        description={gt`Adds this account to ${{ provider: defaultClaudeName }}. Threads use whichever account has room; models and preferences come from ${{ provider: defaultClaudeName }}.`}
+        control={
+          <Button
+            size="xs"
+            variant="outline"
+            onClick={() =>
+              void actions.updateInstance(
+                instanceId,
+                instance,
+                claudeExtraAccountInstance({
+                  instanceId,
+                  instance,
+                  primaryInstanceId: defaultInstanceIdForDriver(driver),
+                }),
+              )
+            }
+          >
+            <T>Use as an extra Claude account</T>
+          </Button>
+        }
+      />
+    ) : null;
   const recommendedVersion = liveProvider?.compatibilityAdvisory?.recommendedVersion;
   const canInstallRecommended =
     !readOnly &&
@@ -1384,6 +1498,8 @@ function ProviderInstanceRow({
         ) : undefined
       }
       canWriteSettings={canWriteSettings}
+      accountSetup={accountSetup}
+      showModels={accountOfName === undefined}
       setup={
         mode === "editor" && driver === "antigravity" ? (
           <ProviderSetupSection
@@ -1449,11 +1565,21 @@ function ProviderInstanceRow({
           : undefined
       }
       headerAction={
-        mode === "editor" && isDefault && isDirty ? (
-          <SettingResetButton
-            ariaLabel={gt`Reset ${{ provider: resetLabel }} provider settings to default`}
-            onClick={() => actions.resetDefaultInstance(driver)}
-          />
+        mode === "editor" ? (
+          <div className="flex items-center gap-1.5">
+            {addClaudeAccount ? (
+              <Button size="xs" variant="outline" onClick={() => addClaudeAccount(instanceId)}>
+                <PlusIcon className="size-3" />
+                <T>Add account</T>
+              </Button>
+            ) : null}
+            {isDefault && isDirty ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset ${{ provider: resetLabel }} provider settings to default`}
+                onClick={() => actions.resetDefaultInstance(driver)}
+              />
+            ) : null}
+          </div>
         ) : null
       }
       hiddenModels={hiddenModels}

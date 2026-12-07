@@ -18,6 +18,7 @@ import {
   type EnvironmentId,
   type MessageId,
   type ModelSelection,
+  resolveAccountPoolPrimaryId,
   type ServerConfig as T3ServerConfig,
   type UsageLimitsReport,
 } from "@t3tools/contracts";
@@ -629,10 +630,15 @@ export const ThreadComposer = function ThreadComposer(props: ThreadComposerProps
     lockedProviderInstanceId,
     props.selectedThread.projectId,
   );
+  // The list offers only pool primaries, so a thread on an extra account matches its primary.
+  const currentPrimaryInstanceId = resolveAccountPoolPrimaryId(
+    props.serverConfig?.providers ?? [],
+    currentModelSelection.instanceId,
+  );
   const currentModelOption =
     modelOptions.find(
       (option) =>
-        option.selection.instanceId === currentModelSelection.instanceId &&
+        option.selection.instanceId === currentPrimaryInstanceId &&
         option.selection.model === currentModelSelection.model,
     ) ?? null;
   const openSettings = () => {

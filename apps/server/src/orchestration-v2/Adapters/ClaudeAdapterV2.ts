@@ -212,7 +212,9 @@ import {
   claudeLocalSettingsDirectory,
   claudeSignedOutMessage,
   makeClaudeEnvironment,
+  materializeClaudeAccountHome,
   mergeClaudeProcessEnvironment,
+  resolveClaudeConfigDir,
   resolveClaudeHomePath,
 } from "../../provider/Drivers/ClaudeHome.ts";
 import {
@@ -6372,6 +6374,7 @@ export interface ClaudeAdapterV2Options {
     ) => Effect.Effect<void>;
   };
   readonly installationGate?: ProviderInstallationGate.ProviderInstallationGate["Service"];
+  readonly materializeAccountHome?: Effect.Effect<void>;
 }
 
 export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
@@ -14598,6 +14601,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
           const resolvedTurnCwd = yield* fileSystem
             .realPath(turnInput.runtimePolicy.cwd ?? ".")
             .pipe(Effect.orElseSucceed(() => turnInput.runtimePolicy.cwd));
+          if (adapterOptions.materializeAccountHome) yield* adapterOptions.materializeAccountHome;
           // Read right before opening so an update during startup counts too.
           const openQueryRuntime = reportStartupPhase("launch").pipe(
             Effect.andThen(readProgram),
@@ -16492,6 +16496,15 @@ export const createClaudeAdapterV2 = Effect.fn("ClaudeAdapterV2Driver.create")(
     const claudeEnvironment = yield* makeClaudeEnvironment(config, baseEnvironment);
     const path = yield* Path.Path;
     const random = yield* SecureRandom.SecureRandom;
+    const sharedHomePath = yield* resolveClaudeHomePath(config, baseEnvironment);
+    const accountHomePath = yield* resolveClaudeConfigDir(config, baseEnvironment);
+    const materializeAccountHome =
+      config.accountHomePath.trim().length > 0
+        ? materializeClaudeAccountHome({ sharedHomePath, accountHomePath }).pipe(
+            Effect.provideService(FileSystem.FileSystem, fileSystem),
+            Effect.provideService(Path.Path, path),
+          )
+        : Effect.void;
     const binaryPath = yield* resolveClaudeSdkExecutablePath(
       expandHomePath(config.binaryPath, yield* HostProcess.HomeDirectory),
       claudeEnvironment,
@@ -16508,6 +16521,7 @@ export const createClaudeAdapterV2 = Effect.fn("ClaudeAdapterV2Driver.create")(
       queryRunner,
       continuationRequests,
       installationGate,
+      materializeAccountHome,
       ...hooks,
     });
   },

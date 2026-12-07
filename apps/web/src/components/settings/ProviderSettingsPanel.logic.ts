@@ -4,6 +4,7 @@ import {
   type EnvironmentId,
   type ProjectId,
   type ProjectSettingsOverrides,
+  type ProviderInstanceConfig,
   type ProviderInstanceId,
   sessionGrantsScope,
   type ServerSettings,
@@ -80,6 +81,41 @@ export function resolveRemoteOperateAccess(input: {
   if (input.hasError) return "denied";
   if (input.session === null) return input.isPending ? "pending" : "denied";
   return sessionGrantsScope(input.session, AuthProvidersManageScope) ? "granted" : "denied";
+}
+
+/** The lowest free `claudeAgent_<n>` id number for a new extra Claude account, counting from 2. */
+export function nextClaudeAccountNumber(takenInstanceIds: ReadonlySet<string>): number {
+  let accountNumber = 2;
+  while (takenInstanceIds.has(`claudeAgent_${accountNumber}`)) accountNumber += 1;
+  return accountNumber;
+}
+
+/**
+ * An existing Claude instance becomes an extra account of the primary. It keeps its own home folder
+ * as the account's home, and the shared home now comes from the primary.
+ */
+export function claudeExtraAccountInstance(input: {
+  readonly instanceId: ProviderInstanceId;
+  readonly instance: ProviderInstanceConfig;
+  readonly primaryInstanceId: ProviderInstanceId;
+}): ProviderInstanceConfig {
+  const config =
+    input.instance.config !== null && typeof input.instance.config === "object"
+      ? (input.instance.config as Record<string, unknown>)
+      : {};
+  const accountHomePath =
+    trimmedConfigString(config.accountHomePath) ||
+    trimmedConfigString(config.homePath) ||
+    `~/.cajucode/claude-accounts/${input.instanceId}`;
+  return {
+    ...input.instance,
+    accountOf: input.primaryInstanceId,
+    config: { ...config, homePath: "", accountHomePath },
+  };
+}
+
+function trimmedConfigString(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
 }
 
 /** Send providerInstances even when empty; omission preserves the stored map for older clients. */

@@ -14,8 +14,10 @@ import type {
   ServerConfig as T3ServerConfig,
 } from "@t3tools/contracts";
 import {
+  isAccountPoolMember,
   isManagedDriverAllowed,
   isProviderDriverKind,
+  resolveAccountPoolPrimaryId,
   resolveProjectProviderInstanceEnabled,
 } from "@t3tools/contracts";
 import {
@@ -316,13 +318,30 @@ export function withStoredThreadModelOptions(
   return { ...selection, options: stored.options };
 }
 
+/** The selection with a pool member's id replaced by its pool's primary; other selections keep their identity. */
+function withPoolPrimary(
+  providers: T3ServerConfig["providers"],
+  selection: ModelSelection,
+): ModelSelection {
+  const instanceId = resolveAccountPoolPrimaryId(providers, selection.instanceId);
+  return instanceId === selection.instanceId ? selection : { ...selection, instanceId };
+}
+
 export function buildModelOptions(
   config: T3ServerConfig | null | undefined,
-  fallbackModelSelection: ModelSelection | null,
-  providerInstanceId: ModelSelection["instanceId"] | undefined,
+  requestedFallbackSelection: ModelSelection | null,
+  requestedInstanceId: ModelSelection["instanceId"] | undefined,
   projectId: ProjectId | null,
   includeHidden = false,
 ): ReadonlyArray<ModelOption> {
+  // Extra accounts of a pool are not listed, so a request for one stands for its primary.
+  const pooledProviders = config?.providers ?? [];
+  const fallbackModelSelection =
+    requestedFallbackSelection && withPoolPrimary(pooledProviders, requestedFallbackSelection);
+  const providerInstanceId =
+    requestedInstanceId === undefined
+      ? undefined
+      : resolveAccountPoolPrimaryId(pooledProviders, requestedInstanceId);
   const options = new Map<string, ModelOption>();
   const lockedProvider = config?.providers.find(
     (provider) => provider.instanceId === providerInstanceId,
@@ -378,6 +397,7 @@ export function buildModelOptions(
 
   for (const provider of config?.providers ?? []) {
     if (
+      isAccountPoolMember(config?.providers ?? [], provider.instanceId) ||
       !matchesLockedProvider(provider) ||
       isDriverDisallowed(config, provider.driver) ||
       !isProviderEnabledForProject(config, provider, projectId) ||

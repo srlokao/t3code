@@ -2,6 +2,8 @@ import { pipe } from "effect/Function";
 import {
   DEFAULT_MODEL_BY_PROVIDER,
   defaultInstanceIdForDriver,
+  isAccountPoolMember,
+  resolveAccountPoolPrimaryId,
   resolveProjectProviderInstanceEnabled,
   type ModelSelection,
   type ProjectId,
@@ -186,7 +188,10 @@ function applyProviderInstanceBranding(
   };
 }
 
-/** Picker order: each driver's default instance first, then its custom instances. */
+/**
+ * Picker order: each driver's default instance first, then its custom instances. Extra accounts of
+ * a pool are left out: the picker offers the pool's primary, and the server picks the account.
+ */
 export function providerInstanceEntriesFor(
   providers: ReadonlyArray<ServerProvider>,
   settings: Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">,
@@ -194,9 +199,18 @@ export function providerInstanceEntriesFor(
 ): ReadonlyArray<ProviderInstanceEntry> {
   return pipe(
     deriveProviderInstanceEntries(providers),
+    (entries) => entries.filter((entry) => !isAccountPoolMember(providers, entry.instanceId)),
     (entries) => applyProviderInstanceSettings(entries, settings, projectId),
     sortProviderInstanceEntries,
   );
+}
+
+/** The picker lists pool primaries only, so a thread on an extra account stands for its primary. */
+export function resolvePickerInstanceId(
+  providers: ReadonlyArray<ServerProvider>,
+  instanceId: ProviderInstanceId | null | undefined,
+): ProviderInstanceId | null | undefined {
+  return instanceId == null ? instanceId : resolveAccountPoolPrimaryId(providers, instanceId);
 }
 
 function sortProviderInstanceEntries(

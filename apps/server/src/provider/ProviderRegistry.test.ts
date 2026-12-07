@@ -5123,7 +5123,7 @@ it.layer(
             const expected = homePath ? (yield* Path.Path).resolve(configDir) : configDir;
             assert.include(
               status.message ?? "",
-              `CLAUDE_CONFIG_DIR set to ${JSON.stringify(expected)}`,
+              `CLAUDE_CONFIG_DIR=${JSON.stringify(expected)}`,
               "a bare `claude auth login` signs in ~/.claude, not this instance's config dir",
             );
           }

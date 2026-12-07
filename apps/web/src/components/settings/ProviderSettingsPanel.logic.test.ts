@@ -1,6 +1,7 @@
 import {
   AuthProvidersManageScope,
   ProjectId,
+  ProviderDriverKind,
   ProviderInstanceId,
   type ServerSettings,
 } from "@t3tools/contracts";
@@ -8,8 +9,46 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   buildProviderInstanceOverridePatch,
+  claudeExtraAccountInstance,
+  nextClaudeAccountNumber,
   resolveRemoteOperateAccess,
 } from "./ProviderSettingsPanel.logic";
+
+describe("Claude extra accounts", () => {
+  it("numbers a new extra account after the taken ones", () => {
+    expect(nextClaudeAccountNumber(new Set())).toBe(2);
+    expect(
+      nextClaudeAccountNumber(new Set(["claudeAgent", "claudeAgent_2", "claudeAgent_3"])),
+    ).toBe(4);
+  });
+
+  it("keeps a separate Claude home as the extra account's home", () => {
+    expect(
+      claudeExtraAccountInstance({
+        instanceId: ProviderInstanceId.make("claudeAgent_work"),
+        instance: {
+          driver: ProviderDriverKind.make("claudeAgent"),
+          config: { homePath: "~/.claude-work" },
+        },
+        primaryInstanceId: ProviderInstanceId.make("claudeAgent"),
+      }),
+    ).toEqual({
+      driver: "claudeAgent",
+      accountOf: "claudeAgent",
+      config: { homePath: "", accountHomePath: "~/.claude-work" },
+    });
+  });
+
+  it("defaults the extra account's home to its own folder", () => {
+    expect(
+      claudeExtraAccountInstance({
+        instanceId: ProviderInstanceId.make("claudeAgent_work"),
+        instance: { driver: ProviderDriverKind.make("claudeAgent") },
+        primaryInstanceId: ProviderInstanceId.make("claudeAgent"),
+      }).config,
+    ).toEqual({ homePath: "", accountHomePath: "~/.cajucode/claude-accounts/claudeAgent_work" });
+  });
+});
 
 describe("buildProviderInstanceOverridePatch", () => {
   const projectId = ProjectId.make("project-a");

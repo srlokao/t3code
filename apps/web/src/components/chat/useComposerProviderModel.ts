@@ -7,13 +7,16 @@ import { draftModelSelectionApplies } from "../../lib/chatThreadActions";
 import {
   type ModelSelection,
   type ProjectId,
+  type ProviderInstanceId,
   ProviderDriverKind,
+  resolveAccountPoolPrimaryId,
   type ScopedThreadRef,
   type ServerProvider,
 } from "@t3tools/contracts";
 import {
   NO_PROVIDER_MODEL_SELECTION,
   providerInstanceEntriesFor,
+  resolvePickerInstanceId,
   type ProviderInstanceEntry,
 } from "../../providerInstances";
 import { type UnifiedSettings } from "@t3tools/contracts/settings";
@@ -58,6 +61,9 @@ export function useComposerProviderModel(
     settings,
     activeProjectId,
   );
+  // The picker lists only pool primaries, so a thread on an extra account stands for its primary.
+  const pickerInstanceId = (instanceId: ProviderInstanceId | null | undefined) =>
+    resolvePickerInstanceId(providerStatuses, instanceId);
   const selection = resolveComposerProviderSelection({
     entries: providerInstanceEntries,
     candidateInstanceIds: [
@@ -65,9 +71,9 @@ export function useComposerProviderModel(
         ? draftModelState.activeProvider
         : null,
       ...candidateInstanceIds,
-    ],
+    ].map(pickerInstanceId),
     lockedProvider,
-    lockedInstanceId,
+    lockedInstanceId: pickerInstanceId(lockedInstanceId),
   });
   const selectedInstanceId =
     selection.selectedProviderEntry?.instanceId ?? NO_PROVIDER_MODEL_SELECTION.instanceId;
@@ -80,7 +86,10 @@ export function useComposerProviderModel(
     selectedProvider,
     selectedInstanceId,
     requestedInstanceId: selection.requestedInstanceId,
-    threadModelSelection,
+    threadModelSelection: threadModelSelection && {
+      ...threadModelSelection,
+      instanceId: resolveAccountPoolPrimaryId(providerStatuses, threadModelSelection.instanceId),
+    },
     projectModelSelection,
     settings,
   });

@@ -10,6 +10,7 @@ import type {
   ShellSnapshotOptions,
 } from "./ProjectionStore.ts";
 import {
+  accountPoolInstanceIds,
   type ChatAttachment,
   CommandId,
   isDelegatedAppThread,
@@ -75,8 +76,10 @@ import { projectTurnItemForDetail } from "./WireProjection.ts";
 import { cancelledBeforeStart, latestRestartContinuation } from "./RestartBackgroundNote.ts";
 import { contextBoundaryOrdinal } from "./contextBoundary.ts";
 import * as LegacyV1ThreadImporter from "./legacy/LegacyV1ThreadImporter.ts";
+import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
+import { pickPoolAccount } from "./accountPoolRouting.ts";
 import { checkOutput, outputRequestProblem } from "./runOutput.ts";
 import { routineSpan } from "@t3tools/shared/observability";
 
@@ -643,6 +646,10 @@ const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const receipts = yield* CommandReceiptStore.CommandReceiptStoreV2;
   const worktreeRestore = yield* ThreadWorktreeRestore;
+  // Optional so harnesses without providers keep working; the server runtime always has it.
+  const providerRegistry = Option.getOrUndefined(
+    yield* Effect.serviceOption(ProviderRegistry.ProviderRegistry),
+  );
 
   const assertProviderInstanceEnabled: ThreadManagementServiceShape["assertProviderInstanceEnabled"] =
     (input) =>
@@ -838,10 +845,48 @@ const make = Effect.gen(function* () {
     }
   };
 
+  // The worker's own switch already names the account it chose; rerouting it could undo the switch.
+  const routeAccountPool = Effect.fn("ThreadManagementService.routeAccountPool")(function* (
+    command: OrchestrationV2ServerCommand,
+  ) {
+    if (command.type !== "message.dispatch" && command.type !== "delegated_task.request") {
+      return command;
+    }
+    const { modelSelection } = command;
+    if (
+      providerRegistry === undefined ||
+      modelSelection === undefined ||
+      (command.type === "message.dispatch" &&
+        command.creationSource === "server" &&
+        command.manualContinuationOfRunId !== undefined)
+    ) {
+      return command;
+    }
+    const providers = yield* providerRegistry.getProviders;
+    if (accountPoolInstanceIds(providers, modelSelection.instanceId).length <= 1) return command;
+    const current =
+      command.type === "message.dispatch"
+        ? (yield* orchestrator.getThreadRecords(command.threadId, [])).thread.modelSelection
+            .instanceId
+        : null;
+    const instanceId = pickPoolAccount({
+      providers,
+      requested: modelSelection.instanceId,
+      current,
+      model: modelSelection.model,
+      nowMs: DateTime.toEpochMillis(yield* DateTime.now),
+    });
+    return instanceId === modelSelection.instanceId
+      ? command
+      : { ...command, modelSelection: { ...modelSelection, instanceId } };
+  });
+
   const dispatch: ThreadManagementServiceShape["dispatch"] = (command) =>
     ensureCommandTranscripts(command).pipe(
-      Effect.andThen(assertDispatchTargetEnabled(command)),
-      Effect.andThen(orchestrator.dispatch(command)),
+      Effect.andThen(routeAccountPool(command)),
+      Effect.flatMap((routed) =>
+        assertDispatchTargetEnabled(routed).pipe(Effect.andThen(orchestrator.dispatch(routed))),
+      ),
     );
 
   const getProjectThreadRecords: ThreadManagementServiceShape["getProjectThreadRecords"] = (

@@ -22,12 +22,36 @@ const SERVER_STOP_GRACE: Duration = Duration::from_secs(10);
 struct ServerProcess(Mutex<Option<Child>>);
 
 fn server_command() -> Command {
-    let program = std::env::var("CAJUCODE_SERVER_BIN").unwrap_or_else(|_| "cajucode".to_owned());
+    let program = std::env::var("CAJUCODE_SERVER_BIN").unwrap_or_else(|_| {
+        #[cfg(target_os = "windows")]
+        {
+            if let Ok(profile) = std::env::var("USERPROFILE") {
+                let candidate = std::path::PathBuf::from(profile)
+                    .join(".cajucode")
+                    .join("bin")
+                    .join("cajucode.cmd");
+                if candidate.is_file() {
+                    return candidate.to_string_lossy().into_owned();
+                }
+            }
+            "cajucode.cmd".to_owned()
+        }
+        #[cfg(not(target_os = "windows"))]
+        {
+            "cajucode".to_owned()
+        }
+    });
     let mut command = Command::new(program);
     command
         .stdin(Stdio::null())
         // The window decides what to open; don't turn the launch folder into a project.
         .env("CAJUCODE_AUTO_BOOTSTRAP_PROJECT_FROM_CWD", "false");
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
     #[cfg(target_os = "linux")]
     {
         use std::os::unix::process::CommandExt;

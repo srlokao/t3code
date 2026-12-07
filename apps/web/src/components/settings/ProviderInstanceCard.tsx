@@ -760,7 +760,10 @@ interface ProviderInstanceCardProps {
   readonly onDelete?: (() => void) | undefined;
   readonly headerAction?: ReactNode | undefined;
   readonly setup?: ReactNode;
+  readonly accountSetup?: ReactNode;
   readonly runtime?: ReactNode;
+  /** Extra accounts of a pool hide their models: the pool's primary lists them. */
+  readonly showModels?: boolean | undefined;
   readonly hiddenModels: ReadonlyArray<string>;
   readonly favoriteModels: ReadonlyArray<string>;
   readonly modelOrder: ReadonlyArray<string>;
@@ -834,7 +837,9 @@ export function ProviderInstanceCard({
   onDelete,
   headerAction,
   setup,
+  accountSetup,
   runtime,
+  showModels = true,
   hiddenModels,
   favoriteModels,
   modelOrder,
@@ -1070,7 +1075,9 @@ export function ProviderInstanceCard({
   );
 
   const titleTailNode = headerAction ? (
-    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">{headerAction}</span>
+    <span className="inline-flex min-h-5 min-w-5 shrink-0 items-center justify-center">
+      {headerAction}
+    </span>
   ) : null;
 
   const versionCodeNode = versionLabel ? (
@@ -1463,8 +1470,9 @@ export function ProviderInstanceCard({
         ) : null}
       </SettingsSection>
 
-      {setup || environmentFields.length > 0 ? (
+      {setup || accountSetup || environmentFields.length > 0 ? (
         <SettingsSection title={gt`Setup`}>
+          {accountSetup}
           {setup}
           {environmentFields.length > 0 ? (
             <div
@@ -1556,7 +1564,7 @@ export function ProviderInstanceCard({
         />
       ) : null}
 
-      {driverOption !== undefined ? (
+      {driverOption !== undefined && showModels ? (
         <SettingsSection title={gt`Models`}>
           <div className="px-3 py-3 sm:px-4">
             <p className="mb-3 text-xs text-muted-foreground">

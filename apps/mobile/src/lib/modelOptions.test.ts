@@ -210,6 +210,36 @@ describe("mobile model options", () => {
     expect(withStoredThreadModelOptions(otherModel, stored)).toBe(otherModel);
   });
 
+  it("lists an account pool once, under its primary", () => {
+    const config = {
+      providers: [
+        { instanceId: "claudeAgent", driver: "claudeAgent" },
+        { instanceId: "claudeAgent_2", driver: "claudeAgent", accountOf: "claudeAgent" },
+      ].map((provider) => ({
+        ...provider,
+        enabled: true,
+        installed: true,
+        auth: { status: "authenticated" },
+        models: [{ slug: "test", name: "Test", capabilities: null }],
+      })),
+    } as unknown as ServerConfig;
+    const providerKeys = (providerInstanceId?: ProviderInstanceId) =>
+      buildModelOptions(config, null, providerInstanceId, null).map((option) => option.providerKey);
+    expect(providerKeys()).toEqual(["claudeAgent"]);
+    expect(providerKeys(ProviderInstanceId.make("claudeAgent_2"))).toEqual(["claudeAgent"]);
+    const extraAccountSelection = {
+      instanceId: ProviderInstanceId.make("claudeAgent_2"),
+      model: "test",
+    } satisfies ModelSelection;
+    expect(
+      buildModelOptions(config, extraAccountSelection, undefined, null).map(
+        (option) => option.providerKey,
+      ),
+    ).toEqual(["claudeAgent"]);
+    const [option] = buildModelOptions(config, extraAccountSelection, undefined, null);
+    expect(option?.selection.instanceId).toBe("claudeAgent");
+  });
+
   it("limits existing threads to their provider while new tasks keep every provider", () => {
     const providers = ["codex", "claudeAgent"].map((instanceId) => ({
       instanceId,

@@ -249,6 +249,7 @@ import {
 import {
   NO_PROVIDER_MODEL_SELECTION,
   providerInstanceEntriesFor,
+  resolvePickerInstanceId,
   resolveProjectDefaultProviderModelSelection,
   shouldShowInstanceBadge,
 } from "../providerInstances";
@@ -1566,6 +1567,9 @@ export default function ChatView(props: ChatViewProps) {
     settings,
     activeProject?.id ?? null,
   );
+  // The picker lists only pool primaries, so a thread on an extra account stands for its primary.
+  const pickerInstanceId = (instanceId: ProviderInstanceId | null | undefined) =>
+    resolvePickerInstanceId(providerStatuses, instanceId);
   const activeThreadModelInstanceId = activeThread?.modelSelection.instanceId;
   const { selectedProviderEntry, requestedDriverKind } = resolveComposerProviderSelection({
     entries: providerInstanceEntries,
@@ -1574,9 +1578,11 @@ export default function ChatView(props: ChatViewProps) {
       activeRuntime?.providerInstanceId,
       activeThreadModelInstanceId,
       activeProjectDefaultModelSelection?.instanceId,
-    ],
+    ].map(pickerInstanceId),
     lockedProvider,
-    lockedInstanceId: activeRuntime?.providerInstanceId ?? activeThreadModelInstanceId,
+    lockedInstanceId: pickerInstanceId(
+      activeRuntime?.providerInstanceId ?? activeThreadModelInstanceId,
+    ),
   });
   const selectedProvider = selectedProviderEntry?.driverKind ?? requestedDriverKind;
   const activeProviderInstanceId = selectedProviderEntry?.instanceId ?? null;
@@ -1585,7 +1591,8 @@ export default function ChatView(props: ChatViewProps) {
     [
       composerModelSelectionApplies ? composerSelectedModelSelection : null,
       activeThread?.modelSelection,
-    ].find((selection) => selection?.instanceId === activeProviderInstanceId)?.model ?? null;
+    ].find((selection) => pickerInstanceId(selection?.instanceId) === activeProviderInstanceId)
+      ?.model ?? null;
   const conversationProviderStatus =
     providerStatuses.find((status) => status.instanceId === activeRuntime?.providerInstanceId) ??
     activeProviderStatus;
@@ -1975,7 +1982,9 @@ export default function ChatView(props: ChatViewProps) {
     driverKind: selectedProvider,
     instanceId: activeProviderInstanceId,
     lockedInstanceId: lockedProvider
-      ? (activeRuntime?.providerInstanceId ?? activeThread?.modelSelection.instanceId ?? null)
+      ? (pickerInstanceId(
+          activeRuntime?.providerInstanceId ?? activeThread?.modelSelection.instanceId,
+        ) ?? null)
       : null,
   });
   const [resumeCompactionPermanentlyDismissed, setResumeCompactionPermanentlyDismissed] =

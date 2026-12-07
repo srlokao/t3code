@@ -11,6 +11,7 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   type ThreadId,
+  resolveAccountPoolPrimaryId,
   RuntimeMode,
 } from "@t3tools/contracts";
 import type { deriveThreadStructureRuntime } from "@t3tools/client-runtime/state/thread-execution";
@@ -117,8 +118,19 @@ export function useComposerSelection(input: ComposerSelectionInput) {
   // Keyed on the fields it reads: the thread and runtime objects change with
   // every streamed event, and a new function re-renders the whole model picker.
   const hasStartedSession = activeRuntime !== null;
-  const runtimeProviderInstanceId = activeRuntime?.providerInstanceId ?? null;
-  const currentModelSelection = activeThread?.modelSelection ?? null;
+  // The picker lists only pool primaries, so a thread on an extra account stands for its primary.
+  const runtimeProviderInstanceId = activeRuntime?.providerInstanceId
+    ? resolveAccountPoolPrimaryId(providerStatuses, activeRuntime.providerInstanceId)
+    : null;
+  const currentModelSelection = activeThread?.modelSelection
+    ? {
+        ...activeThread.modelSelection,
+        instanceId: resolveAccountPoolPrimaryId(
+          providerStatuses,
+          activeThread.modelSelection.instanceId,
+        ),
+      }
+    : null;
   const getModelDisabledReason = makeModelDisabledReason(
     currentModelSelection
       ? {
@@ -178,12 +190,16 @@ export function useComposerSelection(input: ComposerSelectionInput) {
     const draft = draftModelSelectionApplies(storedDraft, threadHasStarted(activeThread))
       ? storedDraft
       : null;
+    const threadSelection: ModelSelection = {
+      ...activeThread.modelSelection,
+      instanceId: resolveAccountPoolPrimaryId(
+        providerStatuses,
+        activeThread.modelSelection.instanceId,
+      ),
+    };
     const shownInstanceId =
-      draft?.activeProvider ??
-      activeRuntime?.providerInstanceId ??
-      activeThread.modelSelection.instanceId;
-    const shownSelection =
-      draft?.modelSelectionByProvider[shownInstanceId] ?? activeThread.modelSelection;
+      draft?.activeProvider ?? runtimeProviderInstanceId ?? threadSelection.instanceId;
+    const shownSelection = draft?.modelSelectionByProvider[shownInstanceId] ?? threadSelection;
     if (
       !resolvedModel ||
       (instanceId === shownInstanceId &&
@@ -197,7 +213,6 @@ export function useComposerSelection(input: ComposerSelectionInput) {
     }
     const rememberedOptions =
       useComposerDraftStore.getState().stickyOptionsByModelByProvider[instanceId]?.[resolvedModel];
-    const threadSelection = activeThread.modelSelection;
     // This pick replaces the stored options, so the thread's own model carries them over.
     const pickOptions =
       rememberedOptions !== undefined && rememberedOptions.length > 0
@@ -218,8 +233,8 @@ export function useComposerSelection(input: ComposerSelectionInput) {
     const modelChangeBlockReason = getStartedThreadModelChangeBlockReason({
       hasStartedSession: activeRuntime !== null,
       supportsProviderSwitchingViaHandoff,
-      currentModelSelection: activeThread.modelSelection,
-      currentProviderInstanceId: activeRuntime?.providerInstanceId ?? null,
+      currentModelSelection: threadSelection,
+      currentProviderInstanceId: runtimeProviderInstanceId,
       nextModelSelection,
     });
     if (modelChangeBlockReason) {

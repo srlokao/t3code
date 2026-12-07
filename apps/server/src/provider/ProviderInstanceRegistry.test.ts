@@ -112,6 +112,7 @@ const makeClaudeConfig = (overrides: Partial<ClaudeSettings>): ClaudeSettings =>
   enabled: false,
   binaryPath: "claude",
   homePath: "",
+  accountHomePath: "",
   customModels: [],
   launchArgs: "",
   autoCompactWindow: "",
@@ -391,6 +392,62 @@ describe("ProviderInstanceRegistry — multi-instance codex slice", () => {
         yield* PubSub.take(changes);
         expect(yield* instance!.snapshot.getSnapshot).toMatchObject(presentation);
       }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("keeps the live instance when only the account link changes", () =>
+    Effect.gen(function* () {
+      let closed = 0;
+      const driver: typeof CodexDriver = {
+        ...CodexDriver,
+        create: (input) =>
+          Effect.gen(function* () {
+            const instance = yield* CodexDriver.create(input);
+            yield* Effect.addFinalizer(() => Effect.sync(() => closed++));
+            return instance;
+          }),
+      };
+      const primaryId = ProviderInstanceId.make("account-a");
+      const memberId = ProviderInstanceId.make("account-b");
+      const entry = {
+        driver: CodexDriver.driverKind,
+        enabled: false,
+        config: makeCodexConfig({}),
+      };
+      const { registry, mutator } = yield* makeProviderInstanceRegistry({
+        drivers: [driver],
+        configMap: { [primaryId]: entry, [memberId]: entry },
+      });
+      const member = yield* registry.getInstance(memberId);
+      const changes = yield* registry.subscribeChanges;
+      yield* mutator.reconcile({
+        [primaryId]: entry,
+        [memberId]: { ...entry, accountOf: primaryId },
+      });
+      expect(closed).toBe(0);
+      expect(yield* registry.getInstance(memberId)).toBe(member);
+      yield* PubSub.take(changes);
+      expect(yield* member!.snapshot.getSnapshot).toMatchObject({ accountOf: primaryId });
+    }).pipe(Effect.provide(layerTest)),
+  );
+
+  it.effect("reports the account link on an unavailable instance", () =>
+    Effect.gen(function* () {
+      const instanceId = ProviderInstanceId.make("unregistered-account");
+      const primaryId = ProviderInstanceId.make("account-a");
+      const { registry } = yield* makeProviderInstanceRegistry({
+        drivers: [CodexDriver],
+        configMap: {
+          [instanceId]: {
+            driver: ProviderDriverKind.make("unregistered"),
+            enabled: false,
+            accountOf: primaryId,
+          },
+        },
+      });
+      expect(yield* registry.listUnavailable).toEqual([
+        expect.objectContaining({ instanceId, accountOf: primaryId }),
+      ]);
+    }).pipe(Effect.provide(layerTest)),
   );
 
   it.effect("retires the adapter only when a runtime setting changes", () =>

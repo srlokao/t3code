@@ -1,5 +1,7 @@
 import {
+  accountPoolInstanceIds,
   CommandId,
+  isAccountPoolMember,
   MessageId,
   type OrchestrationV2Command,
   type ProviderInstanceId,
@@ -18,6 +20,7 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as Orchestrator from "./Orchestrator.ts";
 import * as ThreadManagement from "./ThreadManagementService.ts";
+import { accountUsageScore } from "./accountPoolRouting.ts";
 import { routineSpan } from "@t3tools/shared/observability";
 
 export const MAX_OVERDUE_ARM_MS = 24 * 60 * 60 * 1000;
@@ -96,6 +99,8 @@ export function pickSwitchAccount(input: {
   /** Reset times of accounts seen hitting a limit, which their probes may not show yet. */
   readonly limitedUntil: ReadonlyMap<ProviderInstanceId, number>;
   readonly nowMs: number;
+  /** Only the accounts in the thread's account pool. */
+  readonly onlyPool: boolean;
 }): ProviderInstanceId | null {
   const { thread, nowMs } = input;
   const current = input.providers.find(
@@ -103,27 +108,20 @@ export function pickSwitchAccount(input: {
   );
   if (current === undefined) return null;
   const model = thread.modelSelection.model;
+  const pool = input.onlyPool
+    ? accountPoolInstanceIds(input.providers, thread.providerInstanceId)
+    : undefined;
   let best: { readonly instanceId: ProviderInstanceId; readonly used: number } | null = null;
   for (const provider of input.providers) {
     if (
       provider.instanceId === thread.providerInstanceId ||
       provider.driver !== current.driver ||
-      !provider.enabled ||
-      !provider.installed ||
-      provider.status !== "ready" ||
-      provider.availability === "unavailable" ||
-      provider.auth.status === "unauthenticated" ||
-      !provider.models.some((candidate) => candidate.slug === model) ||
+      (pool !== undefined && !pool.includes(provider.instanceId)) ||
       (input.limitedUntil.get(provider.instanceId) ?? 0) > nowMs
     )
       continue;
-    let used = 0;
-    for (const window of provider.usageLimits?.windows ?? []) {
-      if (window.modelIds !== undefined && !window.modelIds.includes(model)) continue;
-      if (window.resetsAt !== undefined && Date.parse(window.resetsAt) <= nowMs) continue;
-      used = Math.max(used, window.usedPercent);
-    }
-    if (used >= 100 || provider.usageLimits?.zeroSpendCap === true) continue;
+    const used = accountUsageScore(provider, model, nowMs);
+    if (used === null) continue;
     if (best === null || used < best.used) best = { instanceId: provider.instanceId, used };
   }
   return best?.instanceId ?? null;
@@ -159,6 +157,9 @@ const affectsLimitRecovery = (event: OrchestrationV2DomainEvent) =>
   event.type.startsWith("provider-session.") ||
   (event.type === "turn-item.updated" && event.payload.type === "error");
 
+const hasAccountPool = (providers: ReadonlyArray<ServerProvider>) =>
+  providers.some((provider) => isAccountPoolMember(providers, provider.instanceId));
+
 const makeSweep = Effect.gen(function* () {
   const projections = yield* ProjectionStore.ProjectionStoreV2;
   const threads = yield* ThreadManagement.ThreadManagementService;
@@ -178,10 +179,12 @@ const makeSweep = Effect.gen(function* () {
   yield* forkParked(Stream.runForEach(settings.streamChanges, () => due.invalidate));
   // A waiting thread can move once another account frees up.
   yield* forkParked(
-    Stream.runForEach(providerRegistry.streamChanges, () =>
+    Stream.runForEach(providerRegistry.streamChanges, (providers) =>
       settings.getSettings.pipe(
         Effect.flatMap((preferences) =>
-          preferences.switchLimitedAccounts ? due.invalidate : Effect.void,
+          preferences.switchLimitedAccounts || hasAccountPool(providers)
+            ? due.invalidate
+            : Effect.void,
         ),
       ),
     ),
@@ -192,15 +195,14 @@ const makeSweep = Effect.gen(function* () {
     if (yield* due.isIdle(nowMs)) return;
     const readVersion = yield* due.version;
     const preferences = yield* settings.getSettings;
+    const providers = yield* providerRegistry.getProviders;
     const candidates = yield* projections.getLimitRecoveryCandidates({
       now,
       autoResume: preferences.autoResumeLimitedThreads,
       snooze: preferences.snoozeLimitedThreads,
-      switchAccounts: preferences.switchLimitedAccounts,
+      switchAccounts: preferences.switchLimitedAccounts || hasAccountPool(providers),
     });
     let acted = false;
-    const switchAccounts = preferences.switchLimitedAccounts;
-    const providers = switchAccounts ? yield* providerRegistry.getProviders : [];
     for (const thread of candidates) {
       const resetMs = Date.parse(thread.usageLimitResetAt ?? "");
       if (resetMs > nowMs) {
@@ -211,9 +213,17 @@ const makeSweep = Effect.gen(function* () {
       }
     }
     for (const thread of candidates) {
+      const pooled = accountPoolInstanceIds(providers, thread.providerInstanceId).length > 1;
       const switchTo =
-        switchAccounts && Date.parse(thread.usageLimitResetAt ?? "") > nowMs
-          ? pickSwitchAccount({ providers, thread, limitedUntil, nowMs })
+        (preferences.switchLimitedAccounts || pooled) &&
+        Date.parse(thread.usageLimitResetAt ?? "") > nowMs
+          ? pickSwitchAccount({
+              providers,
+              thread,
+              limitedUntil,
+              nowMs,
+              onlyPool: !preferences.switchLimitedAccounts,
+            })
           : null;
       const switchCommand = switchTo === null ? null : switchAccountCommand(thread, switchTo);
       const command =

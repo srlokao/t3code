@@ -41,7 +41,9 @@ it.layer(NodeServices.layer)("ClaudeHome", (it) => {
         const resolved = path.resolve(NodeOS.homedir(), ".claude-work");
 
         expect(yield* resolveClaudeHomePath({ homePath })).toBe(resolved);
-        expect((yield* makeClaudeEnvironment({ homePath })).CLAUDE_CONFIG_DIR).toBe(resolved);
+        expect(
+          (yield* makeClaudeEnvironment({ homePath, accountHomePath: "" })).CLAUDE_CONFIG_DIR,
+        ).toBe(resolved);
         expect(yield* makeClaudeContinuationGroupKey({ homePath })).toBe(`claude:home:${resolved}`);
         expect(yield* makeClaudeCapabilitiesCacheKey({ binaryPath: "claude", homePath })).toBe(
           `claude\0${resolved}\0`,
@@ -83,7 +85,9 @@ it.layer(NodeServices.layer)("ClaudeHome", (it) => {
           yield* makeClaudeContinuationGroupKey({ homePath: "" }, { CLAUDE_CONFIG_DIR: link }),
         ).toBe(direct);
         // The spawned process keeps the literal path, because Claude keys its login by that path.
-        expect((yield* makeClaudeEnvironment({ homePath: link })).CLAUDE_CONFIG_DIR).toBe(link);
+        expect(
+          (yield* makeClaudeEnvironment({ homePath: link, accountHomePath: "" })).CLAUDE_CONFIG_DIR,
+        ).toBe(link);
       }).pipe(Effect.scoped),
     );
 
